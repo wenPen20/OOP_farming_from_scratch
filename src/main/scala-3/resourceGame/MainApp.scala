@@ -53,13 +53,13 @@ object MainApp extends JFXApp3:
   end showWelcome
 
   // show home window in the root pane
-  def showHome(): Unit =
-    val homePage = getClass.getResource("/resourceGame/view/Home.fxml")
-    val loader = new FXMLLoader(homePage)
+  def showMainMenu(): Unit =
+    val mainMenuPage = getClass.getResource("/resourceGame/view/MainMenu.fxml")
+    val loader = new FXMLLoader(mainMenuPage)
     val pane = loader.load[javafx.scene.layout.AnchorPane]()
     rootPane.foreach(_.setCenter(pane))
 
-  end showHome
+  end showMainMenu
 
 
   def showAbout(): Unit =

@@ -50,8 +50,8 @@ class WelcomeController():
     if isInputValid() then
       clicked = true
       welcomeStage.foreach(_.close())
-      
-      MainApp.showHome()  // Call the home window
+
+      MainApp.showMainMenu()  // Call the home window
     end if
   }
 
