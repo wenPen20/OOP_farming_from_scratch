@@ -32,7 +32,7 @@
             <Button onAction="#handleHowToPlay" text="_How To Play" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
             <Button onAction="#handleLeaderboard" text="_Leaderboard" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="4" />
             <Button onAction="#handleAbout" text="_About" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="5" />
-            <Button onAction="#handleExit" text="_Exit" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="6" />
+            <Button cancelButton="true" onAction="#handleExit" text="_Exit" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="6" />
          </children>
       </GridPane>
    </children>

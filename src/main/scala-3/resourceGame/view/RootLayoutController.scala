@@ -6,5 +6,9 @@ import javafx.fxml.FXML
 @FXML
 class RootLayoutController():
   @FXML
-  def handleClose(action: ActionEvent): Unit =
-    System.exit(0)
+  def handleHelp(action: ActionEvent): Unit =
+    ???
+
+  @FXML
+  def handleSettings(actionEvent: ActionEvent): Unit =
+    ???

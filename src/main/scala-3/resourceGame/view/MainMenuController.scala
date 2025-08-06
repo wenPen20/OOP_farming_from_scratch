@@ -9,6 +9,30 @@ class MainMenuController():
 
   // STAGE PROPERTY
   var welcomeStage: Option[Stage] = None
-  
+
   // RETURN PROPERTIES
-  
+  @FXML
+  def handleNewGame(): Unit = {
+    ???
+  }
+
+  @FXML
+  def handleHowToPlay(): Unit = {
+    ???
+  }
+
+  @FXML
+  def handleLeaderboard(): Unit = {
+    ???
+  }
+
+  @FXML
+  def handleAbout(): Unit = {
+    ???
+  }
+
+  @FXML
+  def handleExit(): Unit = {
+    ???
+  }
+
