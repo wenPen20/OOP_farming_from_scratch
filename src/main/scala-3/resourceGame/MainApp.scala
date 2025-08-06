@@ -7,7 +7,8 @@ import scalafx.application.JFXApp3.PrimaryStage
 import scalafx.scene.Scene
 import scalafx.Includes.*
 import scalafx.stage.Modality.ApplicationModal
-import scalafx.stage.Stage
+import scalafx.stage.StageStyle.Undecorated
+import scalafx.stage.{Stage, StageStyle}
 
 import java.net.URL
 
@@ -37,15 +38,16 @@ object MainApp extends JFXApp3:
     val loader = new FXMLLoader(welcomePage)
     loader.load
     val pane = loader.getRoot[javafx.scene.layout.AnchorPane]()
-    val window = new Stage():
+    val welcomeWindow = new Stage():
       initOwner(stage)
       initModality(ApplicationModal)
+      initStyle(Undecorated)  // disables minimize, maximize and close button bars. Modified from Java code in StackOverflow
       title = "Title Screen"
       scene = new Scene():
         root = pane
     val controller = loader.getController[WelcomeController]()
-    controller.stage = Option(window)
-    window.showAndWait() // popup welcome window
+    controller.welcomeStage = Option(welcomeWindow)
+    welcomeWindow.showAndWait() // popup welcome window
     controller.clicked
 
   end showWelcome
