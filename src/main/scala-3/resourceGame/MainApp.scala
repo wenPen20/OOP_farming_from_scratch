@@ -27,6 +27,7 @@ object MainApp extends JFXApp3:
   }
   end start
 
+  // show welcome window
   def showWelcome(): Unit =
     val welcomePage = getClass.getResource("/resourceGame/view/Welcome.fxml")
     val loader = new FXMLLoader(welcomePage)
@@ -34,6 +35,11 @@ object MainApp extends JFXApp3:
     rootPane.foreach(_.setCenter(pane))
 
   end showWelcome
+  
 
+  def showAbout(): Unit =
+
+
+    ???
 
 end MainApp
