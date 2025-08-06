@@ -57,19 +57,8 @@ object MainApp extends JFXApp3:
   def showMainMenu(): Unit =
     val mainMenuPage = getClass.getResource("/resourceGame/view/MainMenu.fxml")
     val loader = new FXMLLoader(mainMenuPage)
-    loader.load
-    val pane = loader.getRoot[javafx.scene.layout.AnchorPane]()
-    val mainMenuWindow = new Stage():
-      initOwner(stage)
-      initModality(ApplicationModal)
-      initStyle(Undecorated) // disables minimize, maximize and close button bars. Modified from Java code in StackOverflow
-      title = "Main Menu"
-      scene = new Scene():
-        root = pane
-    val controller = loader.getController[MainMenuController]()
-    controller.mainMenuStage = Option(mainMenuWindow)
-    mainMenuWindow.showAndWait() // popup welcome window
-
+    val pane = loader.load[javafx.scene.layout.AnchorPane]()
+    rootPane.foreach(_.setCenter(pane))
 
   end showMainMenu
 
@@ -98,7 +87,7 @@ object MainApp extends JFXApp3:
     val controller = loader.getController[AboutController]()
     controller.aboutStage = Option(aboutWindow)
     aboutWindow.showAndWait()
-    
+
   end showAbout
 
 
