@@ -31,8 +31,8 @@
             <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Your name is..." GridPane.columnIndex="2" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="BOTTOM" />
             <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Game Title" GridPane.columnIndex="2" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
             <TextField fx:id="usernameField" prefHeight="26.0" prefWidth="180.0" GridPane.columnIndex="2" GridPane.columnSpan="2" GridPane.rowIndex="3" />
-            <Button cancelButton="true" mnemonicParsing="false" onAction="#handleExit" text="Exit" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="4" />
-            <Button defaultButton="true" mnemonicParsing="false" onAction="#handleStart" text="Game Start!" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="4" />
+            <Button cancelButton="true" onAction="#handleExit" text="_Exit" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="4" />
+            <Button defaultButton="true" onAction="#handleStart" text="_Game Start!" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="4" />
          </children>
       </GridPane>
    </children>
