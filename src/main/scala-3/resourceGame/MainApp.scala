@@ -1,10 +1,14 @@
 package resourceGame
 
 import javafx.fxml.FXMLLoader
+import resourceGame.view.{AboutController, WelcomeController}
 import scalafx.application.JFXApp3
 import scalafx.application.JFXApp3.PrimaryStage
 import scalafx.scene.Scene
 import scalafx.Includes.*
+import scalafx.stage.Modality.ApplicationModal
+import scalafx.stage.Stage
+
 import java.net.URL
 
 object MainApp extends JFXApp3:
@@ -27,15 +31,34 @@ object MainApp extends JFXApp3:
   }
   end start
 
-  // show welcome window
-  def showWelcome(): Unit =
+  // show welcome window as first popup window
+  def showWelcome(): Boolean =
     val welcomePage = getClass.getResource("/resourceGame/view/Welcome.fxml")
     val loader = new FXMLLoader(welcomePage)
+    loader.load
+    val pane = loader.getRoot[javafx.scene.layout.AnchorPane]()
+    val window = new Stage():
+      initOwner(stage)
+      initModality(ApplicationModal)
+      title = "Title Screen"
+      scene = new Scene():
+        root = pane
+    val controller = loader.getController[WelcomeController]()
+    controller.stage = Option(window)
+    window.showAndWait() // popup welcome window
+    controller.clicked
+
+  end showWelcome
+
+  // show home window in the root pane
+  def showHome(): Unit =
+    val homePage = getClass.getResource("/resourceGame/view/Home.fxml")
+    val loader = new FXMLLoader(homePage)
     val pane = loader.load[javafx.scene.layout.AnchorPane]()
     rootPane.foreach(_.setCenter(pane))
 
-  end showWelcome
-  
+  end showHome
+
 
   def showAbout(): Unit =
 

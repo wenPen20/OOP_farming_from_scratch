@@ -2,9 +2,19 @@ package resourceGame.view
 
 import javafx.event.ActionEvent
 import javafx.fxml.FXML
+import scalafx.stage.Stage
 
 @FXML
 class AboutController():
-  def handleBack(action: ActionEvent): Unit =
-
-    ???
+  // MODEL PROPERTY
+  
+  // STAGE PROPERTY
+  var stage: Option[Stage] = None
+  
+  // RETURN PROPERTY
+  var clicked = false
+  @FXML
+  def handleBack(action: ActionEvent): Unit = {
+    clicked = true
+    stage.foreach(_.close())
+  }
