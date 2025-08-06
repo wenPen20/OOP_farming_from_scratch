@@ -45,13 +45,13 @@ class WelcomeController():
   // RETURN PROPERTIES
   var clicked = false
   @FXML
-  def handleStart(): Unit = {
+  def handleStart(action: ActionEvent): Unit = {
 
     if isInputValid() then
       clicked = true
       welcomeStage.foreach(_.close())
 
-      MainApp.showMainMenu()  // Call the home window
+      MainApp.showMainMenu()  // Call the main menu window
     end if
   }
 
