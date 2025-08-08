@@ -17,7 +17,7 @@ object MainApp extends JFXApp3:
   var rootPane: Option[javafx.scene.layout.BorderPane] = None
   override def start(): Unit = {
 
-    val rootLayoutResource: URL = getClass.getResource("/resourceGame/view/RootLayout.fxml")
+    val rootLayoutResource: URL = getClass.getResource("/resourceGame/view/MenuRootLayout.fxml")
     val loader = new FXMLLoader(rootLayoutResource)
     val rootLayout = loader.load[javafx.scene.layout.BorderPane]()
     rootPane = Option(loader.getRoot[javafx.scene.layout.BorderPane]())   //initialize
