@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ButtonBar?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.Menu?>
-<?import javafx.scene.control.MenuBar?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
@@ -29,21 +28,7 @@
             <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
-            <MenuBar GridPane.columnSpan="5">
-              <menus>
-                <Menu mnemonicParsing="false">
-                     <graphic>
-                        <Button mnemonicParsing="false" onAction="#handleSettings" text="Settings" />
-                     </graphic>
-                </Menu>
-                <Menu mnemonicParsing="false">
-                     <graphic>
-                        <Button mnemonicParsing="false" onAction="#handleHelp" text="Help" />
-                     </graphic>
-                </Menu>
-              </menus>
-            </MenuBar>
-            <GridPane GridPane.columnIndex="5" GridPane.columnSpan="3" GridPane.rowSpan="4">
+            <GridPane GridPane.columnSpan="3" GridPane.rowSpan="4">
               <columnConstraints>
                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                   <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -70,6 +55,12 @@
                   <Label layoutX="260.0" layoutY="47.0" text="Change Fodder" GridPane.columnIndex="3" GridPane.rowIndex="2" />
                </children>
             </GridPane>
+            <ButtonBar prefHeight="40.0" prefWidth="200.0" GridPane.columnIndex="3" GridPane.columnSpan="5">
+              <buttons>
+                <Button onAction="#handleHelp" text="_Help" />
+                  <Button layoutX="496.0" layoutY="12.0" onAction="#handleSettings" text="_Settings" />
+              </buttons>
+            </ButtonBar>
          </children>
       </GridPane>
    </top>

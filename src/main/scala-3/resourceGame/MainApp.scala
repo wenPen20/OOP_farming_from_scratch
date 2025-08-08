@@ -1,12 +1,12 @@
 package resourceGame
 
 import javafx.fxml.FXMLLoader
-import resourceGame.view.{AboutController, RegisterController}
+import resourceGame.view.{AboutController, GameSettingsController, RegisterController}
 import scalafx.application.JFXApp3
 import scalafx.application.JFXApp3.PrimaryStage
 import scalafx.scene.Scene
 import scalafx.Includes.*
-import scalafx.stage.Modality.{ApplicationModal}
+import scalafx.stage.Modality.ApplicationModal
 import scalafx.stage.StageStyle.Undecorated
 import scalafx.stage.{Stage, StageStyle}
 
@@ -94,6 +94,23 @@ object MainApp extends JFXApp3:
 
   end showGameScene
 
+  def showGameSettings(): Unit =
+    val gameSettingsPage = getClass.getResource("/resourceGame/view/GameSettings.fxml")
+    val loader = new FXMLLoader(gameSettingsPage)
+    loader.load
+    val pane = loader.getRoot[javafx.scene.layout.AnchorPane]()
+    val gameSettingsWindow = new Stage():
+      initOwner(stage)
+      initModality(ApplicationModal)
+      initStyle(Undecorated) // disables minimize, maximize and close button bars.
+      title = "Game Settings"
+      scene = new Scene():
+        root = pane
+    val controller = loader.getController[GameSettingsController]()
+    controller.gameSettingsStage = Option(gameSettingsWindow)
+    gameSettingsWindow.showAndWait()
+  end showGameSettings
+  
   def showAbout(): Unit =
     val aboutPage = getClass.getResource("/resourceGame/view/About.fxml")
     val loader = new FXMLLoader(aboutPage)
