@@ -12,6 +12,7 @@ import scalafx.scene.control.Alert
 class WelcomeController():
 
   @FXML private var usernameField: TextField = null
+  @FXML private var passwordField: TextField = null
 
   // checks for null text values
   def nullChecking(x: String) = x == null || x.length == 0
@@ -21,14 +22,16 @@ class WelcomeController():
     var errorMessage = ""
 
     if (nullChecking(usernameField.text.value)) then
-      errorMessage += "No valid username!"
+      errorMessage += "No valid username!\n"
+    if (nullChecking(passwordField.text.value)) then
+      errorMessage += "No valid password!\n"
 
     if errorMessage.length() == 0 then
       true // return true if no errors
 
     else
       val alert = new Alert(Alert.AlertType.Error):
-        initOwner(welcomeStage.get)
+        initOwner(MainApp.stage)
         title = "Invalid Inputs"
         headerText = "Please re-enter invalid fields."
         contentText = errorMessage
@@ -45,7 +48,7 @@ class WelcomeController():
   // RETURN PROPERTIES
   var clicked = false
   @FXML
-  def handleStart(action: ActionEvent): Unit = {
+  def handleStart(action: ActionEvent): Unit =
 
     if isInputValid() then
       clicked = true
@@ -53,10 +56,19 @@ class WelcomeController():
 
       MainApp.showMainMenu()  // Call the main menu window
     end if
-  }
+
+  end handleStart
 
   @FXML
-  def handleExit(action: ActionEvent): Unit = {
+  def handleExit(action: ActionEvent): Unit =
     // Exit the application
     System.exit(0)
-  }
+
+  end handleExit
+
+  @FXML
+  def handleRegister(action: ActionEvent): Unit = 
+    //  Show register window
+    MainApp.showRegister()
+  
+  end handleRegister

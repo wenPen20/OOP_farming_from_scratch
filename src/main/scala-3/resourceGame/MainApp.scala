@@ -33,25 +33,18 @@ object MainApp extends JFXApp3:
   end start
 
   // show welcome window as first popup window
-  def showWelcome(): Boolean =
+  def showWelcome(): Unit =
     val welcomePage = getClass.getResource("/resourceGame/view/Welcome.fxml")
     val loader = new FXMLLoader(welcomePage)
-    loader.load
-    val pane = loader.getRoot[javafx.scene.layout.AnchorPane]()
-    val welcomeWindow = new Stage():
-      initOwner(stage)
-      initModality(ApplicationModal)
-      initStyle(Undecorated)  // disables minimize, maximize and close button bars. Modified from Java code in StackOverflow
-      title = "Title Screen"
-      scene = new Scene():
-        root = pane
-    val controller = loader.getController[WelcomeController]()
-    controller.welcomeStage = Option(welcomeWindow)
-    welcomeWindow.showAndWait() // popup welcome window
+    val pane = loader.load[javafx.scene.layout.AnchorPane]()
+    rootPane.foreach(_.setCenter(pane))
 
-    controller.clicked
 
   end showWelcome
+
+  def showRegister(): Unit =
+    ???
+  end showRegister
 
   // show home window in the root pane
   def showMainMenu(): Unit =
@@ -80,7 +73,7 @@ object MainApp extends JFXApp3:
     val aboutWindow = new Stage():
       initOwner(stage)
       initModality(ApplicationModal)
-      initStyle(Undecorated) // disables minimize, maximize and close button bars. Modified from Java code in StackOverflow
+      initStyle(Undecorated) // disables minimize, maximize and close button bars.
       title = "Main Menu"
       scene = new Scene():
         root = pane

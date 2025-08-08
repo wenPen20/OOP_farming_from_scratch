@@ -7,7 +7,6 @@ import scalafx.stage.Stage
 
 @FXML
 class MainMenuController():
-  // MODEL PROPERTY
 
   // STAGE PROPERTY
   var mainMenuStage: Option[Stage] = None
