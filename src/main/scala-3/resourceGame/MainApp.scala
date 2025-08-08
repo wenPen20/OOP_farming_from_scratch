@@ -1,7 +1,7 @@
 package resourceGame
 
 import javafx.fxml.FXMLLoader
-import resourceGame.view.{AboutController, MainMenuController, WelcomeController}
+import resourceGame.view.{AboutController, RegisterController}
 import scalafx.application.JFXApp3
 import scalafx.application.JFXApp3.PrimaryStage
 import scalafx.scene.Scene
@@ -42,8 +42,24 @@ object MainApp extends JFXApp3:
 
   end showWelcome
 
-  def showRegister(): Unit =
-    ???
+  def showRegister(): Boolean =
+    val registerPage = getClass.getResource("/resourceGame/view/Register.fxml")
+    val loader = new FXMLLoader(registerPage)
+    loader.load
+    val pane = loader.getRoot[javafx.scene.layout.AnchorPane]()
+    val registerWindow = new Stage():
+      initOwner(stage)
+      initModality(ApplicationModal)
+      initStyle(Undecorated) // disables minimize, maximize and close button bars.
+      title = "Registration"
+      scene = new Scene():
+        root = pane
+    val controller = loader.getController[RegisterController]()
+    controller.registerStage = Option(registerWindow)
+    registerWindow.showAndWait()
+
+    controller.clicked
+
   end showRegister
 
   // show home window in the root pane
@@ -63,7 +79,6 @@ object MainApp extends JFXApp3:
     rootPane.foreach(_.setCenter(pane))
 
   end showGameScene
-
 
   def showAbout(): Unit =
     val aboutPage = getClass.getResource("/resourceGame/view/About.fxml")
