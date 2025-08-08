@@ -6,7 +6,7 @@ import scalafx.application.JFXApp3
 import scalafx.application.JFXApp3.PrimaryStage
 import scalafx.scene.Scene
 import scalafx.Includes.*
-import scalafx.stage.Modality.ApplicationModal
+import scalafx.stage.Modality.{ApplicationModal}
 import scalafx.stage.StageStyle.Undecorated
 import scalafx.stage.{Stage, StageStyle}
 
@@ -15,6 +15,10 @@ import java.net.URL
 object MainApp extends JFXApp3:
 
   var rootPane: Option[javafx.scene.layout.BorderPane] = None
+  var menuStage: Stage = _
+  var gameSceneStage: Stage = _
+
+
   override def start(): Unit = {
 
     val rootLayoutResource: URL = getClass.getResource("/resourceGame/view/MenuRootLayout.fxml")
@@ -22,8 +26,8 @@ object MainApp extends JFXApp3:
     val rootLayout = loader.load[javafx.scene.layout.BorderPane]()
     rootPane = Option(loader.getRoot[javafx.scene.layout.BorderPane]())   //initialize
 
-    stage = new PrimaryStage():
-      title = "Resource Game"
+    menuStage = new PrimaryStage():
+      title = "Farming From Scratch"
       scene = new Scene():
         root = rootLayout
 
@@ -73,6 +77,16 @@ object MainApp extends JFXApp3:
 
   def showGameScene(): Unit =
     // show home window in the root pane
+    val gameSceneRootLayout = getClass.getResource("/resourceGame/view/GameSceneRootLayout.fxml")
+    val rootLoader = new FXMLLoader(gameSceneRootLayout)
+    val rootLayout = rootLoader.load[javafx.scene.layout.BorderPane]()
+    rootPane = Option(rootLoader.getRoot[javafx.scene.layout.BorderPane]())
+    gameSceneStage = new PrimaryStage():
+      title = "Farming From Scratch"
+      scene = new Scene():
+        root = rootLayout
+
+
     val gameScenePage = getClass.getResource("/resourceGame/view/GameScene.fxml")
     val loader = new FXMLLoader(gameScenePage)
     val pane = loader.load[javafx.scene.layout.AnchorPane]()
