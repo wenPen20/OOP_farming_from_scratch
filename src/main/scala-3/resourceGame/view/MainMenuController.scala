@@ -3,6 +3,7 @@ package resourceGame.view
 import javafx.event.ActionEvent
 import javafx.fxml.FXML
 import resourceGame.MainApp
+import scalafx.scene.control.{Alert, ButtonType}
 import scalafx.stage.Stage
 
 @FXML
@@ -35,8 +36,20 @@ class MainMenuController():
   }
 
   @FXML
-  def handleExit(action: ActionEvent): Unit = {
-    // Exit the application
-    System.exit(0)
+  def handleLogout(action: ActionEvent): Unit = {
+    // Confirmation alert before returning to login page
+    val alert = new Alert(Alert.AlertType.Confirmation):
+      initOwner(MainApp.stage)
+      title = "You are about to log out"
+      headerText = "Are you sure?"
+    // Show alert and wait for response
+    val result = alert.showAndWait()
+
+    result match {
+      case Some(ButtonType.OK) =>
+        MainApp.showWelcome() // return to Welcome window
+      case Some(ButtonType.Cancel) =>
+        alert.close() // close alert
+    }
   }
 
