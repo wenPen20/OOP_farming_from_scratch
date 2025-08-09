@@ -1,7 +1,9 @@
 package resourceGame
 
 import javafx.fxml.FXMLLoader
-import resourceGame.view.{AboutController, GameSettingsController, RegisterController}
+import resourceGame.view.GameSceneController
+//import resourceGame.model.GameHandler
+import resourceGame.view.{AboutController, GameSceneRootLayoutController, GameSettingsController, RegisterController}
 import scalafx.application.JFXApp3
 import scalafx.application.JFXApp3.PrimaryStage
 import scalafx.scene.Scene
@@ -85,13 +87,15 @@ object MainApp extends JFXApp3:
       title = "Farming From Scratch"
       scene = new Scene():
         root = rootLayout
-
+    val rootController = rootLoader.getController[GameSceneRootLayoutController]
+    rootController.initializeGameResources()
 
     val gameScenePage = getClass.getResource("/resourceGame/view/GameScene.fxml")
     val loader = new FXMLLoader(gameScenePage)
     val pane = loader.load[javafx.scene.layout.AnchorPane]()
     rootPane.foreach(_.setCenter(pane))
-
+    val controller = loader.getController[GameSceneController]
+    
   end showGameScene
 
   def showGameSettings(): Unit =
