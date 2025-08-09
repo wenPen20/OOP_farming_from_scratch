@@ -6,6 +6,7 @@ import resourceGame.MainApp.{getClass, menuStage, rootPane}
 import scalafx.application.JFXApp3.PrimaryStage
 import scalafx.Includes.*
 import scalafx.scene.Scene
+import scalafx.scene.control.{Alert, ButtonType}
 import scalafx.stage.Stage
 
 import java.net.URL
@@ -23,21 +24,50 @@ class GameSettingsController():
 
   @FXML
   def handleMainMenu(): Unit = {
-    // return to Main Menu
-    gameSettingsStage.foreach(_.close())
-    val rootLayoutResource: URL = getClass.getResource("/resourceGame/view/MenuRootLayout.fxml")
-    val loader = new FXMLLoader(rootLayoutResource)
-    val rootLayout = loader.load[javafx.scene.layout.BorderPane]()
-    rootPane = Option(loader.getRoot[javafx.scene.layout.BorderPane]())
-    MainApp.menuStage = new PrimaryStage():
-      title = "Farming From Scratch"
-      scene = new Scene():
-        root = rootLayout
 
-    MainApp.showMainMenu()
+    // Confirmation alert before returning to login page
+    val alert = new Alert(Alert.AlertType.Confirmation):
+      initOwner(MainApp.stage)
+      title = "You are about to return to main menu"
+      headerText = "Are you sure?"
+    // Show alert and wait for response
+    val result = alert.showAndWait()
+
+    result match {
+      case Some(ButtonType.OK) =>
+        // return to Main Menu
+        gameSettingsStage.foreach(_.close())
+        val rootLayoutResource: URL = getClass.getResource("/resourceGame/view/MenuRootLayout.fxml")
+        val loader = new FXMLLoader(rootLayoutResource)
+        val rootLayout = loader.load[javafx.scene.layout.BorderPane]()
+        rootPane = Option(loader.getRoot[javafx.scene.layout.BorderPane]())
+        MainApp.menuStage = new PrimaryStage():
+          title = "Farming From Scratch"
+          scene = new Scene():
+            root = rootLayout
+
+        MainApp.showMainMenu()
+      case Some(ButtonType.Cancel) =>
+        alert.close() // close alert
+    }
   }
 
   @FXML
   def handleExitGame(): Unit =
-    // exit game application
-    System.exit(0)
+
+    // Confirmation alert before returning to login page
+    val alert = new Alert(Alert.AlertType.Confirmation):
+      initOwner(MainApp.stage)
+      title = "You are about to exit game"
+      headerText = "Are you sure?"
+    // Show alert and wait for response
+    val result = alert.showAndWait()
+
+    result match {
+      case Some(ButtonType.OK) =>
+        // exit game application
+        System.exit(0)
+      case Some(ButtonType.Cancel) =>
+        alert.close() // close alert
+    }
+
