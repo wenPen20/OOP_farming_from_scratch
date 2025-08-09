@@ -6,7 +6,7 @@ import javafx.scene.control.TextField
 import resourceGame.MainApp
 import scalafx.stage.Stage
 import scalafx.Includes.*
-import scalafx.scene.control.Alert
+import scalafx.scene.control.{Alert, ButtonType}
 
 @FXML
 class WelcomeController():
@@ -61,8 +61,22 @@ class WelcomeController():
 
   @FXML
   def handleExit(action: ActionEvent): Unit =
-    // Exit the application
-    System.exit(0)
+
+    // Confirmation alert before exiting application
+    val alert = new Alert(Alert.AlertType.Confirmation):
+      initOwner(MainApp.stage)
+      title = "You are about to exit the game"
+      headerText = "Are you sure?"
+    // Show alert and wait for response
+    val result = alert.showAndWait()
+
+    result match {
+      case Some(ButtonType.OK) =>
+        // Exit the application
+        System.exit(0)
+      case Some(ButtonType.Cancel) =>
+        alert.close() // close alert
+    }
 
   end handleExit
 
