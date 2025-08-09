@@ -46,13 +46,13 @@
                   <Label text="Water" GridPane.rowIndex="1" />
                   <Label text="Fodder" GridPane.rowIndex="2" />
                   <Label text="Season" GridPane.rowIndex="3" />
-                  <Label layoutX="10.0" layoutY="16.0" text="Current Money" GridPane.columnIndex="2" />
-                  <Label layoutX="119.0" layoutY="16.0" text="Current Water" GridPane.columnIndex="2" GridPane.rowIndex="1" />
-                  <Label layoutX="119.0" layoutY="47.0" text="Current Fodder" GridPane.columnIndex="2" GridPane.rowIndex="2" />
-                  <Label layoutX="119.0" layoutY="77.0" text="Current Season" GridPane.columnIndex="2" GridPane.rowIndex="3" />
-                  <Label layoutX="135.0" layoutY="16.0" text="Current Money" GridPane.columnIndex="3" />
-                  <Label layoutX="260.0" layoutY="16.0" text="Change Water" GridPane.columnIndex="3" GridPane.rowIndex="1" />
-                  <Label layoutX="260.0" layoutY="47.0" text="Change Fodder" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+                  <Label fx:id="currentMoneyLabel" layoutX="10.0" layoutY="16.0" text="Current Money" GridPane.columnIndex="2" />
+                  <Label fx:id="currentWaterLabel" layoutX="119.0" layoutY="16.0" text="Current Water" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                  <Label fx:id="currentFodderLabel" layoutX="119.0" layoutY="47.0" text="Current Fodder" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                  <Label fx:id="currentSeasonLabel" layoutX="119.0" layoutY="77.0" text="Current Season" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+                  <Label fx:id="changeMoneyLabel" layoutX="135.0" layoutY="16.0" text="Change Money" GridPane.columnIndex="3" />
+                  <Label fx:id="changeWaterLabel" layoutX="260.0" layoutY="16.0" text="Change Water" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+                  <Label fx:id="changeFodderLabel" layoutX="260.0" layoutY="47.0" text="Change Fodder" GridPane.columnIndex="3" GridPane.rowIndex="2" />
                </children>
             </GridPane>
             <ButtonBar prefHeight="40.0" prefWidth="200.0" GridPane.columnIndex="3" GridPane.columnSpan="5">
