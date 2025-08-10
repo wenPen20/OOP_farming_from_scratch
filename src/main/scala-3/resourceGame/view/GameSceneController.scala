@@ -38,9 +38,10 @@ class GameSceneController():
     changeFodderLabel.text <== 0.asString
   }
 
-  // prevent resource from going below zero
-  def checkResource(amount: Int): Boolean = {
+  def checkCurrentResource(amount: Int): Boolean = {
     var isValid = false
+
+    // prevent resource from going below zero
     if amount < 0 then
       val alert = new Alert(Alert.AlertType.Error):
         initOwner(MainApp.stage)
@@ -53,13 +54,35 @@ class GameSceneController():
     isValid
   }
 
+  // update change display values
+  def updateChangeLabel(labelNumber: Int, changeValue: Int): Unit = {
+    labelNumber match {
+      case 1 =>
+        val currentMoneyChange: Int = changeMoneyLabel.getText.toInt
+        val updatedMoneyChange: Int = currentMoneyChange + changeValue
+        val updatedChangeProperty = ObjectProperty[Int](updatedMoneyChange)
+        changeMoneyLabel.text <== updatedChangeProperty.delegate.asString
+      case 2 =>
+        val currentWaterChange: Int = changeWaterLabel.getText.toInt
+        val updatedWaterChange: Int = currentWaterChange + changeValue
+        val updatedChangeProperty = ObjectProperty[Int](updatedWaterChange)
+        changeWaterLabel.text <== updatedChangeProperty.delegate.asString
+      case 3 =>
+        val currentFodderChange: Int = changeFodderLabel.getText.toInt
+        val updatedFodderChange: Int = currentFodderChange + changeValue
+        val updatedChangeProperty = ObjectProperty[Int](updatedFodderChange)
+        changeFodderLabel.text <== updatedChangeProperty.delegate.asString
+    }
+  }
+
   @FXML
   def handleClickFarm(): Unit = {
-    val currentMoney:Int = currentMoneyLabel.getText.toInt
+    val currentMoney: Int = currentMoneyLabel.getText.toInt
     val updatedMoney: Int = currentMoney - 100
-    if checkResource(updatedMoney) then
+    if checkCurrentResource(updatedMoney) then
       val updatedMoneyProperty = ObjectProperty[Int](updatedMoney)
       currentMoneyLabel.text <== updatedMoneyProperty.delegate.asString
+      updateChangeLabel(1, updatedMoney - currentMoney)
   }
 
   def unlock(): Unit =
