@@ -54,7 +54,7 @@
                   <Label fx:id="changeFodderLabel" layoutX="260.0" layoutY="47.0" text="Change Fodder" GridPane.columnIndex="3" GridPane.rowIndex="2" />
                </children>
             </GridPane>
-            <Button layoutX="735.0" layoutY="436.0" mnemonicParsing="false" text="Button" GridPane.columnIndex="4" GridPane.halignment="RIGHT" GridPane.rowIndex="1" />
+            <Button layoutX="735.0" layoutY="436.0" mnemonicParsing="false" text="Goal" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
             <Button layoutX="209.0" layoutY="376.0" mnemonicParsing="false" text="Next Season" GridPane.halignment="RIGHT" GridPane.rowIndex="4" GridPane.valignment="TOP" />
             <Button mnemonicParsing="false" text="Forecast" GridPane.columnIndex="5" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
             <ImageView fitHeight="78.0" fitWidth="90.0" onMouseClicked="#handleClickFarm" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" />

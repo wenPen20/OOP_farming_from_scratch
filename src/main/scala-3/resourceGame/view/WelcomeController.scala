@@ -65,8 +65,9 @@ class WelcomeController():
     // Confirmation alert before exiting application
     val alert = new Alert(Alert.AlertType.Confirmation):
       initOwner(MainApp.stage)
-      title = "You are about to exit the game"
-      headerText = "Are you sure?"
+      title = "Confirm Action"
+      headerText = "You are about to exit game."
+      contentText = "Are you sure?"
     // Show alert and wait for response
     val result = alert.showAndWait()
 

@@ -28,8 +28,9 @@ class GameSettingsController():
     // Confirmation alert before returning to login page
     val alert = new Alert(Alert.AlertType.Confirmation):
       initOwner(MainApp.stage)
-      title = "You are about to return to main menu"
-      headerText = "Are you sure?"
+      title = "Confirm Action"
+      headerText = "You are about to return to main menu."
+      contentText = "Are you sure?"
     // Show alert and wait for response
     val result = alert.showAndWait()
 
@@ -58,8 +59,9 @@ class GameSettingsController():
     // Confirmation alert before returning to login page
     val alert = new Alert(Alert.AlertType.Confirmation):
       initOwner(MainApp.stage)
-      title = "You are about to exit game"
-      headerText = "Are you sure?"
+      title = "Confirm Action"
+      headerText = "You are about to exit game."
+      contentText = "Are you sure?"
     // Show alert and wait for response
     val result = alert.showAndWait()
 

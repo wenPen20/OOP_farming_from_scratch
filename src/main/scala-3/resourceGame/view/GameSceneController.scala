@@ -3,8 +3,10 @@ package resourceGame.view
 import javafx.event.ActionEvent
 import javafx.fxml.FXML
 import javafx.scene.control.Label
+import resourceGame.MainApp
 import scalafx.Includes.*
 import scalafx.beans.property.{ObjectProperty, StringProperty}
+import scalafx.scene.control.Alert
 
 @FXML
 class GameSceneController():
@@ -25,7 +27,6 @@ class GameSceneController():
   var initSeason = StringProperty("Summer")
   var score = ObjectProperty[Int](0)
 
-
   def initializeGameResources(): Unit = {
     currentMoneyLabel.text <== initMoney.delegate.asString
     currentWaterLabel.text <== initWater.delegate.asString
@@ -36,14 +37,29 @@ class GameSceneController():
     changeWaterLabel.text <== 0.asString
     changeFodderLabel.text <== 0.asString
   }
-  
+
+  // prevent resource from going below zero
+  def checkResource(amount: Int): Boolean = {
+    var isValid = false
+    if amount < 0 then
+      val alert = new Alert(Alert.AlertType.Error):
+        initOwner(MainApp.stage)
+        title = "Insufficient Resource"
+        headerText = "You do not have enough resources to perform this action."
+      alert.showAndWait()
+    else
+      isValid = true
+
+    isValid
+  }
+
   @FXML
-  def handleClickFarm(action:ActionEvent): Unit = {
-    //    currentMoneyLabel.text <== GameHandler().money.delegate.asString
-    //    print(currentMoneyLabel.text.value)
+  def handleClickFarm(): Unit = {
     val currentMoney:Int = currentMoneyLabel.getText.toInt
-    val updatedMoney:Int = currentMoney - 100
-    currentMoneyLabel.text <== updatedMoney.asString
+    val updatedMoney: Int = currentMoney - 100
+    if checkResource(updatedMoney) then
+      val updatedMoneyProperty = ObjectProperty[Int](updatedMoney)
+      currentMoneyLabel.text <== updatedMoneyProperty.delegate.asString
   }
 
   def unlock(): Unit =
