@@ -88,13 +88,14 @@ object MainApp extends JFXApp3:
       scene = new Scene():
         root = rootLayout
     val rootController = rootLoader.getController[GameSceneRootLayoutController]
-    rootController.initializeGameResources()
+    
 
     val gameScenePage = getClass.getResource("/resourceGame/view/GameScene.fxml")
     val loader = new FXMLLoader(gameScenePage)
     val pane = loader.load[javafx.scene.layout.AnchorPane]()
     rootPane.foreach(_.setCenter(pane))
     val controller = loader.getController[GameSceneController]
+    controller.initializeGameResources()
     
   end showGameScene
 

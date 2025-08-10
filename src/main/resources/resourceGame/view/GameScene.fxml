@@ -8,50 +8,77 @@
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.RowConstraints?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="resourceGame.view.GameSceneController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="resourceGame.view.GameSceneController">
    <children>
-      <GridPane layoutX="233.0" layoutY="239.0" prefHeight="750.0" prefWidth="1000.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <GridPane layoutX="233.0" layoutY="239.0" minHeight="-Infinity" minWidth="-Infinity" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
         <columnConstraints>
-          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+          <ColumnConstraints hgrow="SOMETIMES" maxWidth="259.79998779296875" minWidth="10.0" prefWidth="144.8000061035156" />
+          <ColumnConstraints hgrow="SOMETIMES" maxWidth="341.0000305175781" minWidth="10.0" prefWidth="161.59999389648436" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="291.20001220703125" minWidth="10.0" prefWidth="166.66669921875" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="267.0000305175781" minWidth="10.0" prefWidth="179.46673583984375" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="223.20000000000005" minWidth="10.0" prefWidth="186.13326416015627" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="180.0" minWidth="10.0" prefWidth="164.06661376953127" />
         </columnConstraints>
         <rowConstraints>
           <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
             <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
             <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
           <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
           <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
+            <GridPane GridPane.columnSpan="2">
+               <columnConstraints>
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+               </columnConstraints>
+               <rowConstraints>
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+               </rowConstraints>
+               <children>
+                  <Label text="Money" />
+                  <Label text="Water" GridPane.rowIndex="1" />
+                  <Label text="Fodder" GridPane.rowIndex="2" />
+                  <Label text="Season" GridPane.rowIndex="3" />
+                  <Label fx:id="currentMoneyLabel" layoutX="10.0" layoutY="16.0" text="Current Money" GridPane.columnIndex="2" />
+                  <Label fx:id="currentWaterLabel" layoutX="119.0" layoutY="16.0" text="Current Water" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                  <Label fx:id="currentFodderLabel" layoutX="119.0" layoutY="47.0" text="Current Fodder" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                  <Label fx:id="currentSeasonLabel" layoutX="119.0" layoutY="77.0" text="Current Season" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+                  <Label fx:id="changeMoneyLabel" layoutX="135.0" layoutY="16.0" text="Change Money" GridPane.columnIndex="3" />
+                  <Label fx:id="changeWaterLabel" layoutX="260.0" layoutY="16.0" text="Change Water" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+                  <Label fx:id="changeFodderLabel" layoutX="260.0" layoutY="47.0" text="Change Fodder" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+               </children>
+            </GridPane>
             <Button layoutX="735.0" layoutY="436.0" mnemonicParsing="false" text="Button" GridPane.columnIndex="4" GridPane.halignment="RIGHT" GridPane.rowIndex="1" />
-            <Button layoutX="209.0" layoutY="376.0" mnemonicParsing="false" text="Next Season" GridPane.halignment="RIGHT" GridPane.rowIndex="5" GridPane.valignment="TOP" />
+            <Button layoutX="209.0" layoutY="376.0" mnemonicParsing="false" text="Next Season" GridPane.halignment="RIGHT" GridPane.rowIndex="4" GridPane.valignment="TOP" />
+            <Button mnemonicParsing="false" text="Forecast" GridPane.columnIndex="5" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
             <ImageView fitHeight="78.0" fitWidth="90.0" onMouseClicked="#handleClickFarm" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
             <Label text="Farm" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="BOTTOM" />
             <ImageView fitHeight="78.0" fitWidth="90.0" layoutX="190.0" layoutY="134.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
             <Label layoutX="247.0" layoutY="244.0" text="Water" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="BOTTOM" />
             <ImageView fitHeight="78.0" fitWidth="90.0" layoutX="340.0" layoutY="134.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
             <Label layoutX="412.0" layoutY="244.0" text="Barn" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="BOTTOM" />
-            <ImageView fitHeight="78.0" fitWidth="90.0" layoutX="190.0" layoutY="134.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
-            <Label layoutX="221.0" layoutY="209.0" text="Farm Plot" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="BOTTOM" />
-            <ImageView fitHeight="78.0" fitWidth="90.0" layoutX="160.0" layoutY="351.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
-            <Label text="Farm Plot" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="BOTTOM" />
-            <ImageView fitHeight="78.0" fitWidth="90.0" layoutX="310.0" layoutY="351.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
-            <Label layoutX="209.0" layoutY="426.0" text="Farm Plot" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="BOTTOM" />
-            <ImageView fitHeight="78.0" fitWidth="90.0" layoutX="160.0" layoutY="351.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="4" />
-            <Label layoutX="509.0" layoutY="426.0" text="Farm Plot" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.valignment="BOTTOM" />
-            <ImageView fitHeight="78.0" fitWidth="90.0" layoutX="160.0" layoutY="459.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="4" />
-            <Label layoutX="160.0" layoutY="489.0" text="Farm Plot" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.valignment="BOTTOM" />
-            <ImageView fitHeight="78.0" fitWidth="90.0" layoutX="310.0" layoutY="459.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="4" />
-            <Label layoutX="310.0" layoutY="489.0" text="Farm Plot" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.valignment="BOTTOM" />
-            <ImageView fitHeight="78.0" fitWidth="90.0" layoutX="460.0" layoutY="351.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
-            <Label layoutX="509.0" layoutY="535.0" text="Animal Pen" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="BOTTOM" />
-            <ImageView fitHeight="78.0" fitWidth="90.0" layoutX="460.0" layoutY="459.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="4" />
-            <Label layoutX="610.0" layoutY="380.0" text="Animal Pen" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.valignment="BOTTOM" />
+            <ImageView fitHeight="78.0" fitWidth="90.0" layoutX="190.0" layoutY="134.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
+            <Label layoutX="221.0" layoutY="209.0" text="Farm Plot" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="BOTTOM" />
+            <ImageView fitHeight="78.0" fitWidth="90.0" layoutX="160.0" layoutY="351.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
+            <Label text="Farm Plot" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="BOTTOM" />
+            <ImageView fitHeight="78.0" fitWidth="90.0" layoutX="310.0" layoutY="351.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
+            <Label layoutX="209.0" layoutY="426.0" text="Farm Plot" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="BOTTOM" />
+            <ImageView fitHeight="78.0" fitWidth="90.0" layoutX="160.0" layoutY="351.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
+            <Label layoutX="509.0" layoutY="426.0" text="Farm Plot" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="BOTTOM" />
+            <ImageView fitHeight="78.0" fitWidth="90.0" layoutX="160.0" layoutY="459.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
+            <Label layoutX="160.0" layoutY="489.0" text="Farm Plot" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="BOTTOM" />
+            <ImageView fitHeight="78.0" fitWidth="90.0" layoutX="310.0" layoutY="459.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
+            <Label layoutX="310.0" layoutY="489.0" text="Farm Plot" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="BOTTOM" />
+            <ImageView fitHeight="78.0" fitWidth="90.0" layoutX="460.0" layoutY="351.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
+            <Label layoutX="509.0" layoutY="535.0" text="Animal Pen" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="BOTTOM" />
+            <ImageView fitHeight="78.0" fitWidth="90.0" layoutX="460.0" layoutY="459.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
+            <Label layoutX="610.0" layoutY="380.0" text="Animal Pen" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="BOTTOM" />
          </children>
       </GridPane>
    </children>
