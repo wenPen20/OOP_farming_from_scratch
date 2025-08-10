@@ -8,6 +8,8 @@ import resourceGame.MainApp
 import scalafx.Includes.*
 import scalafx.beans.property.{ObjectProperty, StringProperty}
 import scalafx.scene.control.{Alert, ButtonType}
+import scalafx.scene.image.Image
+import scalafx.scene.input.MouseEvent
 
 @FXML
 class GameSceneController():
@@ -54,15 +56,29 @@ class GameSceneController():
   var initSeason = StringProperty("Summer")
   var score = ObjectProperty[Int](0)
 
+  // Initial construction site image
+  val constructionImage = new Image("resourceGame/images/Construction_Site.png")
+
   def initializeGameResources(): Unit = {
+    // initialize current resource labels
     currentMoneyLabel.text <== initMoney.delegate.asString
     currentWaterLabel.text <== initWater.delegate.asString
     currentFodderLabel.text <== initFodder.delegate.asString
     currentSeasonLabel.text <== initSeason.delegate
 
+    // initialize change resource labels
     changeMoneyLabel.text <== 0.asString
     changeWaterLabel.text <== 0.asString
     changeFodderLabel.text <== 0.asString
+
+
+    // set them in a list
+    val imageViewList = List(farmImageView, waterImageView, barnImageView,
+      farmPlot1ImageView, farmPlot2ImageView, farmPlot3ImageView, farmPlot4ImageView,
+      farmPlot5ImageView, farmPlot6ImageView, animalPen1ImageView, animalPen2ImageView)
+
+    // initialize images for all construction plots
+    imageViewList.foreach(_.image = constructionImage)
   }
 
   def checkCurrentResource(amount: Int): Boolean = {
@@ -101,8 +117,9 @@ class GameSceneController():
         changeFodderLabel.text <== updatedChangeProperty.delegate.asString
     }
   }
+
   def confirmAction(): Unit = {
-    // Confirmation alert before returning to login page
+    // Confirmation alert
     val alert = new Alert(Alert.AlertType.Confirmation):
       initOwner(MainApp.stage)
       title = "Confirm Action"
@@ -120,6 +137,10 @@ class GameSceneController():
   @FXML
   def handleClickFarm(): Unit = {
     unlock(1)
+    farmImageView.image = new Image("resourceGame/images/Farm_House.png")
+    farmImageView.onMouseClicked = (e:MouseEvent) => {
+      print("To be Implemented")
+    }
   }
   @FXML
   def handleClickWater(): Unit = {
@@ -132,6 +153,7 @@ class GameSceneController():
   @FXML
   def handleClickFarmPlot1(): Unit = {
     unlock(4)
+    farmPlot1ComboBox.visible = true
   }
   @FXML
   def handleClickFarmPlot2(): Unit = {
