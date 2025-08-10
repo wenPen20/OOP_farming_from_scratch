@@ -145,10 +145,18 @@ class GameSceneController():
   @FXML
   def handleClickWater(): Unit = {
     unlock(2)
+    waterImageView.image = new Image("resourceGame/images/Water_Tank.png")
+    waterImageView.onMouseClicked = (e: MouseEvent) => {
+      print("To be Implemented")
+    }
   }
   @FXML
   def handleClickBarn(): Unit = {
     unlock(3)
+    barnImageView.image = new Image("resourceGame/images/Barn_House.png")
+    barnImageView.onMouseClicked = (e: MouseEvent) => {
+      print("To be Implemented")
+    }
   }
   @FXML
   def handleClickFarmPlot1(): Unit = {
@@ -158,30 +166,37 @@ class GameSceneController():
   @FXML
   def handleClickFarmPlot2(): Unit = {
     unlock(5)
+    farmPlot2ComboBox.visible = true
   }
   @FXML
   def handleClickFarmPlot3(): Unit = {
     unlock(6)
+    farmPlot3ComboBox.visible = true
   }
   @FXML
   def handleClickFarmPlot4(): Unit = {
     unlock(7)
+    farmPlot4ComboBox.visible = true
   }
   @FXML
   def handleClickFarmPlot5(): Unit = {
     unlock(8)
+    farmPlot5ComboBox.visible = true
   }
   @FXML
   def handleClickFarmPlot6(): Unit = {
     unlock(9)
+    farmPlot6ComboBox.visible = true
   }
   @FXML
   def handleClickAnimalPen1(): Unit = {
     unlock(10)
+    animalPen1ComboBox.visible = true
   }
   @FXML
   def handleClickAnimalPen2(): Unit = {
     unlock(11)
+    animalPen2ComboBox.visible = true
   }
 
   // handle unlocking the 11 unlocks
