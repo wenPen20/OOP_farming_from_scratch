@@ -2,7 +2,8 @@ package resourceGame.view
 
 import javafx.event.ActionEvent
 import javafx.fxml.FXML
-import javafx.scene.control.Label
+import javafx.scene.control.{ComboBox, Label}
+import javafx.scene.image.ImageView
 import resourceGame.MainApp
 import scalafx.Includes.*
 import scalafx.beans.property.{ObjectProperty, StringProperty}
@@ -12,15 +13,41 @@ import scalafx.scene.control.{Alert, ButtonType}
 class GameSceneController():
 
   // fx:id labels
+  // current resource labels variables
   @FXML var currentMoneyLabel: Label = _
   @FXML var currentWaterLabel: Label = _
   @FXML var currentFodderLabel: Label = _
   @FXML var currentSeasonLabel: Label = _
 
+  // change resource labels variables
   @FXML var changeMoneyLabel: Label = _
   @FXML var changeWaterLabel: Label = _
   @FXML var changeFodderLabel: Label = _
 
+  // imageView variables
+  @FXML var farmImageView : ImageView = _
+  @FXML var waterImageView : ImageView = _
+  @FXML var barnImageView : ImageView = _
+  @FXML var farmPlot1ImageView : ImageView = _
+  @FXML var farmPlot2ImageView : ImageView = _
+  @FXML var farmPlot3ImageView : ImageView = _
+  @FXML var farmPlot4ImageView : ImageView = _
+  @FXML var farmPlot5ImageView : ImageView = _
+  @FXML var farmPlot6ImageView : ImageView = _
+  @FXML var animalPen1ImageView : ImageView = _
+  @FXML var animalPen2ImageView : ImageView = _
+
+  // comboBox variables
+  @FXML var farmPlot1ComboBox: ComboBox[String] = _
+  @FXML var farmPlot2ComboBox: ComboBox[String] = _
+  @FXML var farmPlot3ComboBox: ComboBox[String] = _
+  @FXML var farmPlot4ComboBox: ComboBox[String] = _
+  @FXML var farmPlot5ComboBox: ComboBox[String] = _
+  @FXML var farmPlot6ComboBox: ComboBox[String] = _
+  @FXML var animalPen1ComboBox: ComboBox[String] = _
+  @FXML var animalPen2ComboBox: ComboBox[String] = _
+
+  // Initial resources
   var initMoney = ObjectProperty[Int](1000)
   var initWater = ObjectProperty[Int](100)
   var initFodder = ObjectProperty[Int](0)
@@ -164,6 +191,7 @@ class GameSceneController():
     }
   }
 
+  // update change label
   def spendResource(labelNumber: Int, label: Label, cost: Int): Unit = {
     val currentValue: Int = label.getText.toInt
     val updatedValue: Int = currentValue - cost
@@ -171,6 +199,11 @@ class GameSceneController():
       val updatedValueProperty = ObjectProperty[Int](updatedValue)
       label.text <== updatedValueProperty.delegate.asString
       updateChangeLabel(labelNumber, updatedValue - currentValue)
+  }
+
+  // disable unlock function, and enable farmPlot, animalPen functions
+  def handleUnlock(): Unit = {
+
   }
 
   def sell(): Unit =

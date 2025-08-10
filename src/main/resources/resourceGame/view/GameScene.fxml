@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
@@ -57,28 +58,36 @@
             <Button layoutX="735.0" layoutY="436.0" mnemonicParsing="false" onAction="#handleGoal" text="Goal" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
             <Button layoutX="209.0" layoutY="376.0" mnemonicParsing="false" onAction="#handleNextSeason" text="Next Season" GridPane.halignment="RIGHT" GridPane.rowIndex="4" GridPane.valignment="TOP" />
             <Button mnemonicParsing="false" onAction="#handleForecast" text="Forecast" GridPane.columnIndex="5" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
-            <ImageView fitHeight="78.0" fitWidth="90.0" onMouseClicked="#handleClickFarm" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
-            <Label text="Farm" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="BOTTOM" />
-            <ImageView fitHeight="78.0" fitWidth="90.0" layoutX="190.0" layoutY="134.0" onMouseClicked="#handleClickWater" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
-            <Label layoutX="247.0" layoutY="244.0" text="Water" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="BOTTOM" />
-            <ImageView fitHeight="78.0" fitWidth="90.0" layoutX="340.0" layoutY="134.0" onMouseClicked="#handleClickBarn" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
-            <Label layoutX="412.0" layoutY="244.0" text="Barn" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="BOTTOM" />
-            <ImageView fitHeight="78.0" fitWidth="90.0" layoutX="190.0" layoutY="134.0" onMouseClicked="#handleClickFarmPlot1" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
-            <Label layoutX="221.0" layoutY="209.0" text="Farm Plot" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="BOTTOM" />
-            <ImageView fitHeight="78.0" fitWidth="90.0" layoutX="160.0" layoutY="351.0" onMouseClicked="#handleClickFarmPlot2" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
-            <Label text="Farm Plot" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="BOTTOM" />
-            <ImageView fitHeight="78.0" fitWidth="90.0" layoutX="310.0" layoutY="351.0" onMouseClicked="#handleClickFarmPlot3" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
-            <Label layoutX="209.0" layoutY="426.0" text="Farm Plot" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="BOTTOM" />
-            <ImageView fitHeight="78.0" fitWidth="90.0" layoutX="160.0" layoutY="351.0" onMouseClicked="#handleClickFarmPlot4" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
-            <Label layoutX="509.0" layoutY="426.0" text="Farm Plot" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="BOTTOM" />
-            <ImageView fitHeight="78.0" fitWidth="90.0" layoutX="160.0" layoutY="459.0" onMouseClicked="#handleClickFarmPlot5" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
-            <Label layoutX="160.0" layoutY="489.0" text="Farm Plot" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="BOTTOM" />
-            <ImageView fitHeight="78.0" fitWidth="90.0" layoutX="310.0" layoutY="459.0" onMouseClicked="#handleClickFarmPlot6" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
-            <Label layoutX="310.0" layoutY="489.0" text="Farm Plot" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="BOTTOM" />
-            <ImageView fitHeight="78.0" fitWidth="90.0" layoutX="460.0" layoutY="351.0" onMouseClicked="#handleClickAnimalPen1" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
-            <Label layoutX="509.0" layoutY="535.0" text="Animal Pen" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="BOTTOM" />
-            <ImageView fitHeight="78.0" fitWidth="90.0" layoutX="460.0" layoutY="459.0" onMouseClicked="#handleClickAnimalPen2" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
-            <Label layoutX="610.0" layoutY="380.0" text="Animal Pen" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="BOTTOM" />
+            <ImageView fx:id="farmImageView" fitHeight="78.0" fitWidth="90.0" onMouseClicked="#handleClickFarm" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
+            <Label text="Farm" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="TOP" />
+            <ImageView fx:id="waterImageView" fitHeight="78.0" fitWidth="90.0" layoutX="190.0" layoutY="134.0" onMouseClicked="#handleClickWater" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
+            <Label layoutX="247.0" layoutY="244.0" text="Water" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="TOP" />
+            <ImageView fx:id="barnImageView" fitHeight="78.0" fitWidth="90.0" layoutX="340.0" layoutY="134.0" onMouseClicked="#handleClickBarn" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
+            <Label layoutX="412.0" layoutY="244.0" text="Barn" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="TOP" />
+            <ComboBox fx:id="farmPlot1ComboBox" layoutX="10.0" layoutY="68.0" prefWidth="150.0" visible="false" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="BOTTOM" />
+            <ImageView fx:id="farmPlot1ImageView" fitHeight="78.0" fitWidth="90.0" layoutX="190.0" layoutY="134.0" onMouseClicked="#handleClickFarmPlot1" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
+            <Label layoutX="221.0" layoutY="209.0" text="Farm Plot" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="TOP" />
+            <ComboBox fx:id="farmPlot2ComboBox" prefWidth="150.0" visible="false" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="BOTTOM" />
+            <ImageView fx:id="farmPlot2ImageView" fitHeight="78.0" fitWidth="90.0" layoutX="160.0" layoutY="351.0" onMouseClicked="#handleClickFarmPlot2" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
+            <Label text="Farm Plot" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="TOP" />
+            <ComboBox fx:id="farmPlot3ComboBox" layoutX="160.0" layoutY="151.0" prefWidth="150.0" visible="false" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="BOTTOM" />
+            <ImageView fx:id="farmPlot3ImageView" fitHeight="78.0" fitWidth="90.0" layoutX="310.0" layoutY="351.0" onMouseClicked="#handleClickFarmPlot3" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
+            <Label layoutX="209.0" layoutY="426.0" text="Farm Plot" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="TOP" />
+            <ComboBox fx:id="farmPlot4ComboBox" layoutX="10.0" layoutY="68.0" prefWidth="150.0" visible="false" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="BOTTOM" />
+            <ImageView fx:id="farmPlot4ImageView" fitHeight="78.0" fitWidth="90.0" layoutX="160.0" layoutY="351.0" onMouseClicked="#handleClickFarmPlot4" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
+            <Label layoutX="509.0" layoutY="426.0" text="Farm Plot" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="TOP" />
+            <ComboBox fx:id="farmPlot5ComboBox" layoutX="160.0" layoutY="432.0" prefWidth="150.0" visible="false" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="BOTTOM" />
+            <ImageView fx:id="farmPlot5ImageView" fitHeight="78.0" fitWidth="90.0" layoutX="160.0" layoutY="459.0" onMouseClicked="#handleClickFarmPlot5" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
+            <Label layoutX="160.0" layoutY="489.0" text="Farm Plot" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="TOP" />
+            <ComboBox fx:id="farmPlot6ComboBox" layoutX="323.0" layoutY="432.0" prefWidth="150.0" visible="false" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="BOTTOM" />
+            <ImageView fx:id="farmPlot6ImageView" fitHeight="78.0" fitWidth="90.0" layoutX="310.0" layoutY="459.0" onMouseClicked="#handleClickFarmPlot6" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
+            <Label layoutX="310.0" layoutY="489.0" text="Farm Plot" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="TOP" />
+            <ComboBox fx:id="animalPen1ComboBox" layoutX="496.0" layoutY="432.0" prefWidth="150.0" visible="false" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="BOTTOM" />
+            <ImageView fx:id="animalPen1ImageView" fitHeight="78.0" fitWidth="90.0" layoutX="460.0" layoutY="351.0" onMouseClicked="#handleClickAnimalPen1" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
+            <Label layoutX="509.0" layoutY="535.0" text="Animal Pen" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="TOP" />
+            <ComboBox fx:id="animalPen2ComboBox" layoutX="10.0" layoutY="68.0" prefWidth="150.0" visible="false" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="BOTTOM" />
+            <ImageView fx:id="animalPen2ImageView" fitHeight="78.0" fitWidth="90.0" layoutX="460.0" layoutY="459.0" onMouseClicked="#handleClickAnimalPen2" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
+            <Label layoutX="610.0" layoutY="380.0" text="Animal Pen" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="TOP" />
          </children>
       </GridPane>
    </children>
