@@ -179,4 +179,19 @@ class GameSceneController():
   def handleDisplay(): Unit =
     ???
 
+  @FXML
+  def handleGoal(): Unit = {
+
+  }
+
+  @FXML
+  def handleNextSeason(): Unit = {
+
+  }
+
+  @FXML
+  def handleForecast(): Unit = {
+
+  }
+
 
