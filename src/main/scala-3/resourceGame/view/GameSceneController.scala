@@ -6,7 +6,7 @@ import javafx.scene.control.Label
 import resourceGame.MainApp
 import scalafx.Includes.*
 import scalafx.beans.property.{ObjectProperty, StringProperty}
-import scalafx.scene.control.Alert
+import scalafx.scene.control.{Alert, ButtonType}
 
 @FXML
 class GameSceneController():
@@ -74,22 +74,104 @@ class GameSceneController():
         changeFodderLabel.text <== updatedChangeProperty.delegate.asString
     }
   }
+  def confirmAction(): Unit = {
+    // Confirmation alert before returning to login page
+    val alert = new Alert(Alert.AlertType.Confirmation):
+      initOwner(MainApp.stage)
+      title = "Confirm Action"
+      headerText = "Are you sure?"
+    // Show alert and wait for response
+    val result = alert.showAndWait()
+    result match {
+      case Some(ButtonType.OK) =>
+        alert.close()
+      case Some(ButtonType.Cancel) =>
+        alert.close()
+    }
+  }
 
   @FXML
   def handleClickFarm(): Unit = {
-    val currentMoney: Int = currentMoneyLabel.getText.toInt
-    val updatedMoney: Int = currentMoney - 100
-    if checkCurrentResource(updatedMoney) then
-      val updatedMoneyProperty = ObjectProperty[Int](updatedMoney)
-      currentMoneyLabel.text <== updatedMoneyProperty.delegate.asString
-      updateChangeLabel(1, updatedMoney - currentMoney)
+    unlock(1)
+  }
+  @FXML
+  def handleClickWater(): Unit = {
+    unlock(2)
+  }
+  @FXML
+  def handleClickBarn(): Unit = {
+    unlock(3)
+  }
+  @FXML
+  def handleClickFarmPlot1(): Unit = {
+    unlock(4)
+  }
+  @FXML
+  def handleClickFarmPlot2(): Unit = {
+    unlock(5)
+  }
+  @FXML
+  def handleClickFarmPlot3(): Unit = {
+    unlock(6)
+  }
+  @FXML
+  def handleClickFarmPlot4(): Unit = {
+    unlock(7)
+  }
+  @FXML
+  def handleClickFarmPlot5(): Unit = {
+    unlock(8)
+  }
+  @FXML
+  def handleClickFarmPlot6(): Unit = {
+    unlock(9)
+  }
+  @FXML
+  def handleClickAnimalPen1(): Unit = {
+    unlock(10)
+  }
+  @FXML
+  def handleClickAnimalPen2(): Unit = {
+    unlock(11)
   }
 
-  def unlock(): Unit =
-    ???
+  // handle unlocking the 11 unlocks
+  def unlock(labelNumber: Int): Unit = {
 
-  def buy(): Unit =
-    ???
+    labelNumber match {
+      case 1 =>
+        spendResource(1, currentMoneyLabel, 100)
+      case 2 =>
+        spendResource(1, currentMoneyLabel, 100)
+      case 3 =>
+        spendResource(1, currentMoneyLabel, 100)
+      case 4 =>
+        spendResource(1, currentMoneyLabel, 100)
+      case 5 =>
+        spendResource(1, currentMoneyLabel, 100)
+      case 6 =>
+        spendResource(1, currentMoneyLabel, 100)
+      case 7 =>
+        spendResource(1, currentMoneyLabel, 100)
+      case 8 =>
+        spendResource(1, currentMoneyLabel, 100)
+      case 9 =>
+        spendResource(1, currentMoneyLabel, 100)
+      case 10 =>
+        spendResource(1, currentMoneyLabel, 100)
+      case 11 =>
+        spendResource(1, currentMoneyLabel, 100)
+    }
+  }
+
+  def spendResource(labelNumber: Int, label: Label, cost: Int): Unit = {
+    val currentValue: Int = label.getText.toInt
+    val updatedValue: Int = currentValue - cost
+    if checkCurrentResource(updatedValue) then
+      val updatedValueProperty = ObjectProperty[Int](updatedValue)
+      label.text <== updatedValueProperty.delegate.asString
+      updateChangeLabel(labelNumber, updatedValue - currentValue)
+  }
 
   def sell(): Unit =
     ???
