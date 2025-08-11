@@ -3,17 +3,17 @@ package resourceGame.model
 import javafx.scene.control.ComboBox
 import scalafx.scene.image.ImageView
 
-abstract class Plot(val id: Int, val imageView: ImageView, val isDeveloped: Boolean):
+abstract class Plot(val id: Int, var imageView: ImageView, var isDeveloped: Boolean, val unlockCost: Int):
 
 end Plot
 
-class BuildingPlot(_id: Int, _imageView: ImageView, _isDeveloped: Boolean)
-  extends Plot(_id, _imageView, _isDeveloped):
+class BuildingPlot(_id: Int, _imageView: ImageView, _isDeveloped: Boolean, _unlockCost: Int)
+  extends Plot(_id, _imageView, _isDeveloped, _unlockCost):
 
 end BuildingPlot
 
-class ContainerPlot(_id: Int, _imageView: ImageView, _isDeveloped: Boolean, val comboBox: ComboBox[String], val isContain: Boolean)
-  extends Plot(_id, _imageView, _isDeveloped):
+class ContainerPlot(_id: Int, _imageView: ImageView, _isDeveloped: Boolean, _unlockCost: Int, val comboBox: ComboBox[String],var isContain: Boolean)
+  extends Plot(_id, _imageView, _isDeveloped, _unlockCost):
 
 end ContainerPlot
 
