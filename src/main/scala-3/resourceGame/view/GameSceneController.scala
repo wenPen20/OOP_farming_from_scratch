@@ -5,7 +5,8 @@ import javafx.fxml.FXML
 import javafx.scene.control.{ComboBox, Label}
 import javafx.scene.image.ImageView
 import resourceGame.MainApp
-import resourceGame.model.{Animal, BuildingPlot, ConfirmAction, ContainerPlot, Crop, Plot}
+import resourceGame.model.{Animal, BuildingPlot, ContainerPlot, Crop, Plot}
+import resourceGame.util.DialogBox
 import scalafx.Includes.*
 import scalafx.beans.property.{ObjectProperty, StringProperty}
 import scalafx.scene.control.{Alert, ButtonType}
@@ -53,28 +54,16 @@ class GameSceneController():
   @FXML
   def handleClickFarm(): Unit = {
     handleClickPlot(1)
-    farmImageView.image = new Image("resourceGame/images/Farm_House.png")
-    farmImageView.onMouseClicked = (e: MouseEvent) => {
-      print("To be Implemented") // SHOW MODAL
-    }
   }
 
   @FXML
   def handleClickWater(): Unit = {
     handleClickPlot(2)
-    waterImageView.image = new Image("resourceGame/images/Water_Tank.png")
-    waterImageView.onMouseClicked = (e: MouseEvent) => {
-      print("To be Implemented") // SHOW MODAL
-    }
   }
 
   @FXML
   def handleClickBarn(): Unit = {
     handleClickPlot(3)
-    barnImageView.image = new Image("resourceGame/images/Barn_House.png")
-    barnImageView.onMouseClicked = (e: MouseEvent) => {
-      print("To be Implemented") // SHOW MODAL
-    }
   }
 
   @FXML
@@ -137,7 +126,7 @@ class GameSceneController():
 
   // initialize plot list
   var plots: List[Plot] = null
-  val confirmationMessage: ConfirmAction = new ConfirmAction()
+  val dialogBoxControl: DialogBox = new DialogBox()
 
   def initializeGameResources(): Unit = {
     // initialize current resource labels
@@ -201,7 +190,7 @@ class GameSceneController():
     for (plot <- plots) {
       if (plot.id == plotId) then {
         if !plot.isDeveloped then {
-          if confirmationMessage.confirmAction(plot.unlockCost) then
+          if dialogBoxControl.confirmAction(1, plot.unlockCost) then
             val isSuccessful = spendResource(1, currentMoneyLabel, plot.unlockCost)
             if isSuccessful then
               plot.isDeveloped = true
@@ -216,7 +205,21 @@ class GameSceneController():
                     containerPlot.imageView.image = new Image("resourceGame/images/Animal_Pen_Empty.png")
 
                 case buildingPlot: BuildingPlot =>
-                  None
+                  if buildingPlot.id == 1 then {
+                    buildingPlot.imageView.image = new Image("resourceGame/images/Farm_House.png")
+                    buildingPlot.imageView.onMouseClicked = (e: MouseEvent) =>
+                      print("To be Implemented") // SHOW MODAL
+                  }
+                  if buildingPlot.id == 2 then {
+                    buildingPlot.imageView.image = new Image("resourceGame/images/Water_Tank.png")
+                    buildingPlot.imageView.onMouseClicked = (e: MouseEvent) =>
+                      print("To be Implemented") // SHOW MODAL
+                  }
+                  if buildingPlot.id == 3 then {
+                    buildingPlot.imageView.image = new Image("resourceGame/images/Barn_House.png")
+                    buildingPlot.imageView.onMouseClicked = (e: MouseEvent) =>
+                      print("To be Implemented") // SHOW MODAL
+                  }
               }
         }
       }

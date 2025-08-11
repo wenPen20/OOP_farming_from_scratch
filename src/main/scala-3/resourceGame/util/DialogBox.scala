@@ -1,17 +1,27 @@
-package resourceGame.model
+package resourceGame.util
 
 import resourceGame.MainApp
 import scalafx.scene.control.{Alert, ButtonType}
 
-class ConfirmAction():
-
+class DialogBox():
   // confirmation prompt with cost
-  def confirmAction(cost: Int): Boolean = {
+  def confirmAction(dialogueType: Int, dialogValue: Int): Boolean = {
+
+    var headText: String = ""
+    
+    dialogueType match
+      case 1 => // money
+        headText = s"Spend $dialogValue money to do this?"
+      case 2 => // water
+        headText = s"Spend $dialogValue water to do this?"
+      case 3 =>
+        headText = s"Spend $dialogValue fodder to do this?"
+    
     // Confirmation alert
     val alert = new Alert(Alert.AlertType.Confirmation):
       initOwner(MainApp.stage)
       title = "Confirm Action"
-      headerText = s"Spend $cost to do this?"
+      headerText = headText
     // Show alert and wait for response
     val result = alert.showAndWait()
     result match {
@@ -43,4 +53,4 @@ class ConfirmAction():
     }
   }
 
-end ConfirmAction
+end DialogBox
