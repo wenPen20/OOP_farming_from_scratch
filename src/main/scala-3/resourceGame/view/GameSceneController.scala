@@ -5,6 +5,7 @@ import javafx.fxml.FXML
 import javafx.scene.control.{ComboBox, Label}
 import javafx.scene.image.ImageView
 import resourceGame.MainApp
+import resourceGame.model.{Animal, ContainerPlot, BuildingPlot, Crop, Plot}
 import scalafx.Includes.*
 import scalafx.beans.property.{ObjectProperty, StringProperty}
 import scalafx.scene.control.{Alert, ButtonType}
@@ -27,27 +28,27 @@ class GameSceneController():
   @FXML var changeFodderLabel: Label = _ //change label number 3
 
   // imageView variables
-  @FXML var farmImageView : ImageView = _ //plot number 1
-  @FXML var waterImageView : ImageView = _ //plot number 2
-  @FXML var barnImageView : ImageView = _ //plot number 3
-  @FXML var farmPlot1ImageView : ImageView = _ //plot number 4
-  @FXML var farmPlot2ImageView : ImageView = _ //plot number 5
-  @FXML var farmPlot3ImageView : ImageView = _ //plot number 6
-  @FXML var farmPlot4ImageView : ImageView = _ //plot number 7
-  @FXML var farmPlot5ImageView : ImageView = _ //plot number 8
-  @FXML var farmPlot6ImageView : ImageView = _ //plot number 9
-  @FXML var animalPen1ImageView : ImageView = _ //plot number 10
-  @FXML var animalPen2ImageView : ImageView = _ //plot number 11
+  @FXML var farmImageView : ImageView = _ //plot id 1
+  @FXML var waterImageView : ImageView = _ //plot id 2
+  @FXML var barnImageView : ImageView = _ //plot id 3
+  @FXML var farmPlot1ImageView : ImageView = _ //plot id 4
+  @FXML var farmPlot2ImageView : ImageView = _ //plot id 5
+  @FXML var farmPlot3ImageView : ImageView = _ //plot id 6
+  @FXML var farmPlot4ImageView : ImageView = _ //plot id 7
+  @FXML var farmPlot5ImageView : ImageView = _ //plot id 8
+  @FXML var farmPlot6ImageView : ImageView = _ //plot id 9
+  @FXML var animalPen1ImageView : ImageView = _ //plot id 10
+  @FXML var animalPen2ImageView : ImageView = _ //plot id 11
 
   // comboBox variables
-  @FXML var farmPlot1ComboBox: ComboBox[String] = _
-  @FXML var farmPlot2ComboBox: ComboBox[String] = _
-  @FXML var farmPlot3ComboBox: ComboBox[String] = _
-  @FXML var farmPlot4ComboBox: ComboBox[String] = _
-  @FXML var farmPlot5ComboBox: ComboBox[String] = _
-  @FXML var farmPlot6ComboBox: ComboBox[String] = _
-  @FXML var animalPen1ComboBox: ComboBox[String] = _
-  @FXML var animalPen2ComboBox: ComboBox[String] = _
+  @FXML var farmPlot1ComboBox: ComboBox[String] = _ //plot id 4
+  @FXML var farmPlot2ComboBox: ComboBox[String] = _ //plot id 5
+  @FXML var farmPlot3ComboBox: ComboBox[String] = _ //plot id 6
+  @FXML var farmPlot4ComboBox: ComboBox[String] = _ //plot id 7
+  @FXML var farmPlot5ComboBox: ComboBox[String] = _ //plot id 8
+  @FXML var farmPlot6ComboBox: ComboBox[String] = _ //plot id 9
+  @FXML var animalPen1ComboBox: ComboBox[String] = _ //plot id 10
+  @FXML var animalPen2ComboBox: ComboBox[String] = _ //plot id 11
 
   @FXML
   def handleClickFarm(): Unit = {
@@ -146,17 +147,26 @@ class GameSceneController():
     changeWaterLabel.text <== 0.asString
     changeFodderLabel.text <== 0.asString
 
-
-    // set them in a list
-    val imageViewList = List(farmImageView, waterImageView, barnImageView,
-      farmPlot1ImageView, farmPlot2ImageView, farmPlot3ImageView, farmPlot4ImageView,
-      farmPlot5ImageView, farmPlot6ImageView, animalPen1ImageView, animalPen2ImageView)
+    // initialize plots
+    val plots: List[Plot] = List(
+      new BuildingPlot(1, farmImageView, false),
+      new BuildingPlot(2, waterImageView, false),
+      new BuildingPlot(3, barnImageView, false),
+      new ContainerPlot(4, farmPlot1ImageView, false, farmPlot1ComboBox, false),
+      new ContainerPlot(5, farmPlot2ImageView, false, farmPlot2ComboBox, false),
+      new ContainerPlot(6, farmPlot3ImageView, false, farmPlot3ComboBox, false),
+      new ContainerPlot(7, farmPlot4ImageView, false, farmPlot4ComboBox, false),
+      new ContainerPlot(8, farmPlot5ImageView, false, farmPlot5ComboBox, false),
+      new ContainerPlot(9, farmPlot6ImageView, false, farmPlot6ComboBox, false),
+      new ContainerPlot(10, animalPen1ImageView, false, animalPen1ComboBox, false),
+      new ContainerPlot(11, animalPen2ImageView, false, animalPen2ComboBox, false)
+    )
 
     // initialize images for all construction plots
-    imageViewList.foreach(_.image = constructionImage)
+    plots.foreach(_.imageView.image = constructionImage)
   }
 
-  def checkCurrentResource(amount: Int): Boolean = {
+  def checkValueAboveZero(amount: Int): Boolean = {
     var isValid = false
 
     // checks if resource goes below zero
@@ -166,16 +176,12 @@ class GameSceneController():
     isValid
   }
 
-  // checks if the plot has been developed
-  def isBuilt(): Boolean = {
-    true
-  }
 
   // update change label
   def spendResource(labelNumber: Int, label: Label, cost: Int): Unit = {
     val currentValue: Int = label.getText.toInt
     val updatedValue: Int = currentValue - cost
-    if checkCurrentResource(updatedValue) then
+    if checkValueAboveZero(updatedValue) then
       val updatedValueProperty = ObjectProperty[Int](updatedValue)
       label.text <== updatedValueProperty.delegate.asString
       updateChangeLabel(labelNumber, updatedValue - currentValue)
