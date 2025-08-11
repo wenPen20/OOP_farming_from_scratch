@@ -5,7 +5,7 @@ import javafx.fxml.FXML
 import javafx.scene.control.{ComboBox, Label}
 import javafx.scene.image.ImageView
 import resourceGame.MainApp
-import resourceGame.model.{Animal, ContainerPlot, BuildingPlot, Crop, Plot}
+import resourceGame.model.{Animal, BuildingPlot, ConfirmAction, ContainerPlot, Crop, Plot}
 import scalafx.Includes.*
 import scalafx.beans.property.{ObjectProperty, StringProperty}
 import scalafx.scene.control.{Alert, ButtonType}
@@ -137,6 +137,7 @@ class GameSceneController():
 
   // initialize plot list
   var plots: List[Plot] = null
+  val confirmationMessage: ConfirmAction = new ConfirmAction()
 
   def initializeGameResources(): Unit = {
     // initialize current resource labels
@@ -200,22 +201,23 @@ class GameSceneController():
     for (plot <- plots) {
       if (plot.id == plotId) then {
         if !plot.isDeveloped then {
-          val isSuccessful = spendResource(1, currentMoneyLabel, plot.unlockCost)
-          if isSuccessful then
-            plot.isDeveloped = true
+          if confirmationMessage.confirmAction(plot.unlockCost) then
+            val isSuccessful = spendResource(1, currentMoneyLabel, plot.unlockCost)
+            if isSuccessful then
+              plot.isDeveloped = true
 
-            plot match {
-              case containerPlot: ContainerPlot =>
-                containerPlot.comboBox.visible = true
-                containerPlot.imageView.onMouseClicked = null
-              case buildingPlot: BuildingPlot =>
-                None
-            }
+              plot match {
+                case containerPlot: ContainerPlot =>
+                  containerPlot.comboBox.visible = true
+                  containerPlot.imageView.onMouseClicked = null
+                case buildingPlot: BuildingPlot =>
+                  None
+              }
         }
       }
     }
   }
-  
+
   // update change display values
   def updateChangeLabel(labelNumber: Int, changeValue: Int): Unit = {
     labelNumber match {
@@ -237,23 +239,6 @@ class GameSceneController():
     }
   }
 
-  def confirmAction(): Boolean = {
-    // Confirmation alert
-    val alert = new Alert(Alert.AlertType.Confirmation):
-      initOwner(MainApp.stage)
-      title = "Confirm Action"
-      headerText = "Are you sure?"
-    // Show alert and wait for response
-    val result = alert.showAndWait()
-    result match {
-      case Some(ButtonType.OK) =>
-        alert.close()
-        true
-      case Some(ButtonType.Cancel) =>
-        alert.close()
-        false
-    }
-  }
 
   def sell(): Unit =
     ???
