@@ -65,7 +65,7 @@ class Lettuce extends SeasonalCrop():
 end Lettuce
 
 class Turnip extends SeasonalCrop():
-  val name: String = "Lettuce"
+  val name: String = "Turnip"
   val bestSeason: String = "Summer"
 
 end Turnip

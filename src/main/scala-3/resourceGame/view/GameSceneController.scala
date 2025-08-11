@@ -203,9 +203,12 @@ class GameSceneController():
                   containerPlot.imageView.onMouseClicked = null
                   if containerPlot.plotType == "Farm Plot" then {
                     containerPlot.imageView.image = new Image("resourceGame/images/Farm_Plot_Empty.png")
-                    containerPlot.comboBox = populateComboBox(1)
+                    containerPlot.comboBox.items = crops
+                    containerPlot.comboBox.value = EmptyItem
                   } else {
                     containerPlot.imageView.image = new Image("resourceGame/images/Animal_Pen_Empty.png")
+                    containerPlot.comboBox.items = animals
+                    containerPlot.comboBox.value = EmptyItem
                   }
 
                 case buildingPlot: BuildingPlot =>
@@ -228,24 +231,6 @@ class GameSceneController():
         }
       }
     }
-  }
-
-  // function to help populate combo boxes (drop down lists) modified from ChatGPT
-  def populateComboBox(comboBoxType: Int): ComboBox[ComboBoxItem] = {
-    comboBoxType match {
-      case 1 =>
-        val returnCombo = ComboBox[ComboBoxItem](crops)
-        returnCombo.setCellFactory(_ => new javafx.scene.control.ListCell[ComboBoxItem](){
-          override def updateItem(item: ComboBoxItem, empty: Boolean): Unit = {
-            super.updateItem(item, empty)
-            if (item != null) {
-              setText(item.toString)
-            }
-          }
-        })
-        returnCombo
-    }
-
   }
 
   // update change display values
