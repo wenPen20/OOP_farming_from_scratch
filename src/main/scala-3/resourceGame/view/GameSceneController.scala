@@ -156,14 +156,14 @@ class GameSceneController():
       new BuildingPlot(1, farmImageView, false, 100),
       new BuildingPlot(2, waterImageView, false, 100),
       new BuildingPlot(3, barnImageView, false, 100),
-      new ContainerPlot(4, farmPlot1ImageView, false, 100, farmPlot1ComboBox, false),
-      new ContainerPlot(5, farmPlot2ImageView, false, 100, farmPlot2ComboBox, false),
-      new ContainerPlot(6, farmPlot3ImageView, false, 100, farmPlot3ComboBox, false),
-      new ContainerPlot(7, farmPlot4ImageView, false, 100, farmPlot4ComboBox, false),
-      new ContainerPlot(8, farmPlot5ImageView, false, 100, farmPlot5ComboBox, false),
-      new ContainerPlot(9, farmPlot6ImageView, false, 100, farmPlot6ComboBox, false),
-      new ContainerPlot(10, animalPen1ImageView, false, 100, animalPen1ComboBox, false),
-      new ContainerPlot(11, animalPen2ImageView, false, 100, animalPen2ComboBox, false)
+      new ContainerPlot(4, farmPlot1ImageView, false, 100, "Farm Plot",farmPlot1ComboBox, false),
+      new ContainerPlot(5, farmPlot2ImageView, false, 100, "Farm Plot",farmPlot2ComboBox, false),
+      new ContainerPlot(6, farmPlot3ImageView, false, 100, "Farm Plot",farmPlot3ComboBox, false),
+      new ContainerPlot(7, farmPlot4ImageView, false, 100, "Farm Plot",farmPlot4ComboBox, false),
+      new ContainerPlot(8, farmPlot5ImageView, false, 100, "Farm Plot",farmPlot5ComboBox, false),
+      new ContainerPlot(9, farmPlot6ImageView, false, 100, "Farm Plot",farmPlot6ComboBox, false),
+      new ContainerPlot(10, animalPen1ImageView, false, 100, "Animal Pen",animalPen1ComboBox, false),
+      new ContainerPlot(11, animalPen2ImageView, false, 100, "Animal Pen",animalPen2ComboBox, false)
     )
 
     // initialize images for all construction plots
@@ -210,6 +210,11 @@ class GameSceneController():
                 case containerPlot: ContainerPlot =>
                   containerPlot.comboBox.visible = true
                   containerPlot.imageView.onMouseClicked = null
+                  if containerPlot.plotType == "Farm Plot" then
+                    containerPlot.imageView.image = new Image("resourceGame/images/Farm_Plot_Empty.png")
+                  else
+                    containerPlot.imageView.image = new Image("resourceGame/images/Animal_Pen_Empty.png")
+
                 case buildingPlot: BuildingPlot =>
                   None
               }
