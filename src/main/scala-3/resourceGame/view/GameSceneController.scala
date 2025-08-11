@@ -16,28 +16,28 @@ class GameSceneController():
 
   // fx:id labels
   // current resource labels variables
-  @FXML var currentMoneyLabel: Label = _
-  @FXML var currentWaterLabel: Label = _
-  @FXML var currentFodderLabel: Label = _
-  @FXML var currentSeasonLabel: Label = _
+  @FXML var currentMoneyLabel: Label = _ //label number 1
+  @FXML var currentWaterLabel: Label = _ //label number 2
+  @FXML var currentFodderLabel: Label = _ //label number 3
+  @FXML var currentSeasonLabel: Label = _ //label number 4
 
   // change resource labels variables
-  @FXML var changeMoneyLabel: Label = _
-  @FXML var changeWaterLabel: Label = _
-  @FXML var changeFodderLabel: Label = _
+  @FXML var changeMoneyLabel: Label = _ //change label number 1
+  @FXML var changeWaterLabel: Label = _ //change label number 2
+  @FXML var changeFodderLabel: Label = _ //change label number 3
 
   // imageView variables
-  @FXML var farmImageView : ImageView = _
-  @FXML var waterImageView : ImageView = _
-  @FXML var barnImageView : ImageView = _
-  @FXML var farmPlot1ImageView : ImageView = _
-  @FXML var farmPlot2ImageView : ImageView = _
-  @FXML var farmPlot3ImageView : ImageView = _
-  @FXML var farmPlot4ImageView : ImageView = _
-  @FXML var farmPlot5ImageView : ImageView = _
-  @FXML var farmPlot6ImageView : ImageView = _
-  @FXML var animalPen1ImageView : ImageView = _
-  @FXML var animalPen2ImageView : ImageView = _
+  @FXML var farmImageView : ImageView = _ //plot number 1
+  @FXML var waterImageView : ImageView = _ //plot number 2
+  @FXML var barnImageView : ImageView = _ //plot number 3
+  @FXML var farmPlot1ImageView : ImageView = _ //plot number 4
+  @FXML var farmPlot2ImageView : ImageView = _ //plot number 5
+  @FXML var farmPlot3ImageView : ImageView = _ //plot number 6
+  @FXML var farmPlot4ImageView : ImageView = _ //plot number 7
+  @FXML var farmPlot5ImageView : ImageView = _ //plot number 8
+  @FXML var farmPlot6ImageView : ImageView = _ //plot number 9
+  @FXML var animalPen1ImageView : ImageView = _ //plot number 10
+  @FXML var animalPen2ImageView : ImageView = _ //plot number 11
 
   // comboBox variables
   @FXML var farmPlot1ComboBox: ComboBox[String] = _
@@ -48,6 +48,81 @@ class GameSceneController():
   @FXML var farmPlot6ComboBox: ComboBox[String] = _
   @FXML var animalPen1ComboBox: ComboBox[String] = _
   @FXML var animalPen2ComboBox: ComboBox[String] = _
+
+  @FXML
+  def handleClickFarm(): Unit = {
+    unlock(1)
+    farmImageView.image = new Image("resourceGame/images/Farm_House.png")
+    farmImageView.onMouseClicked = (e: MouseEvent) => {
+      print("To be Implemented") // SHOW MODAL
+    }
+  }
+
+  @FXML
+  def handleClickWater(): Unit = {
+    unlock(2)
+    waterImageView.image = new Image("resourceGame/images/Water_Tank.png")
+    waterImageView.onMouseClicked = (e: MouseEvent) => {
+      print("To be Implemented") // SHOW MODAL
+    }
+  }
+
+  @FXML
+  def handleClickBarn(): Unit = {
+    unlock(3)
+    barnImageView.image = new Image("resourceGame/images/Barn_House.png")
+    barnImageView.onMouseClicked = (e: MouseEvent) => {
+      print("To be Implemented") // SHOW MODAL
+    }
+  }
+
+  @FXML
+  def handleClickFarmPlot1(): Unit = {
+    unlock(4)
+  }
+  @FXML
+  def handleClickFarmPlot2(): Unit = {
+    unlock(5)
+  }
+  @FXML
+  def handleClickFarmPlot3(): Unit = {
+    unlock(6)
+  }
+  @FXML
+  def handleClickFarmPlot4(): Unit = {
+    unlock(7)
+  }
+  @FXML
+  def handleClickFarmPlot5(): Unit = {
+    unlock(8)
+  }
+  @FXML
+  def handleClickFarmPlot6(): Unit = {
+    unlock(9)
+  }
+  @FXML
+  def handleClickAnimalPen1(): Unit = {
+    unlock(10)
+  }
+  @FXML
+  def handleClickAnimalPen2(): Unit = {
+    unlock(11)
+  }
+
+  @FXML
+  def handleGoal(): Unit = {
+    // SHOW MODAL
+  }
+
+  @FXML
+  def handleNextSeason(): Unit = {
+
+  }
+
+  @FXML
+  def handleForecast(): Unit = {
+    // SHOW MODAL
+  }
 
   // Initial resources
   var initMoney = ObjectProperty[Int](1000)
@@ -84,17 +159,53 @@ class GameSceneController():
   def checkCurrentResource(amount: Int): Boolean = {
     var isValid = false
 
-    // prevent resource from going below zero
-    if amount < 0 then
+    // checks if resource goes below zero
+    if amount >= 0 then
+      isValid = true
+
+    isValid
+  }
+
+  // checks if the plot has been developed
+  def isBuilt(): Boolean = {
+    true
+  }
+
+  // update change label
+  def spendResource(labelNumber: Int, label: Label, cost: Int): Unit = {
+    val currentValue: Int = label.getText.toInt
+    val updatedValue: Int = currentValue - cost
+    if checkCurrentResource(updatedValue) then
+      val updatedValueProperty = ObjectProperty[Int](updatedValue)
+      label.text <== updatedValueProperty.delegate.asString
+      updateChangeLabel(labelNumber, updatedValue - currentValue)
+    else
       val alert = new Alert(Alert.AlertType.Error):
         initOwner(MainApp.stage)
         title = "Insufficient Resource"
         headerText = "You do not have enough resources to perform this action."
       alert.showAndWait()
-    else
-      isValid = true
+  }
 
-    isValid
+  def initializeComboBox(plotNumber: Int): Unit = {
+    plotNumber match {
+      case 4 =>
+        farmPlot1ComboBox.visible = true
+      case 5 =>
+        farmPlot2ComboBox.visible = true
+      case 6 =>
+        farmPlot3ComboBox.visible = true
+      case 7 =>
+        farmPlot4ComboBox.visible = true
+      case 8 =>
+        farmPlot5ComboBox.visible = true
+      case 9 =>
+        farmPlot6ComboBox.visible = true
+      case 10 =>
+        animalPen1ComboBox.visible = true
+      case 11 =>
+        animalPen2ComboBox.visible = true
+    }
   }
 
   // update change display values
@@ -134,70 +245,6 @@ class GameSceneController():
     }
   }
 
-  @FXML
-  def handleClickFarm(): Unit = {
-    unlock(1)
-    farmImageView.image = new Image("resourceGame/images/Farm_House.png")
-    farmImageView.onMouseClicked = (e:MouseEvent) => {
-      print("To be Implemented")
-    }
-  }
-  @FXML
-  def handleClickWater(): Unit = {
-    unlock(2)
-    waterImageView.image = new Image("resourceGame/images/Water_Tank.png")
-    waterImageView.onMouseClicked = (e: MouseEvent) => {
-      print("To be Implemented")
-    }
-  }
-  @FXML
-  def handleClickBarn(): Unit = {
-    unlock(3)
-    barnImageView.image = new Image("resourceGame/images/Barn_House.png")
-    barnImageView.onMouseClicked = (e: MouseEvent) => {
-      print("To be Implemented")
-    }
-  }
-  @FXML
-  def handleClickFarmPlot1(): Unit = {
-    unlock(4)
-    farmPlot1ComboBox.visible = true
-  }
-  @FXML
-  def handleClickFarmPlot2(): Unit = {
-    unlock(5)
-    farmPlot2ComboBox.visible = true
-  }
-  @FXML
-  def handleClickFarmPlot3(): Unit = {
-    unlock(6)
-    farmPlot3ComboBox.visible = true
-  }
-  @FXML
-  def handleClickFarmPlot4(): Unit = {
-    unlock(7)
-    farmPlot4ComboBox.visible = true
-  }
-  @FXML
-  def handleClickFarmPlot5(): Unit = {
-    unlock(8)
-    farmPlot5ComboBox.visible = true
-  }
-  @FXML
-  def handleClickFarmPlot6(): Unit = {
-    unlock(9)
-    farmPlot6ComboBox.visible = true
-  }
-  @FXML
-  def handleClickAnimalPen1(): Unit = {
-    unlock(10)
-    animalPen1ComboBox.visible = true
-  }
-  @FXML
-  def handleClickAnimalPen2(): Unit = {
-    unlock(11)
-    animalPen2ComboBox.visible = true
-  }
 
   // handle unlocking the 11 unlocks
   def unlock(labelNumber: Int): Unit = {
@@ -228,16 +275,6 @@ class GameSceneController():
     }
   }
 
-  // update change label
-  def spendResource(labelNumber: Int, label: Label, cost: Int): Unit = {
-    val currentValue: Int = label.getText.toInt
-    val updatedValue: Int = currentValue - cost
-    if checkCurrentResource(updatedValue) then
-      val updatedValueProperty = ObjectProperty[Int](updatedValue)
-      label.text <== updatedValueProperty.delegate.asString
-      updateChangeLabel(labelNumber, updatedValue - currentValue)
-  }
-
   // disable unlock function, and enable farmPlot, animalPen functions
   def handleUnlock(): Unit = {
 
@@ -249,19 +286,5 @@ class GameSceneController():
   def handleDisplay(): Unit =
     ???
 
-  @FXML
-  def handleGoal(): Unit = {
-
-  }
-
-  @FXML
-  def handleNextSeason(): Unit = {
-
-  }
-
-  @FXML
-  def handleForecast(): Unit = {
-
-  }
 
 
