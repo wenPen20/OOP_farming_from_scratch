@@ -1,0 +1,95 @@
+package resourceGame.model
+
+trait ComboBoxItem():
+  val name: String
+  val firstCost: Int
+
+  override def toString: String = name
+
+end ComboBoxItem
+
+// Abstract Classes
+abstract class Crop() extends ComboBoxItem:
+  override val name: String
+  override val firstCost: Int
+  val normalReturn: Int
+  val bestSeason: String
+  val bestSeasonBonus: Int
+
+  def returns(currentSeason: String): Int =
+    if currentSeason == bestSeason then {
+      val returnVal = normalReturn + bestSeasonBonus
+      returnVal
+    }
+    else
+      normalReturn
+
+end Crop
+
+abstract class SeasonalCrop() extends Crop:
+  val firstCost: Int = 70
+  val normalReturn: Int = 100
+  val bestSeasonBonus: Int = 50
+end SeasonalCrop
+
+abstract class Animal() extends ComboBoxItem:
+  override val name: String
+  override val firstCost: Int
+  def returns: Int
+  val fodderCost: Int
+  val sellValue: Int
+
+end Animal
+
+// Concrete Classes
+class Wheat extends Crop():
+  val name: String = "Wheat"
+  val firstCost: Int = 50
+  val normalReturn: Int = 90
+  val bestSeason: String = "None"
+  val bestSeasonBonus: Int = 0
+
+end Wheat
+
+class Lettuce extends SeasonalCrop():
+  val name: String = "Lettuce"
+  val bestSeason: String = "Spring"
+
+end Lettuce
+
+class Turnip extends SeasonalCrop():
+  val name: String = "Lettuce"
+  val bestSeason: String = "Summer"
+
+end Turnip
+
+class Tomato extends SeasonalCrop():
+  val name: String = "Tomato"
+  val bestSeason: String = "Autumn"
+
+end Tomato
+
+class Bean extends SeasonalCrop():
+  val name: String = "Bean"
+  val bestSeason: String = "Winter"
+
+end Bean
+
+class Chicken extends Animal():
+  val name: String = "Chicken"
+  val firstCost: Int = 150
+  val returns: Int = 200
+  val fodderCost: Int = 10
+  val sellValue: Int = 100
+
+end Chicken
+
+class Cow extends Animal():
+  val name: String = "Cow"
+  val firstCost: Int = 300
+  val returns: Int = 400
+  val fodderCost: Int = 20
+  val sellValue: Int = 200
+
+end Cow
+
