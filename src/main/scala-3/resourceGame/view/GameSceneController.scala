@@ -195,7 +195,27 @@ class GameSceneController():
       false
   }
 
+  // define what happens when imageView of plots are clicked
+  def handleClickPlot(plotId: Int): Unit = {
+    for (plot <- plots) {
+      if (plot.id == plotId) then {
+        if !plot.isDeveloped then {
+          val isSuccessful = spendResource(1, currentMoneyLabel, plot.unlockCost)
+          if isSuccessful then
+            plot.isDeveloped = true
 
+            plot match {
+              case containerPlot: ContainerPlot =>
+                containerPlot.comboBox.visible = true
+                containerPlot.imageView.onMouseClicked = null
+              case buildingPlot: BuildingPlot =>
+                None
+            }
+        }
+      }
+    }
+  }
+  
   // update change display values
   def updateChangeLabel(labelNumber: Int, changeValue: Int): Unit = {
     labelNumber match {
@@ -217,7 +237,7 @@ class GameSceneController():
     }
   }
 
-  def confirmAction(): Unit = {
+  def confirmAction(): Boolean = {
     // Confirmation alert
     val alert = new Alert(Alert.AlertType.Confirmation):
       initOwner(MainApp.stage)
@@ -228,30 +248,10 @@ class GameSceneController():
     result match {
       case Some(ButtonType.OK) =>
         alert.close()
+        true
       case Some(ButtonType.Cancel) =>
         alert.close()
-    }
-  }
-
-  def handleClickPlot(plotId: Int): Unit = {
-    for (plot <- plots) {
-      if (plot.id == plotId) then {
-        if !plot.isDeveloped then {
-          val isSuccessful = spendResource(1, currentMoneyLabel, plot.unlockCost)
-            if isSuccessful then
-              plot.isDeveloped = true
-
-              plot match {
-                case containerPlot: ContainerPlot =>
-                  containerPlot.comboBox.visible = true
-                  containerPlot.imageView.onMouseClicked = null
-                case buildingPlot: BuildingPlot =>
-                  None
-          }
-        }
-      }
-
-
+        false
     }
   }
 
