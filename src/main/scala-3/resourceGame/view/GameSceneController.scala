@@ -5,10 +5,11 @@ import javafx.fxml.FXML
 import javafx.scene.control.{ComboBox, Label}
 import javafx.scene.image.ImageView
 import resourceGame.MainApp
-import resourceGame.model.{Animal, BuildingPlot, ContainerPlot, Crop, Plot}
+import resourceGame.model.{Animal, Bean, BuildingPlot, Chicken, ComboBoxItem, ContainerPlot, Cow, Crop, EmptyItem, Lettuce, Plot, Tomato, Turnip, Wheat}
 import resourceGame.util.DialogBox
 import scalafx.Includes.*
 import scalafx.beans.property.{ObjectProperty, StringProperty}
+import scalafx.collections.ObservableBuffer
 import scalafx.scene.control.{Alert, ButtonType}
 import scalafx.scene.image.Image
 import scalafx.scene.input.MouseEvent
@@ -42,14 +43,14 @@ class GameSceneController():
   @FXML var animalPen2ImageView : ImageView = _ //plot id 11
 
   // comboBox variables
-  @FXML var farmPlot1ComboBox: ComboBox[String] = _ //plot id 4
-  @FXML var farmPlot2ComboBox: ComboBox[String] = _ //plot id 5
-  @FXML var farmPlot3ComboBox: ComboBox[String] = _ //plot id 6
-  @FXML var farmPlot4ComboBox: ComboBox[String] = _ //plot id 7
-  @FXML var farmPlot5ComboBox: ComboBox[String] = _ //plot id 8
-  @FXML var farmPlot6ComboBox: ComboBox[String] = _ //plot id 9
-  @FXML var animalPen1ComboBox: ComboBox[String] = _ //plot id 10
-  @FXML var animalPen2ComboBox: ComboBox[String] = _ //plot id 11
+  @FXML var farmPlot1ComboBox: ComboBox[ComboBoxItem] = _ //plot id 4
+  @FXML var farmPlot2ComboBox: ComboBox[ComboBoxItem] = _ //plot id 5
+  @FXML var farmPlot3ComboBox: ComboBox[ComboBoxItem] = _ //plot id 6
+  @FXML var farmPlot4ComboBox: ComboBox[ComboBoxItem] = _ //plot id 7
+  @FXML var farmPlot5ComboBox: ComboBox[ComboBoxItem] = _ //plot id 8
+  @FXML var farmPlot6ComboBox: ComboBox[ComboBoxItem] = _ //plot id 9
+  @FXML var animalPen1ComboBox: ComboBox[ComboBoxItem] = _ //plot id 10
+  @FXML var animalPen2ComboBox: ComboBox[ComboBoxItem] = _ //plot id 11
 
   @FXML
   def handleClickFarm(): Unit = {
@@ -121,12 +122,13 @@ class GameSceneController():
   var initSeason = StringProperty("Summer")
   var score = ObjectProperty[Int](0)
 
-  // Initial construction site image
-  val constructionImage = new Image("resourceGame/images/Construction_Site.png")
+  val constructionImage = new Image("resourceGame/images/Construction_Site.png") // Initial construction site image
+  var plots: List[Plot] = null // initialize plot list
+  val dialogBoxControl: DialogBox = new DialogBox() // initialize dialog control
 
-  // initialize plot list
-  var plots: List[Plot] = null
-  val dialogBoxControl: DialogBox = new DialogBox()
+  // Observable buffers with crops and animals for comboBox assignment
+  val crops = ObservableBuffer(EmptyItem, Wheat(), Lettuce(), Turnip(), Tomato(), Bean())
+  val animals = ObservableBuffer(EmptyItem, Chicken(), Cow())
 
   def initializeGameResources(): Unit = {
     // initialize current resource labels
@@ -199,10 +201,12 @@ class GameSceneController():
                 case containerPlot: ContainerPlot =>
                   containerPlot.comboBox.visible = true
                   containerPlot.imageView.onMouseClicked = null
-                  if containerPlot.plotType == "Farm Plot" then
+                  if containerPlot.plotType == "Farm Plot" then {
                     containerPlot.imageView.image = new Image("resourceGame/images/Farm_Plot_Empty.png")
-                  else
+                    containerPlot.comboBox = populateComboBox(1)
+                  } else {
                     containerPlot.imageView.image = new Image("resourceGame/images/Animal_Pen_Empty.png")
+                  }
 
                 case buildingPlot: BuildingPlot =>
                   if buildingPlot.id == 1 then {
@@ -224,6 +228,24 @@ class GameSceneController():
         }
       }
     }
+  }
+
+  // function to help populate combo boxes (drop down lists) modified from ChatGPT
+  def populateComboBox(comboBoxType: Int): ComboBox[ComboBoxItem] = {
+    comboBoxType match {
+      case 1 =>
+        val returnCombo = ComboBox[ComboBoxItem](crops)
+        returnCombo.setCellFactory(_ => new javafx.scene.control.ListCell[ComboBoxItem](){
+          override def updateItem(item: ComboBoxItem, empty: Boolean): Unit = {
+            super.updateItem(item, empty)
+            if (item != null) {
+              setText(item.toString)
+            }
+          }
+        })
+        returnCombo
+    }
+
   }
 
   // update change display values

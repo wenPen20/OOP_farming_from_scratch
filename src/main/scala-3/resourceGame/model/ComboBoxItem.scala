@@ -8,6 +8,13 @@ trait ComboBoxItem():
 
 end ComboBoxItem
 
+// empty ComboBox item, suggested by ChatGPT
+case object EmptyItem extends ComboBoxItem:
+  val name: String = "Empty"
+  val firstCost: Int = 0
+  
+end EmptyItem
+
 // Abstract Classes
 abstract class Crop() extends ComboBoxItem:
   override val name: String

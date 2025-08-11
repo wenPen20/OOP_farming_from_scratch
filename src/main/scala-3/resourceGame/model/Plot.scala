@@ -12,7 +12,7 @@ class BuildingPlot(_id: Int, _imageView: ImageView, _isDeveloped: Boolean, _unlo
 
 end BuildingPlot
 
-class ContainerPlot(_id: Int, _imageView: ImageView, _isDeveloped: Boolean, _unlockCost: Int, val plotType: String, val comboBox: ComboBox[String],var isContain: Boolean)
+class ContainerPlot(_id: Int, _imageView: ImageView, _isDeveloped: Boolean, _unlockCost: Int, val plotType: String, var comboBox: ComboBox[ComboBoxItem],var isContain: Boolean)
   extends Plot(_id, _imageView, _isDeveloped, _unlockCost):
 
 end ContainerPlot
