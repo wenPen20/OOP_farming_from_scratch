@@ -209,11 +209,13 @@ class GameSceneController():
                       containerPlot.imageView.image = new Image("resourceGame/images/Farm_Plot_Empty.png")
                       containerPlot.comboBox.items = crops
                       containerPlot.comboBox.value = EmptyItem
-                      handleComboSelect(containerPlot.comboBox, containerPlot)
                     case animalPlot: AnimalPlot =>
                       containerPlot.imageView.image = new Image("resourceGame/images/Animal_Pen_Empty.png")
                       containerPlot.comboBox.items = animals
                       containerPlot.comboBox.value = EmptyItem
+                  }
+                  containerPlot.comboBox.onAction = _ => {
+                    handleComboSelect(containerPlot.comboBox, containerPlot)
                   }
 
                 case buildingPlot: BuildingPlot =>
@@ -259,12 +261,11 @@ class GameSceneController():
     }
   }
 
-  def handleComboSelect(comboBox: ComboBox[ComboBoxItem], currentPlotData: ContainerPlot): Unit = {
-    
-    
-    val currentItem = comboBox.value
+  def handleComboSelect(comboBox: ComboBox[ComboBoxItem], currentPlot: ContainerPlot): Unit = {
 
-
+    var previousItem = currentPlot.currentContain
+    var currentItem = comboBox.value.value
+    currentPlot.currentContain = currentItem
 
   }
 
