@@ -9,7 +9,7 @@ trait ComboBoxItem():
 end ComboBoxItem
 
 // empty ComboBox item, suggested by ChatGPT
-case object EmptyItem extends ComboBoxItem:
+case class EmptyItem() extends ComboBoxItem:
   val name: String = "Empty"
   val firstCost: Int = 0
   
@@ -19,6 +19,7 @@ end EmptyItem
 abstract class Crop() extends ComboBoxItem:
   override val name: String
   override val firstCost: Int
+  val waterCost: Int
   val normalReturn: Int
   val bestSeason: String
   val bestSeasonBonus: Int
@@ -34,7 +35,8 @@ abstract class Crop() extends ComboBoxItem:
 end Crop
 
 abstract class SeasonalCrop() extends Crop:
-  val firstCost: Int = -70
+  val firstCost: Int = 70
+  val waterCost: Int = 20
   val normalReturn: Int = 100
   val bestSeasonBonus: Int = 50
 end SeasonalCrop
@@ -51,7 +53,8 @@ end Animal
 // Concrete Classes
 class Wheat extends Crop():
   val name: String = "Wheat"
-  val firstCost: Int = -50
+  val firstCost: Int = 50
+  val waterCost: Int = 10
   val normalReturn: Int = 90
   val bestSeason: String = "None"
   val bestSeasonBonus: Int = 0
@@ -84,18 +87,18 @@ end Bean
 
 class Chicken extends Animal():
   val name: String = "Chicken"
-  val firstCost: Int = -150
+  val firstCost: Int = 150
   val returns: Int = 200
-  val fodderCost: Int = -10
+  val fodderCost: Int = 10
   val sellValue: Int = 100
 
 end Chicken
 
 class Cow extends Animal():
   val name: String = "Cow"
-  val firstCost: Int = -300
+  val firstCost: Int = 300
   val returns: Int = 400
-  val fodderCost: Int = -20
+  val fodderCost: Int = 20
   val sellValue: Int = 200
 
 end Cow
