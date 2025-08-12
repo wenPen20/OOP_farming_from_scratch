@@ -30,9 +30,9 @@ class GameSceneController():
   @FXML var changeFodderLabel: Label = _ //change label number 3
 
   // imageView variables
-  @FXML var farmImageView : ImageView = _ //plot id 1
-  @FXML var waterImageView : ImageView = _ //plot id 2
-  @FXML var barnImageView : ImageView = _ //plot id 3
+  @FXML var farmHouseImageView : ImageView = _ //plot id 1
+  @FXML var waterTankImageView : ImageView = _ //plot id 2
+  @FXML var barnHouseImageView : ImageView = _ //plot id 3
   @FXML var farmPlot1ImageView : ImageView = _ //plot id 4
   @FXML var farmPlot2ImageView : ImageView = _ //plot id 5
   @FXML var farmPlot3ImageView : ImageView = _ //plot id 6
@@ -144,9 +144,9 @@ class GameSceneController():
 
     // initialize plots
     plots = List(
-      new BuildingPlot(1, farmImageView, false, 100),
-      new BuildingPlot(2, waterImageView, false, 100),
-      new BuildingPlot(3, barnImageView, false, 100),
+      new BuildingPlot(1, farmHouseImageView, false, 100),
+      new BuildingPlot(2, waterTankImageView, false, 100),
+      new BuildingPlot(3, barnHouseImageView, false, 100),
       new FarmPlot(4, farmPlot1ImageView, false, 100, farmPlot1ComboBox, EmptyItem()),
       new FarmPlot(5, farmPlot2ImageView, false, 100, farmPlot2ComboBox, EmptyItem()),
       new FarmPlot(6, farmPlot3ImageView, false, 100, farmPlot3ComboBox, EmptyItem()),
@@ -169,6 +169,27 @@ class GameSceneController():
     if amount >= 0 then
       isValid = true
     isValid
+  }
+
+  // update change display values
+  def updateChangeLabel(labelNumber: Int, changeValue: Int): Unit = {
+    labelNumber match {
+      case 1 =>
+        val currentMoneyChange: Int = changeMoneyLabel.getText.toInt
+        val updatedMoneyChange: Int = currentMoneyChange + changeValue
+        val updatedChangeProperty = ObjectProperty[Int](updatedMoneyChange)
+        changeMoneyLabel.text <== updatedChangeProperty.delegate.asString
+      case 2 =>
+        val currentWaterChange: Int = changeWaterLabel.getText.toInt
+        val updatedWaterChange: Int = currentWaterChange + changeValue
+        val updatedChangeProperty = ObjectProperty[Int](updatedWaterChange)
+        changeWaterLabel.text <== updatedChangeProperty.delegate.asString
+      case 3 =>
+        val currentFodderChange: Int = changeFodderLabel.getText.toInt
+        val updatedFodderChange: Int = currentFodderChange + changeValue
+        val updatedChangeProperty = ObjectProperty[Int](updatedFodderChange)
+        changeFodderLabel.text <== updatedChangeProperty.delegate.asString
+    }
   }
 
   // update resource display values
@@ -237,27 +258,6 @@ class GameSceneController():
               }
         }
       }
-    }
-  }
-
-  // update change display values
-  def updateChangeLabel(labelNumber: Int, changeValue: Int): Unit = {
-    labelNumber match {
-      case 1 =>
-        val currentMoneyChange: Int = changeMoneyLabel.getText.toInt
-        val updatedMoneyChange: Int = currentMoneyChange + changeValue
-        val updatedChangeProperty = ObjectProperty[Int](updatedMoneyChange)
-        changeMoneyLabel.text <== updatedChangeProperty.delegate.asString
-      case 2 =>
-        val currentWaterChange: Int = changeWaterLabel.getText.toInt
-        val updatedWaterChange: Int = currentWaterChange + changeValue
-        val updatedChangeProperty = ObjectProperty[Int](updatedWaterChange)
-        changeWaterLabel.text <== updatedChangeProperty.delegate.asString
-      case 3 =>
-        val currentFodderChange: Int = changeFodderLabel.getText.toInt
-        val updatedFodderChange: Int = currentFodderChange + changeValue
-        val updatedChangeProperty = ObjectProperty[Int](updatedFodderChange)
-        changeFodderLabel.text <== updatedChangeProperty.delegate.asString
     }
   }
 
