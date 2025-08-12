@@ -44,8 +44,9 @@ end SeasonalCrop
 abstract class Animal() extends ComboBoxItem:
   override val name: String
   override val firstCost: Int
-  def returns: Int
+  val waterCost: Int
   val fodderCost: Int
+  val returns: Int
   val sellValue: Int
 
 end Animal
@@ -88,8 +89,9 @@ end Bean
 class Chicken extends Animal():
   val name: String = "Chicken"
   val firstCost: Int = 150
-  val returns: Int = 200
+  val waterCost: Int = 10
   val fodderCost: Int = 10
+  val returns: Int = 200
   val sellValue: Int = 100
 
 end Chicken
@@ -97,8 +99,9 @@ end Chicken
 class Cow extends Animal():
   val name: String = "Cow"
   val firstCost: Int = 300
-  val returns: Int = 400
+  val waterCost: Int = 20
   val fodderCost: Int = 20
+  val returns: Int = 400
   val sellValue: Int = 200
 
 end Cow

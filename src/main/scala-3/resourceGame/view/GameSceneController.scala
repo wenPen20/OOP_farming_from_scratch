@@ -144,17 +144,17 @@ class GameSceneController():
 
     // initialize plots
     plots = List(
-      new BuildingPlot(1, farmImageView, false, -100),
-      new BuildingPlot(2, waterImageView, false, -100),
-      new BuildingPlot(3, barnImageView, false, -100),
-      new FarmPlot(4, farmPlot1ImageView, false, -100, farmPlot1ComboBox, EmptyItem()),
-      new FarmPlot(5, farmPlot2ImageView, false, -100, farmPlot2ComboBox, EmptyItem()),
-      new FarmPlot(6, farmPlot3ImageView, false, -100, farmPlot3ComboBox, EmptyItem()),
-      new FarmPlot(7, farmPlot4ImageView, false, -100, farmPlot4ComboBox, EmptyItem()),
-      new FarmPlot(8, farmPlot5ImageView, false, -100, farmPlot5ComboBox, EmptyItem()),
-      new FarmPlot(9, farmPlot6ImageView, false, -100, farmPlot6ComboBox, EmptyItem()),
-      new AnimalPlot(10, animalPen1ImageView, false, -100, animalPen1ComboBox, EmptyItem()),
-      new AnimalPlot(11, animalPen2ImageView, false, -100, animalPen2ComboBox, EmptyItem())
+      new BuildingPlot(1, farmImageView, false, 100),
+      new BuildingPlot(2, waterImageView, false, 100),
+      new BuildingPlot(3, barnImageView, false, 100),
+      new FarmPlot(4, farmPlot1ImageView, false, 100, farmPlot1ComboBox, EmptyItem()),
+      new FarmPlot(5, farmPlot2ImageView, false, 100, farmPlot2ComboBox, EmptyItem()),
+      new FarmPlot(6, farmPlot3ImageView, false, 100, farmPlot3ComboBox, EmptyItem()),
+      new FarmPlot(7, farmPlot4ImageView, false, 100, farmPlot4ComboBox, EmptyItem()),
+      new FarmPlot(8, farmPlot5ImageView, false, 100, farmPlot5ComboBox, EmptyItem()),
+      new FarmPlot(9, farmPlot6ImageView, false, 100, farmPlot6ComboBox, EmptyItem()),
+      new AnimalPlot(10, animalPen1ImageView, false, 100, animalPen1ComboBox, EmptyItem()),
+      new AnimalPlot(11, animalPen2ImageView, false, 100, animalPen2ComboBox, EmptyItem())
     )
 
     // store plots to currentGameData
@@ -195,7 +195,7 @@ class GameSceneController():
       if (plot.id == plotId) then {
         if !plot.isDeveloped then {
           if dialogBoxControl.confirmAction(1, plot.unlockCost) then
-            val isSuccessful = updateResourceLabel(1, currentMoneyLabel, plot.unlockCost)
+            val isSuccessful = updateResourceLabel(1, currentMoneyLabel, -plot.unlockCost)
             if isSuccessful then
               plot.isDeveloped = true
 
@@ -303,15 +303,19 @@ class GameSceneController():
       case 2 => // fodder costs
         previousItem match {
           case fromEmptyItem: EmptyItem =>
+            waterCostDifference = fromEmptyItem.firstCost - currentItem.asInstanceOf[Animal].waterCost
             fodderCostDifference = fromEmptyItem.firstCost - currentItem.asInstanceOf[Animal].fodderCost
           case fromAnimalItem: Animal =>
             currentItem match {
               case currentEmptyItem: EmptyItem =>
+                waterCostDifference = fromAnimalItem.waterCost - currentEmptyItem.firstCost
                 fodderCostDifference = fromAnimalItem.fodderCost - currentEmptyItem.firstCost
               case currentAnimalItem: Animal =>
+                waterCostDifference = fromAnimalItem.waterCost - currentAnimalItem.waterCost
                 fodderCostDifference = fromAnimalItem.fodderCost - currentAnimalItem.fodderCost
             }
         }
+        updateResourceLabel(2, currentWaterLabel, waterCostDifference)
         updateResourceLabel(3, currentFodderLabel, fodderCostDifference)
 
     }
