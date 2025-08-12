@@ -8,19 +8,29 @@ abstract class GameData():
   var money: ObjectProperty[Int]
   var water: ObjectProperty[Int]
   var fodder: ObjectProperty[Int]
+  var seasonCount: Int
   var season: StringProperty
   var score: ObjectProperty[Int]
   var plotData: List[Plot] // stores the plot data
   var currentCrops: ArrayBuffer[Crop] // stores the crops harvested this season (planted previous season)
+  var quota: List[Int] // stores the seasonal quota
 
   def copyData(template: GameData): Unit = {
     this.money.set(template.money.value)
     this.water.set(template.water.value)
     this.fodder.set(template.fodder.value)
+    this.seasonCount = template.seasonCount
     this.season.set(template.season.value)
     this.score.set(template.score.value)
     this.plotData = template.plotData
     this.currentCrops = template.currentCrops.clone() // .clone() prevent referencing same contents, suggested by chatGPT
+    this.quota = template.quota
+  }
+
+  def nextSeason(): Unit = {
+    val seasons: List[String] = List("Summer", "Autumn", "Winter", "Spring")
+    this.seasonCount += 1
+    this.season = StringProperty(seasons(seasonCount % seasons.length))
   }
 
 end GameData
@@ -29,6 +39,7 @@ object NormalNewGameData extends GameData:
   var money: ObjectProperty[Int] = ObjectProperty[Int](1000)
   var water: ObjectProperty[Int] = ObjectProperty[Int](100)
   var fodder: ObjectProperty[Int] = ObjectProperty[Int](100)
+  var seasonCount: Int = 0
   var season: StringProperty = StringProperty("Summer")
   var score: ObjectProperty[Int] = ObjectProperty[Int](0)
   var plotData: List[Plot] = _
@@ -41,6 +52,7 @@ object CurrentGameData extends GameData:
   var money: ObjectProperty[Int] = ObjectProperty[Int](0)
   var water: ObjectProperty[Int] = ObjectProperty[Int](0)
   var fodder: ObjectProperty[Int] = ObjectProperty[Int](0)
+  var seasonCount: Int = 0
   var season: StringProperty = StringProperty("")
   var score: ObjectProperty[Int] = ObjectProperty[Int](0)
   var plotData: List[Plot] = _
@@ -49,7 +61,4 @@ object CurrentGameData extends GameData:
 
 end CurrentGameData
 
-// TODO:
-// save configurations of normal difficulty
-// save configurations of each season label
 

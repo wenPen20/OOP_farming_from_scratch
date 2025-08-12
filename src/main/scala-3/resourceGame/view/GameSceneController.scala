@@ -107,7 +107,7 @@ class GameSceneController():
 
   @FXML
   def handleNextSeason(): Unit = {
-//    TODO: update game data, store harvested crops, calculate score, reset farm plot comboBox, generate income
+//    TODO: update game data, store harvested crops, calculate score, reset farm plot comboBox, generate income, display new season
     updateGameDataResources()
     print(currentGameData.currentCrops)
     print(currentGameData.money.getValue)
@@ -406,6 +406,9 @@ class GameSceneController():
     changeWaterLabel.text <== 0.asString
     changeFodderLabel.text <== 0.asString
 
+    currentGameData.nextSeason()
+    currentSeasonLabel.text <== currentGameData.season.delegate
+
   }
 
   // reset farm plots to empty, store crops in currentGameData.currentCrops
@@ -426,7 +429,7 @@ class GameSceneController():
                   None
               }
               farmPlot.comboBox.onAction = null
-              farmPlot.currentContain = EmptyItem()
+              farmPlot.currentContain = EmptyItem() // reset to Empty
               farmPlot.comboBox.value.setValue(EmptyItem()) // reset to Empty
               containerPlot.comboBox.onAction = _ => {handleComboSelect(containerPlot.comboBox, containerPlot)}
             case _ =>
