@@ -214,12 +214,11 @@ class GameSceneController():
   def handleClickPlot(plotId: Int): Unit = {
     for (plot <- plots) {
       if (plot.id == plotId) then {
-        if !plot.isDeveloped then {
+        if checkDevelop(plotId) then {
           if dialogBoxControl.confirmAction(1, plot.unlockCost) then
             val isSuccessful = updateResourceLabel(1, currentMoneyLabel, -plot.unlockCost)
-            if isSuccessful then
+            if isSuccessful then {
               plot.isDeveloped = true
-
               plot match {
                 case containerPlot: ContainerPlot =>
                   containerPlot.comboBox.visible = true
@@ -256,9 +255,53 @@ class GameSceneController():
                       print("To be Implemented") // SHOW MODAL
                   }
               }
+            }
         }
       }
     }
+  }
+
+  // update development status, and check for prerequisite buildings
+  def checkDevelop(plotId: Int): Boolean = {
+    // plotId: 1: Farm House, 2: Water Tank, 3: Barn House, 4-9: Farm Plot, 10-11: Animal Pen
+    // in list, decrement by 1
+    var isUnlockable = false
+    if plotId == 1 then {
+      isUnlockable = true
+    }
+    if plotId == 2 then {
+      if plots(0).isDeveloped then {
+        isUnlockable = true
+      } else {
+        dialogBoxControl.prerequisite(1)
+      }
+    }
+    if plotId == 3 then {
+      if plots(1).isDeveloped then {
+        isUnlockable = true
+      } else {
+        dialogBoxControl.prerequisite(2)
+      }
+    }
+    if (3 < plotId && plotId < 10) then {
+      if plots(0).isDeveloped then {
+        if plots(1).isDeveloped then {
+          isUnlockable = true
+        } else{
+          dialogBoxControl.prerequisite(2)
+        }
+      }else {
+        dialogBoxControl.prerequisite(1)
+      }
+    }
+    if plotId > 9 then {
+      if plots(2).isDeveloped then {
+        isUnlockable = true
+      } else {
+        dialogBoxControl.prerequisite(3)
+      }
+    }
+    isUnlockable
   }
 
   // handle selection of comboBox items with dynamic update to labels
