@@ -5,7 +5,7 @@ import javafx.fxml.FXML
 import javafx.scene.control.{ComboBox, Label}
 import javafx.scene.image.ImageView
 import resourceGame.MainApp
-import resourceGame.model.{Animal, Bean, BuildingPlot, Chicken, ComboBoxItem, ContainerPlot, Cow, Crop, EmptyItem, Lettuce, Plot, Tomato, Turnip, Wheat}
+import resourceGame.model.{Animal, Bean, BuildingPlot, Chicken, ComboBoxItem, ContainerPlot, Cow, Crop, CurrentGameData, EmptyItem, Lettuce, NormalNewGameData, Plot, Tomato, Turnip, Wheat}
 import resourceGame.util.DialogBox
 import scalafx.Includes.*
 import scalafx.beans.property.{ObjectProperty, StringProperty}
@@ -116,11 +116,8 @@ class GameSceneController():
   }
 
   // Initial resources
-  var initMoney = ObjectProperty[Int](1000)
-  var initWater = ObjectProperty[Int](100)
-  var initFodder = ObjectProperty[Int](0)
-  var initSeason = StringProperty("Summer")
-  var score = ObjectProperty[Int](0)
+  val newGameData = NormalNewGameData
+  var currentGameData = CurrentGameData
 
   val constructionImage = new Image("resourceGame/images/Construction_Site.png") // Initial construction site image
   var plots: List[Plot] = null // initialize plot list
@@ -131,11 +128,14 @@ class GameSceneController():
   val animals = ObservableBuffer(EmptyItem, Chicken(), Cow())
 
   def initializeGameResources(): Unit = {
+    // store current game data
+    currentGameData.copyData(newGameData)
+
     // initialize current resource labels
-    currentMoneyLabel.text <== initMoney.delegate.asString
-    currentWaterLabel.text <== initWater.delegate.asString
-    currentFodderLabel.text <== initFodder.delegate.asString
-    currentSeasonLabel.text <== initSeason.delegate
+    currentMoneyLabel.text <== currentGameData.money.delegate.asString
+    currentWaterLabel.text <== currentGameData.water.delegate.asString
+    currentFodderLabel.text <== currentGameData.fodder.delegate.asString
+    currentSeasonLabel.text <== currentGameData.season.delegate
 
     // initialize change resource labels
     changeMoneyLabel.text <== 0.asString
@@ -157,6 +157,8 @@ class GameSceneController():
       new ContainerPlot(11, animalPen2ImageView, false, 100, "Animal Pen",animalPen2ComboBox, false)
     )
 
+    // store plots to currentGameData
+    currentGameData.plotData = plots
     // initialize images for all construction plots
     plots.foreach(_.imageView.image = constructionImage)
   }
