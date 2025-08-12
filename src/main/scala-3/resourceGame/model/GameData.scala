@@ -2,6 +2,8 @@ package resourceGame.model
 
 import scalafx.beans.property.{ObjectProperty, StringProperty}
 
+import scala.collection.mutable.ArrayBuffer
+
 abstract class GameData():
   var money: ObjectProperty[Int]
   var water: ObjectProperty[Int]
@@ -9,7 +11,7 @@ abstract class GameData():
   var season: StringProperty
   var score: ObjectProperty[Int]
   var plotData: List[Plot] // stores the plot data
-  var currentCrops: List[Crop] // stores the crops harvested this season (planted previous season)
+  var currentCrops: ArrayBuffer[Crop] // stores the crops harvested this season (planted previous season)
 
   def copyData(template: GameData): Unit = {
     this.money.set(template.money.value)
@@ -18,7 +20,7 @@ abstract class GameData():
     this.season.set(template.season.value)
     this.score.set(template.score.value)
     this.plotData = template.plotData
-    this.currentCrops = template.currentCrops
+    this.currentCrops = template.currentCrops.clone() // .clone() prevent referencing same contents, suggested by chatGPT
   }
 
 end GameData
@@ -30,7 +32,7 @@ object NormalNewGameData extends GameData:
   var season: StringProperty = StringProperty("Summer")
   var score: ObjectProperty[Int] = ObjectProperty[Int](0)
   var plotData: List[Plot] = _
-  var currentCrops: List[Crop] = _
+  var currentCrops: ArrayBuffer[Crop] = new ArrayBuffer[Crop]()
   var quota: List[Int] = List[Int](0, 500, 1000, 1500)
 
 end NormalNewGameData
@@ -42,7 +44,7 @@ object CurrentGameData extends GameData:
   var season: StringProperty = StringProperty("")
   var score: ObjectProperty[Int] = ObjectProperty[Int](0)
   var plotData: List[Plot] = _
-  var currentCrops: List[Crop] = _
+  var currentCrops: ArrayBuffer[Crop] = _
   var quota: List[Int] = _
 
 end CurrentGameData

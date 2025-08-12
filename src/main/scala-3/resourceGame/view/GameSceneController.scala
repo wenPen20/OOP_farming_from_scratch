@@ -107,7 +107,10 @@ class GameSceneController():
 
   @FXML
   def handleNextSeason(): Unit = {
-
+//    TODO: update game data, store harvested crops, calculate score, reset farm plot comboBox, generate income
+    updateGameDataResources()
+    print(currentGameData.currentCrops)
+    print(currentGameData.money.getValue)
   }
 
   @FXML
@@ -120,7 +123,6 @@ class GameSceneController():
   var currentGameData = CurrentGameData
 
   val constructionImage = new Image("resourceGame/images/Construction_Site.png") // Initial construction site image
-  var plots: List[Plot] = null // initialize plot list
   val dialogBoxControl: DialogBox = new DialogBox() // initialize dialog control
 
   // Observable buffers with crops and animals for comboBox assignment
@@ -143,7 +145,7 @@ class GameSceneController():
     changeFodderLabel.text <== 0.asString
 
     // initialize plots
-    plots = List(
+    currentGameData.plotData = List(
       new BuildingPlot(1, farmHouseImageView, false, 100),
       new BuildingPlot(2, waterTankImageView, false, 100),
       new BuildingPlot(3, barnHouseImageView, false, 100),
@@ -157,10 +159,8 @@ class GameSceneController():
       new AnimalPlot(11, animalPen2ImageView, false, 100, animalPen2ComboBox, EmptyItem())
     )
 
-    // store plots to currentGameData
-    currentGameData.plotData = plots
-    // initialize images for all construction plots
-    plots.foreach(_.imageView.image = constructionImage)
+    // initialize images to construction plots
+    currentGameData.plotData.foreach(_.imageView.image = constructionImage)
   }
 
   // checks if resource goes below zero
@@ -192,32 +192,39 @@ class GameSceneController():
     }
   }
 
-  // update resource display values
-  def updateResourceLabel(labelNumber: Int, label: Label, changeCost: Int): Boolean = {
-    val currentValue: Int = label.getText.toInt
-    val updatedValue: Int = currentValue + changeCost
+  // check if enough resource satisfies the action
+  def isEnoughResource(currentValue: Int, changeValue: Int): Boolean = {
+    val updatedValue: Int = currentValue + changeValue
     if checkValueAboveZero(updatedValue) then
-      val updatedValueProperty = ObjectProperty[Int](updatedValue)
-      label.text <== updatedValueProperty.delegate.asString
-      updateChangeLabel(labelNumber, updatedValue - currentValue)
       true
-    else
+    else {
       val alert = new Alert(Alert.AlertType.Error):
         initOwner(MainApp.stage)
         title = "Insufficient Resource"
         headerText = "You do not have enough resources to perform this action."
       alert.showAndWait()
       false
+    }
+  }
+
+  // update resource display values
+  def updateResourceLabel(labelNumber: Int, label: Label, changeCost: Int): Unit = {
+    val currentValue: Int = label.getText.toInt
+    val updatedValue: Int = currentValue + changeCost
+    val updatedValueProperty = ObjectProperty[Int](updatedValue)
+    label.text <== updatedValueProperty.delegate.asString
+    updateChangeLabel(labelNumber, updatedValue - currentValue)
   }
 
   // define what happens when imageView of plots are clicked
   def handleClickPlot(plotId: Int): Unit = {
-    for (plot <- plots) {
+    for (plot <- currentGameData.plotData) {
       if (plot.id == plotId) then {
         if checkDevelop(plotId) then {
           if dialogBoxControl.confirmAction(1, plot.unlockCost) then
-            val isSuccessful = updateResourceLabel(1, currentMoneyLabel, -plot.unlockCost)
+            val isSuccessful = isEnoughResource(currentMoneyLabel.getText.toInt, -plot.unlockCost)
             if isSuccessful then {
+              updateResourceLabel(1, currentMoneyLabel, -plot.unlockCost)
               plot.isDeveloped = true
               plot match {
                 case containerPlot: ContainerPlot =>
@@ -234,9 +241,7 @@ class GameSceneController():
                       containerPlot.comboBox.items = animals
                       containerPlot.comboBox.value = EmptyItem()
                   }
-                  containerPlot.comboBox.onAction = _ => {
-                    handleComboSelect(containerPlot.comboBox, containerPlot)
-                  }
+                  containerPlot.comboBox.onAction = _ => {handleComboSelect(containerPlot.comboBox, containerPlot)}
 
                 case buildingPlot: BuildingPlot =>
                   if buildingPlot.id == 1 then {
@@ -270,22 +275,22 @@ class GameSceneController():
       isUnlockable = true
     }
     if plotId == 2 then {
-      if plots(0).isDeveloped then {
+      if currentGameData.plotData(0).isDeveloped then {
         isUnlockable = true
       } else {
         dialogBoxControl.prerequisite(1)
       }
     }
     if plotId == 3 then {
-      if plots(1).isDeveloped then {
+      if currentGameData.plotData(1).isDeveloped then {
         isUnlockable = true
       } else {
         dialogBoxControl.prerequisite(2)
       }
     }
     if (3 < plotId && plotId < 10) then {
-      if plots(0).isDeveloped then {
-        if plots(1).isDeveloped then {
+      if currentGameData.plotData(0).isDeveloped then {
+        if currentGameData.plotData(1).isDeveloped then {
           isUnlockable = true
         } else{
           dialogBoxControl.prerequisite(2)
@@ -295,7 +300,7 @@ class GameSceneController():
       }
     }
     if plotId > 9 then {
-      if plots(2).isDeveloped then {
+      if currentGameData.plotData(2).isDeveloped then {
         isUnlockable = true
       } else {
         dialogBoxControl.prerequisite(3)
@@ -312,55 +317,124 @@ class GameSceneController():
 
     currentPlot match {
       case farmPlot: FarmPlot =>
-        itemCostHandler(1, currentItem, previousItem)
+        itemCostHandler(1, currentItem, previousItem, currentPlot)
 
       case animalPlot: AnimalPlot =>
-        itemCostHandler(2, currentItem, previousItem)
-
+        itemCostHandler(2, currentItem, previousItem, currentPlot)
     }
-    currentPlot.currentContain = currentItem
-
   }
 
   // match the abstract class to concrete class
-  def itemCostHandler(matchType: Int ,currentItem: ComboBoxItem, previousItem: ComboBoxItem): Unit = {
+  def itemCostHandler(matchType: Int ,currentItem: ComboBoxItem, previousItem: ComboBoxItem, currentPlot: ContainerPlot): Unit = {
     // match type 1: Crops, match type 2: Animals
     val moneyCostDifference = previousItem.firstCost - currentItem.firstCost
     var waterCostDifference, fodderCostDifference = 0
-    updateResourceLabel(1, currentMoneyLabel, moneyCostDifference)
-    matchType match {
-      case 1 => // water costs
-        previousItem match {
-          case fromEmptyItem: EmptyItem =>
-            waterCostDifference = fromEmptyItem.firstCost - currentItem.asInstanceOf[Crop].waterCost
-          case fromCropItem: Crop =>
-            currentItem match {
-              case currentEmptyItem: EmptyItem =>
-                waterCostDifference = fromCropItem.waterCost - currentEmptyItem.firstCost
-              case currentCropItem: Crop =>
-                waterCostDifference = fromCropItem.waterCost - currentCropItem.waterCost
-            }
-        }
-        updateResourceLabel(2, currentWaterLabel, waterCostDifference)
+    if isEnoughResource(currentMoneyLabel.getText.toInt, moneyCostDifference) then {
+      currentPlot.currentContain = currentItem
 
-      case 2 => // fodder costs
-        previousItem match {
-          case fromEmptyItem: EmptyItem =>
-            waterCostDifference = fromEmptyItem.firstCost - currentItem.asInstanceOf[Animal].waterCost
-            fodderCostDifference = fromEmptyItem.firstCost - currentItem.asInstanceOf[Animal].fodderCost
-          case fromAnimalItem: Animal =>
-            currentItem match {
-              case currentEmptyItem: EmptyItem =>
-                waterCostDifference = fromAnimalItem.waterCost - currentEmptyItem.firstCost
-                fodderCostDifference = fromAnimalItem.fodderCost - currentEmptyItem.firstCost
-              case currentAnimalItem: Animal =>
-                waterCostDifference = fromAnimalItem.waterCost - currentAnimalItem.waterCost
-                fodderCostDifference = fromAnimalItem.fodderCost - currentAnimalItem.fodderCost
-            }
-        }
-        updateResourceLabel(2, currentWaterLabel, waterCostDifference)
-        updateResourceLabel(3, currentFodderLabel, fodderCostDifference)
+      matchType match {
+        case 1 => // water costs
+          previousItem match {
+            case fromEmptyItem: EmptyItem =>
+              waterCostDifference = fromEmptyItem.firstCost - currentItem.asInstanceOf[Crop].waterCost
+            case fromCropItem: Crop =>
+              currentItem match {
+                case currentEmptyItem: EmptyItem =>
+                  waterCostDifference = fromCropItem.waterCost - currentEmptyItem.firstCost
+                case currentCropItem: Crop =>
+                  waterCostDifference = fromCropItem.waterCost - currentCropItem.waterCost
+              }
+          }
+          if isEnoughResource(currentWaterLabel.getText.toInt, waterCostDifference) then {
+            updateResourceLabel(1, currentMoneyLabel, moneyCostDifference)
+            updateResourceLabel(2, currentWaterLabel, waterCostDifference)
+          } else {
+            resetAction(currentPlot, previousItem)
+          }
 
+        case 2 => // fodder costs
+          previousItem match {
+            case fromEmptyItem: EmptyItem =>
+              waterCostDifference = fromEmptyItem.firstCost - currentItem.asInstanceOf[Animal].waterCost
+              fodderCostDifference = fromEmptyItem.firstCost - currentItem.asInstanceOf[Animal].fodderCost
+            case fromAnimalItem: Animal =>
+              currentItem match {
+                case currentEmptyItem: EmptyItem =>
+                  waterCostDifference = fromAnimalItem.waterCost - currentEmptyItem.firstCost
+                  fodderCostDifference = fromAnimalItem.fodderCost - currentEmptyItem.firstCost
+                case currentAnimalItem: Animal =>
+                  waterCostDifference = fromAnimalItem.waterCost - currentAnimalItem.waterCost
+                  fodderCostDifference = fromAnimalItem.fodderCost - currentAnimalItem.fodderCost
+              }
+          }
+          if isEnoughResource(currentWaterLabel.getText.toInt, waterCostDifference) ||
+            isEnoughResource(currentFodderLabel.getText.toInt, fodderCostDifference) then {
+            updateResourceLabel(1, currentMoneyLabel, moneyCostDifference)
+            updateResourceLabel(2, currentWaterLabel, waterCostDifference)
+            updateResourceLabel(3, currentFodderLabel, fodderCostDifference)
+          } else {
+            resetAction(currentPlot, previousItem)
+          }
+
+      }
+    } else {
+      resetAction(currentPlot, previousItem)
+    }
+  }
+
+  // reset comboBox selection due to insufficient resource
+  def resetAction(currentPlot: ContainerPlot, previousItem: ComboBoxItem): Unit = {
+    currentPlot.comboBox.onAction = null
+    currentPlot.currentContain = previousItem
+    currentPlot.comboBox.value.setValue(previousItem)
+    currentPlot.comboBox.onAction = _ => {
+      handleComboSelect(currentPlot.comboBox, currentPlot)
+    }
+  }
+
+  // save resources from each season
+  def updateGameDataResources(): Unit = {
+
+    // reset farm plots for the new season, and save them to "inventory" in currentGameData.currentCrops
+    resetFarmPlotComboBox()
+
+    // then update the labels to defaults, while storing the current values
+    currentGameData.money = ObjectProperty[Int](currentMoneyLabel.getText.toInt)
+    currentGameData.water = ObjectProperty[Int](currentWaterLabel.getText.toInt)
+    currentGameData.fodder = ObjectProperty[Int](currentFodderLabel.getText.toInt)
+    changeMoneyLabel.text <== 0.asString
+    changeWaterLabel.text <== 0.asString
+    changeFodderLabel.text <== 0.asString
+
+  }
+
+  // reset farm plots to empty, store crops in currentGameData.currentCrops
+  def resetFarmPlotComboBox(): Unit = {
+
+    for (plot <- currentGameData.plotData) {
+      plot match {
+
+        case containerPlot: ContainerPlot =>
+          containerPlot match {
+
+            case farmPlot: FarmPlot =>
+              val comboBoxItem = farmPlot.comboBox.value.value
+              comboBoxItem match {
+                case crop: Crop =>
+                  currentGameData.currentCrops += crop
+                case _ =>
+                  None
+              }
+              farmPlot.comboBox.onAction = null
+              farmPlot.currentContain = EmptyItem()
+              farmPlot.comboBox.value.setValue(EmptyItem()) // reset to Empty
+              containerPlot.comboBox.onAction = _ => {handleComboSelect(containerPlot.comboBox, containerPlot)}
+            case _ =>
+              None
+          }
+        case _ =>
+          None
+      }
     }
   }
 
