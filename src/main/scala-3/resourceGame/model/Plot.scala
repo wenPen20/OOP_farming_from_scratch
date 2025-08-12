@@ -12,8 +12,17 @@ class BuildingPlot(_id: Int, _imageView: ImageView, _isDeveloped: Boolean, _unlo
 
 end BuildingPlot
 
-class ContainerPlot(_id: Int, _imageView: ImageView, _isDeveloped: Boolean, _unlockCost: Int, val plotType: String, var comboBox: ComboBox[ComboBoxItem],var isContain: Boolean)
+abstract class ContainerPlot(_id: Int, _imageView: ImageView, _isDeveloped: Boolean, _unlockCost: Int, var comboBox: ComboBox[ComboBoxItem], var currentContain: ComboBoxItem)
   extends Plot(_id, _imageView, _isDeveloped, _unlockCost):
 
 end ContainerPlot
 
+class FarmPlot(_id: Int, _imageView: ImageView, _isDeveloped: Boolean, _unlockCost: Int, _comboBox: ComboBox[ComboBoxItem], _currentContain: ComboBoxItem) 
+  extends ContainerPlot(_id, _imageView, _isDeveloped, _unlockCost, _comboBox, _currentContain)
+
+end FarmPlot
+
+class AnimalPlot(_id: Int, _imageView: ImageView, _isDeveloped: Boolean, _unlockCost: Int, _comboBox: ComboBox[ComboBoxItem], _currentContain: ComboBoxItem)
+  extends ContainerPlot(_id, _imageView, _isDeveloped, _unlockCost, _comboBox, _currentContain)
+
+end AnimalPlot

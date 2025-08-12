@@ -34,7 +34,7 @@ abstract class Crop() extends ComboBoxItem:
 end Crop
 
 abstract class SeasonalCrop() extends Crop:
-  val firstCost: Int = 70
+  val firstCost: Int = -70
   val normalReturn: Int = 100
   val bestSeasonBonus: Int = 50
 end SeasonalCrop
@@ -51,7 +51,7 @@ end Animal
 // Concrete Classes
 class Wheat extends Crop():
   val name: String = "Wheat"
-  val firstCost: Int = 50
+  val firstCost: Int = -50
   val normalReturn: Int = 90
   val bestSeason: String = "None"
   val bestSeasonBonus: Int = 0
@@ -84,18 +84,18 @@ end Bean
 
 class Chicken extends Animal():
   val name: String = "Chicken"
-  val firstCost: Int = 150
+  val firstCost: Int = -150
   val returns: Int = 200
-  val fodderCost: Int = 10
+  val fodderCost: Int = -10
   val sellValue: Int = 100
 
 end Chicken
 
 class Cow extends Animal():
   val name: String = "Cow"
-  val firstCost: Int = 300
+  val firstCost: Int = -300
   val returns: Int = 400
-  val fodderCost: Int = 20
+  val fodderCost: Int = -20
   val sellValue: Int = 200
 
 end Cow

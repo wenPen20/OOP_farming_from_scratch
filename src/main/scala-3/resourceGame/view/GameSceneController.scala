@@ -5,7 +5,7 @@ import javafx.fxml.FXML
 import javafx.scene.control.{ComboBox, Label}
 import javafx.scene.image.ImageView
 import resourceGame.MainApp
-import resourceGame.model.{Animal, Bean, BuildingPlot, Chicken, ComboBoxItem, ContainerPlot, Cow, Crop, CurrentGameData, EmptyItem, Lettuce, NormalNewGameData, Plot, Tomato, Turnip, Wheat}
+import resourceGame.model.{Animal, AnimalPlot, Bean, BuildingPlot, Chicken, ComboBoxItem, ContainerPlot, Cow, Crop, CurrentGameData, EmptyItem, FarmPlot, Lettuce, NormalNewGameData, Plot, Tomato, Turnip, Wheat}
 import resourceGame.util.DialogBox
 import scalafx.Includes.*
 import scalafx.beans.property.{ObjectProperty, StringProperty}
@@ -144,17 +144,17 @@ class GameSceneController():
 
     // initialize plots
     plots = List(
-      new BuildingPlot(1, farmImageView, false, 100),
-      new BuildingPlot(2, waterImageView, false, 100),
-      new BuildingPlot(3, barnImageView, false, 100),
-      new ContainerPlot(4, farmPlot1ImageView, false, 100, "Farm Plot",farmPlot1ComboBox, false),
-      new ContainerPlot(5, farmPlot2ImageView, false, 100, "Farm Plot",farmPlot2ComboBox, false),
-      new ContainerPlot(6, farmPlot3ImageView, false, 100, "Farm Plot",farmPlot3ComboBox, false),
-      new ContainerPlot(7, farmPlot4ImageView, false, 100, "Farm Plot",farmPlot4ComboBox, false),
-      new ContainerPlot(8, farmPlot5ImageView, false, 100, "Farm Plot",farmPlot5ComboBox, false),
-      new ContainerPlot(9, farmPlot6ImageView, false, 100, "Farm Plot",farmPlot6ComboBox, false),
-      new ContainerPlot(10, animalPen1ImageView, false, 100, "Animal Pen",animalPen1ComboBox, false),
-      new ContainerPlot(11, animalPen2ImageView, false, 100, "Animal Pen",animalPen2ComboBox, false)
+      new BuildingPlot(1, farmImageView, false, -100),
+      new BuildingPlot(2, waterImageView, false, -100),
+      new BuildingPlot(3, barnImageView, false, -100),
+      new FarmPlot(4, farmPlot1ImageView, false, -100, farmPlot1ComboBox, EmptyItem),
+      new FarmPlot(5, farmPlot2ImageView, false, -100, farmPlot2ComboBox, EmptyItem),
+      new FarmPlot(6, farmPlot3ImageView, false, -100, farmPlot3ComboBox, EmptyItem),
+      new FarmPlot(7, farmPlot4ImageView, false, -100, farmPlot4ComboBox, EmptyItem),
+      new FarmPlot(8, farmPlot5ImageView, false, -100, farmPlot5ComboBox, EmptyItem),
+      new FarmPlot(9, farmPlot6ImageView, false, -100, farmPlot6ComboBox, EmptyItem),
+      new AnimalPlot(10, animalPen1ImageView, false, -100, animalPen1ComboBox, EmptyItem),
+      new AnimalPlot(11, animalPen2ImageView, false, -100, animalPen2ComboBox, EmptyItem)
     )
 
     // store plots to currentGameData
@@ -172,9 +172,9 @@ class GameSceneController():
   }
 
   // update change label
-  def spendResource(labelNumber: Int, label: Label, cost: Int): Boolean = {
+  def spendResource(labelNumber: Int, label: Label, changeCost: Int): Boolean = {
     val currentValue: Int = label.getText.toInt
-    val updatedValue: Int = currentValue - cost
+    val updatedValue: Int = currentValue + changeCost
     if checkValueAboveZero(updatedValue) then
       val updatedValueProperty = ObjectProperty[Int](updatedValue)
       label.text <== updatedValueProperty.delegate.asString
@@ -203,14 +203,17 @@ class GameSceneController():
                 case containerPlot: ContainerPlot =>
                   containerPlot.comboBox.visible = true
                   containerPlot.imageView.onMouseClicked = null
-                  if containerPlot.plotType == "Farm Plot" then {
-                    containerPlot.imageView.image = new Image("resourceGame/images/Farm_Plot_Empty.png")
-                    containerPlot.comboBox.items = crops
-                    containerPlot.comboBox.value = EmptyItem
-                  } else {
-                    containerPlot.imageView.image = new Image("resourceGame/images/Animal_Pen_Empty.png")
-                    containerPlot.comboBox.items = animals
-                    containerPlot.comboBox.value = EmptyItem
+
+                  containerPlot match {
+                    case farmPlot: FarmPlot =>
+                      containerPlot.imageView.image = new Image("resourceGame/images/Farm_Plot_Empty.png")
+                      containerPlot.comboBox.items = crops
+                      containerPlot.comboBox.value = EmptyItem
+                      handleComboSelect(containerPlot.comboBox, containerPlot)
+                    case animalPlot: AnimalPlot =>
+                      containerPlot.imageView.image = new Image("resourceGame/images/Animal_Pen_Empty.png")
+                      containerPlot.comboBox.items = animals
+                      containerPlot.comboBox.value = EmptyItem
                   }
 
                 case buildingPlot: BuildingPlot =>
@@ -256,6 +259,14 @@ class GameSceneController():
     }
   }
 
+  def handleComboSelect(comboBox: ComboBox[ComboBoxItem], currentPlotData: ContainerPlot): Unit = {
+    
+    
+    val currentItem = comboBox.value
+
+
+
+  }
 
   def sell(): Unit =
     ???
