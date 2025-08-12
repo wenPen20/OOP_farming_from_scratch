@@ -31,6 +31,7 @@ object NormalNewGameData extends GameData:
   var score: ObjectProperty[Int] = ObjectProperty[Int](0)
   var plotData: List[Plot] = _
   var currentCrops: List[Crop] = _
+  var quota: List[Int] = List[Int](0, 500, 1000, 1500)
 
 end NormalNewGameData
 
@@ -42,6 +43,7 @@ object CurrentGameData extends GameData:
   var score: ObjectProperty[Int] = ObjectProperty[Int](0)
   var plotData: List[Plot] = _
   var currentCrops: List[Crop] = _
+  var quota: List[Int] = _
 
 end CurrentGameData
 
