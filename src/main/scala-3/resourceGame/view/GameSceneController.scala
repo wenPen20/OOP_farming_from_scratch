@@ -101,7 +101,7 @@ class GameSceneController():
   }
 
   @FXML
-  def handleGoal(): Unit = {
+  def handleMarket(): Unit = {
     // SHOW MODAL
   }
 
@@ -193,8 +193,9 @@ class GameSceneController():
   }
 
   // check if enough resource satisfies the action
-  def isEnoughResource(currentValue: Int, changeValue: Int): Boolean = {
-    val updatedValue: Int = currentValue + changeValue
+  def isEnoughResource(currentValue: Int, changeValue: Int, label: Label): Boolean = {
+    val totalChangeValue: Int = label.getText.toInt + changeValue
+    val updatedValue: Int = currentValue + totalChangeValue
     if checkValueAboveZero(updatedValue) then
       true
     else {
@@ -208,12 +209,11 @@ class GameSceneController():
   }
 
   // update resource display values
-  def updateResourceLabel(labelNumber: Int, label: Label, changeCost: Int): Unit = {
+  def updateResourceLabel(label: Label, changeCost: Int): Unit = {
     val currentValue: Int = label.getText.toInt
     val updatedValue: Int = currentValue + changeCost
     val updatedValueProperty = ObjectProperty[Int](updatedValue)
     label.text <== updatedValueProperty.delegate.asString
-    updateChangeLabel(labelNumber, updatedValue - currentValue)
   }
 
   // define what happens when imageView of plots are clicked
@@ -222,9 +222,9 @@ class GameSceneController():
       if (plot.id == plotId) then {
         if checkDevelop(plotId) then {
           if dialogBoxControl.confirmAction(1, plot.unlockCost) then
-            val isSuccessful = isEnoughResource(currentMoneyLabel.getText.toInt, -plot.unlockCost)
+            val isSuccessful = isEnoughResource(currentMoneyLabel.getText.toInt, -plot.unlockCost, changeMoneyLabel)
             if isSuccessful then {
-              updateResourceLabel(1, currentMoneyLabel, -plot.unlockCost)
+              updateChangeLabel(1, -plot.unlockCost)
               plot.isDeveloped = true
               plot match {
                 case containerPlot: ContainerPlot =>
@@ -329,7 +329,7 @@ class GameSceneController():
     // match type 1: Crops, match type 2: Animals
     val moneyCostDifference = previousItem.firstCost - currentItem.firstCost
     var waterCostDifference, fodderCostDifference = 0
-    if isEnoughResource(currentMoneyLabel.getText.toInt, moneyCostDifference) then {
+    if isEnoughResource(currentMoneyLabel.getText.toInt, moneyCostDifference, changeMoneyLabel) then {
       currentPlot.currentContain = currentItem
 
       matchType match {
@@ -345,9 +345,9 @@ class GameSceneController():
                   waterCostDifference = fromCropItem.waterCost - currentCropItem.waterCost
               }
           }
-          if isEnoughResource(currentWaterLabel.getText.toInt, waterCostDifference) then {
-            updateResourceLabel(1, currentMoneyLabel, moneyCostDifference)
-            updateResourceLabel(2, currentWaterLabel, waterCostDifference)
+          if isEnoughResource(currentWaterLabel.getText.toInt, waterCostDifference, changeWaterLabel) then {
+            updateChangeLabel(1, moneyCostDifference)
+            updateChangeLabel(2, waterCostDifference)
           } else {
             resetAction(currentPlot, previousItem)
           }
@@ -363,15 +363,16 @@ class GameSceneController():
                   waterCostDifference = fromAnimalItem.waterCost - currentEmptyItem.firstCost
                   fodderCostDifference = fromAnimalItem.fodderCost - currentEmptyItem.firstCost
                 case currentAnimalItem: Animal =>
+                  //TODO controller for fodder
                   waterCostDifference = fromAnimalItem.waterCost - currentAnimalItem.waterCost
                   fodderCostDifference = fromAnimalItem.fodderCost - currentAnimalItem.fodderCost
               }
           }
-          if isEnoughResource(currentWaterLabel.getText.toInt, waterCostDifference) ||
-            isEnoughResource(currentFodderLabel.getText.toInt, fodderCostDifference) then {
-            updateResourceLabel(1, currentMoneyLabel, moneyCostDifference)
-            updateResourceLabel(2, currentWaterLabel, waterCostDifference)
-            updateResourceLabel(3, currentFodderLabel, fodderCostDifference)
+          if isEnoughResource(currentWaterLabel.getText.toInt, waterCostDifference, changeWaterLabel) ||
+            isEnoughResource(currentFodderLabel.getText.toInt, fodderCostDifference, changeFodderLabel) then {
+            updateChangeLabel(1, moneyCostDifference)
+            updateChangeLabel(2, waterCostDifference)
+            updateChangeLabel(3, fodderCostDifference)
           } else {
             resetAction(currentPlot, previousItem)
           }
@@ -397,6 +398,10 @@ class GameSceneController():
 
     // reset farm plots for the new season, and save them to "inventory" in currentGameData.currentCrops
     resetFarmPlotComboBox()
+
+    updateResourceLabel(currentMoneyLabel, changeMoneyLabel.getText.toInt)
+    updateResourceLabel(currentWaterLabel, changeWaterLabel.getText.toInt)
+    updateResourceLabel(currentFodderLabel, changeFodderLabel.getText.toInt)
 
     // then update the labels to defaults, while storing the current values
     currentGameData.money = ObjectProperty[Int](currentMoneyLabel.getText.toInt)

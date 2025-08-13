@@ -76,7 +76,7 @@
                   </ImageView>
                </children>
             </GridPane>
-            <Button layoutX="735.0" layoutY="436.0" mnemonicParsing="false" onAction="#handleGoal" text="Goal" GridPane.columnIndex="5" GridPane.halignment="CENTER" GridPane.valignment="TOP" />
+            <Button layoutX="735.0" layoutY="436.0" mnemonicParsing="false" onAction="#handleMarket" text="Market" GridPane.columnIndex="5" GridPane.halignment="CENTER" GridPane.valignment="TOP" />
             <Button layoutX="209.0" layoutY="376.0" mnemonicParsing="false" onAction="#handleNextSeason" text="Next Season" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.valignment="TOP" />
             <Button mnemonicParsing="false" onAction="#handleForecast" text="Forecast" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
             <ImageView fx:id="farmHouseImageView" fitHeight="78.0" fitWidth="90.0" onMouseClicked="#handleClickFarm" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
