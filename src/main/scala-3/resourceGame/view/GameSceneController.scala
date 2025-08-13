@@ -329,13 +329,13 @@ class GameSceneController():
   // match the abstract class to concrete class
   def itemCostHandler(matchType: Int ,currentItem: ComboBoxItem, previousItem: ComboBoxItem, currentPlot: ContainerPlot): Unit = {
     // match type 1: Crops, match type 2: Animals
-    val moneyCostDifference = previousItem.firstCost - currentItem.firstCost
+    var moneyCostDifference = previousItem.firstCost - currentItem.firstCost
     var waterCostDifference, fodderCostDifference = 0
     if isEnoughResource(currentMoneyLabel.getText.toInt, moneyCostDifference, changeMoneyLabel) then {
       currentPlot.currentContain = currentItem
 
       matchType match {
-        case 1 => // water costs
+        case 1 => // crop costs
           previousItem match {
             case fromEmptyItem: EmptyItem =>
               waterCostDifference = fromEmptyItem.firstCost - currentItem.asInstanceOf[Crop].waterCost
@@ -354,29 +354,40 @@ class GameSceneController():
             resetAction(currentPlot, previousItem)
           }
 
-        case 2 => // fodder costs
+        case 2 => // animal costs
           previousItem match {
             case fromEmptyItem: EmptyItem =>
-              waterCostDifference = fromEmptyItem.firstCost - currentItem.asInstanceOf[Animal].waterCost
-              fodderCostDifference = fromEmptyItem.firstCost - currentItem.asInstanceOf[Animal].fodderCost
+              currentGameData.trackCurrentAnimals.get(currentPlot.id) match {
+                case Some(seasonStoredAnimal) =>
+                  //TODO
+                case None =>
+                  waterCostDifference = fromEmptyItem.firstCost - currentItem.asInstanceOf[Animal].waterCost
+                  fodderCostDifference = fromEmptyItem.firstCost - currentItem.asInstanceOf[Animal].fodderCost
+              }
             case fromAnimalItem: Animal =>
               currentItem match {
                 case currentEmptyItem: EmptyItem =>
-                  if currentGameData.currentAnimals.isEmpty then {
-                    waterCostDifference = fromAnimalItem.waterCost - currentEmptyItem.firstCost
-                    fodderCostDifference = fromAnimalItem.fodderCost - currentEmptyItem.firstCost
-                  } else {
-                    //TODO controller for fodder, None temporarily
-                    None
+                  currentGameData.trackCurrentAnimals.get(currentPlot.id) match {
+                    case Some(seasonStoredAnimal) =>
+                      //TODO
+                      moneyCostDifference = previousItem.firstCost - currentItem.firstCost + fromAnimalItem.sellValue
+                      waterCostDifference = fromAnimalItem.waterCost - currentEmptyItem.firstCost
+                      fodderCostDifference = fromAnimalItem.fodderCost - currentEmptyItem.firstCost
+                    case None =>
+                      waterCostDifference = fromAnimalItem.waterCost - currentEmptyItem.firstCost
+                      fodderCostDifference = fromAnimalItem.fodderCost - currentEmptyItem.firstCost
                   }
                 case currentAnimalItem: Animal =>
-                  if currentGameData.currentAnimals.isEmpty then {
-                    waterCostDifference = fromAnimalItem.waterCost - currentAnimalItem.waterCost
-                    fodderCostDifference = fromAnimalItem.fodderCost - currentAnimalItem.fodderCost
-                  } else {
-                    //TODO controller for fodder, None temporarily
-                    None
+                  currentGameData.trackCurrentAnimals.get(currentPlot.id) match {
+                    case Some(seasonStoredAnimal) =>
+                      //TODO
+                    case None =>
+                      currentGameData.trackCurrentAnimals(currentPlot.id)
+                      waterCostDifference = fromAnimalItem.waterCost - currentAnimalItem.waterCost
+                      fodderCostDifference = fromAnimalItem.fodderCost - currentAnimalItem.fodderCost
                   }
+
+
               }
           }
           if isEnoughResource(currentWaterLabel.getText.toInt, waterCostDifference, changeWaterLabel) ||
@@ -431,6 +442,8 @@ class GameSceneController():
   // store animal data and animal produce data from combo boxes to currentGameData.currentAnimals & currentGameData.currentProduce
   def handleComboBoxDataPerSeason(): Unit = {
 
+    currentGameData.trackCurrentAnimals.clear() // clear the previous season's animal maps
+
     for (plot <- currentGameData.plotData) {
       plot match {
 
@@ -455,6 +468,7 @@ class GameSceneController():
               comboBoxItem match {
                 case animal: Animal =>
                   currentGameData.currentAnimals += animal
+                  currentGameData.trackCurrentAnimals += animalPlot.id -> animal
                   currentGameData.currentAnimalProduce += animal.produce
                 case _ =>
                   None

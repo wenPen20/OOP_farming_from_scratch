@@ -1,5 +1,6 @@
 package resourceGame.model
 
+// Traits
 trait ComboBoxItem():
   val name: String
   val firstCost: Int
@@ -7,14 +8,6 @@ trait ComboBoxItem():
   override def toString: String = name
 
 end ComboBoxItem
-
-trait Produce():
-  val name: String
-  val returns: Int
-
-  override def toString: String = name
-  
-end Produce
 
 // empty ComboBox item, suggested by ChatGPT
 case class EmptyItem() extends ComboBoxItem:
@@ -58,6 +51,14 @@ abstract class Animal() extends ComboBoxItem:
   val produce: Produce
 
 end Animal
+
+abstract class Produce():
+  val name: String
+  val returns: Int
+
+  override def toString: String = name
+
+end Produce
 
 // Concrete Classes
 class Wheat extends Crop():

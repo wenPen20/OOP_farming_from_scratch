@@ -2,6 +2,7 @@ package resourceGame.model
 
 import scalafx.beans.property.{ObjectProperty, StringProperty}
 
+import scala.collection.mutable
 import scala.collection.mutable.ArrayBuffer
 
 abstract class GameData():
@@ -15,6 +16,7 @@ abstract class GameData():
   var currentCrops: ArrayBuffer[Crop] // stores the crops harvested this season (planted previous season)
   var currentAnimals: ArrayBuffer[Animal] // store the animals in the pens this season (bought previous season)
   var currentAnimalProduce: ArrayBuffer[Produce] // store the produce made by animals
+  var trackCurrentAnimals:  mutable.Map[Int, Animal]
   var quota: List[Int] // stores the seasonal quota
 
   def copyData(template: GameData): Unit = {
@@ -28,6 +30,7 @@ abstract class GameData():
     this.currentCrops = template.currentCrops.clone() // .clone() prevent referencing same contents, suggested by chatGPT
     this.currentAnimals = template.currentAnimals.clone() // .clone() prevent referencing same contents, suggested by chatGPT
     this.currentAnimalProduce = template.currentAnimalProduce.clone() // .clone() prevent referencing same contents, suggested by chatGPT
+    this.trackCurrentAnimals = template.trackCurrentAnimals.clone() // .clone() prevent referencing same contents, suggested by chatGPT
     this.quota = template.quota
   }
 
@@ -50,6 +53,7 @@ object NormalNewGameData extends GameData:
   var currentCrops: ArrayBuffer[Crop] = new ArrayBuffer[Crop]()
   var currentAnimals: ArrayBuffer[Animal] = new ArrayBuffer[Animal]()
   var currentAnimalProduce: ArrayBuffer[Produce] = new ArrayBuffer[Produce]()
+  var trackCurrentAnimals:  mutable.Map[Int, Animal] = mutable.Map[Int, Animal]()
   var quota: List[Int] = List[Int](0, 500, 1000, 1500)
 
 end NormalNewGameData
@@ -65,6 +69,7 @@ object CurrentGameData extends GameData:
   var currentCrops: ArrayBuffer[Crop] = _
   var currentAnimals: ArrayBuffer[Animal] = _
   var currentAnimalProduce: ArrayBuffer[Produce] = _
+  var trackCurrentAnimals:  mutable.Map[Int, Animal] = _
   var quota: List[Int] = _
 
 end CurrentGameData
