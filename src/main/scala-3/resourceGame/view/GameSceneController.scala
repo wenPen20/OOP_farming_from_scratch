@@ -109,8 +109,10 @@ class GameSceneController():
   def handleNextSeason(): Unit = {
 //    TODO: update game data, store harvested crops, calculate score, reset farm plot comboBox, generate income, display new season
     updateGameDataResources()
-    print(currentGameData.currentCrops)
-    print(currentGameData.money.getValue)
+    print(currentGameData.currentCrops.toString() + "\n")
+    print(currentGameData.currentAnimals.toString() + "\n")
+    print(currentGameData.currentAnimalProduce.toString() + "\n")
+    print(currentGameData.money.getValue + "\n")
   }
 
   @FXML
@@ -360,12 +362,21 @@ class GameSceneController():
             case fromAnimalItem: Animal =>
               currentItem match {
                 case currentEmptyItem: EmptyItem =>
-                  waterCostDifference = fromAnimalItem.waterCost - currentEmptyItem.firstCost
-                  fodderCostDifference = fromAnimalItem.fodderCost - currentEmptyItem.firstCost
+                  if currentGameData.currentAnimals.isEmpty then {
+                    waterCostDifference = fromAnimalItem.waterCost - currentEmptyItem.firstCost
+                    fodderCostDifference = fromAnimalItem.fodderCost - currentEmptyItem.firstCost
+                  } else {
+                    //TODO controller for fodder, None temporarily
+                    None
+                  }
                 case currentAnimalItem: Animal =>
-                  //TODO controller for fodder
-                  waterCostDifference = fromAnimalItem.waterCost - currentAnimalItem.waterCost
-                  fodderCostDifference = fromAnimalItem.fodderCost - currentAnimalItem.fodderCost
+                  if currentGameData.currentAnimals.isEmpty then {
+                    waterCostDifference = fromAnimalItem.waterCost - currentAnimalItem.waterCost
+                    fodderCostDifference = fromAnimalItem.fodderCost - currentAnimalItem.fodderCost
+                  } else {
+                    //TODO controller for fodder, None temporarily
+                    None
+                  }
               }
           }
           if isEnoughResource(currentWaterLabel.getText.toInt, waterCostDifference, changeWaterLabel) ||
@@ -397,7 +408,7 @@ class GameSceneController():
   def updateGameDataResources(): Unit = {
 
     // reset farm plots for the new season, and save them to "inventory" in currentGameData.currentCrops
-    resetFarmPlotComboBox()
+    handleComboBoxDataPerSeason()
 
     updateResourceLabel(currentMoneyLabel, changeMoneyLabel.getText.toInt)
     updateResourceLabel(currentWaterLabel, changeWaterLabel.getText.toInt)
@@ -409,7 +420,7 @@ class GameSceneController():
     currentGameData.fodder = ObjectProperty[Int](currentFodderLabel.getText.toInt)
     changeMoneyLabel.text <== 0.asString
     changeWaterLabel.text <== 0.asString
-    changeFodderLabel.text <== 0.asString
+//    changeFodderLabel.text <== 0.asString
 
     currentGameData.nextSeason()
     currentSeasonLabel.text <== currentGameData.season.delegate
@@ -417,7 +428,8 @@ class GameSceneController():
   }
 
   // reset farm plots to empty, store crops in currentGameData.currentCrops
-  def resetFarmPlotComboBox(): Unit = {
+  // store animal data and animal produce data from combo boxes to currentGameData.currentAnimals & currentGameData.currentProduce
+  def handleComboBoxDataPerSeason(): Unit = {
 
     for (plot <- currentGameData.plotData) {
       plot match {
@@ -437,6 +449,17 @@ class GameSceneController():
               farmPlot.currentContain = EmptyItem() // reset to Empty
               farmPlot.comboBox.value.setValue(EmptyItem()) // reset to Empty
               containerPlot.comboBox.onAction = _ => {handleComboSelect(containerPlot.comboBox, containerPlot)}
+
+            case animalPlot: AnimalPlot =>
+              val comboBoxItem = animalPlot.comboBox.value.value
+              comboBoxItem match {
+                case animal: Animal =>
+                  currentGameData.currentAnimals += animal
+                  currentGameData.currentAnimalProduce += animal.produce
+                case _ =>
+                  None
+              }
+
             case _ =>
               None
           }

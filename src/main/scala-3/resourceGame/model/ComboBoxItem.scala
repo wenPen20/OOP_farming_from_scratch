@@ -8,6 +8,14 @@ trait ComboBoxItem():
 
 end ComboBoxItem
 
+trait Produce():
+  val name: String
+  val returns: Int
+
+  override def toString: String = name
+  
+end Produce
+
 // empty ComboBox item, suggested by ChatGPT
 case class EmptyItem() extends ComboBoxItem:
   val name: String = "Empty"
@@ -46,8 +54,8 @@ abstract class Animal() extends ComboBoxItem:
   override val firstCost: Int
   val waterCost: Int
   val fodderCost: Int
-  val returns: Int
   val sellValue: Int
+  val produce: Produce
 
 end Animal
 
@@ -86,13 +94,25 @@ class Bean extends SeasonalCrop():
 
 end Bean
 
+class Egg extends Produce():
+  val name: String = "Egg"
+  val returns: Int = 200
+  
+end Egg
+
+class Milk extends Produce():
+  val name: String = "Milk"
+  val returns: Int = 400
+  
+end Milk
+
 class Chicken extends Animal():
   val name: String = "Chicken"
   val firstCost: Int = 150
   val waterCost: Int = 10
   val fodderCost: Int = 10
-  val returns: Int = 200
   val sellValue: Int = 100
+  val produce: Produce = Egg()
 
 end Chicken
 
@@ -101,8 +121,8 @@ class Cow extends Animal():
   val firstCost: Int = 300
   val waterCost: Int = 20
   val fodderCost: Int = 20
-  val returns: Int = 400
   val sellValue: Int = 200
+  val produce: Produce = Milk()
 
 end Cow
 

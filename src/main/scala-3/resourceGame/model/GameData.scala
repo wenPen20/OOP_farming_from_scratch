@@ -13,6 +13,8 @@ abstract class GameData():
   var score: ObjectProperty[Int]
   var plotData: List[Plot] // stores the plot data
   var currentCrops: ArrayBuffer[Crop] // stores the crops harvested this season (planted previous season)
+  var currentAnimals: ArrayBuffer[Animal] // store the animals in the pens this season (bought previous season)
+  var currentAnimalProduce: ArrayBuffer[Produce] // store the produce made by animals
   var quota: List[Int] // stores the seasonal quota
 
   def copyData(template: GameData): Unit = {
@@ -24,6 +26,8 @@ abstract class GameData():
     this.score.set(template.score.value)
     this.plotData = template.plotData
     this.currentCrops = template.currentCrops.clone() // .clone() prevent referencing same contents, suggested by chatGPT
+    this.currentAnimals = template.currentAnimals.clone() // .clone() prevent referencing same contents, suggested by chatGPT
+    this.currentAnimalProduce = template.currentAnimalProduce.clone() // .clone() prevent referencing same contents, suggested by chatGPT
     this.quota = template.quota
   }
 
@@ -44,6 +48,8 @@ object NormalNewGameData extends GameData:
   var score: ObjectProperty[Int] = ObjectProperty[Int](0)
   var plotData: List[Plot] = _
   var currentCrops: ArrayBuffer[Crop] = new ArrayBuffer[Crop]()
+  var currentAnimals: ArrayBuffer[Animal] = new ArrayBuffer[Animal]()
+  var currentAnimalProduce: ArrayBuffer[Produce] = new ArrayBuffer[Produce]()
   var quota: List[Int] = List[Int](0, 500, 1000, 1500)
 
 end NormalNewGameData
@@ -57,6 +63,8 @@ object CurrentGameData extends GameData:
   var score: ObjectProperty[Int] = ObjectProperty[Int](0)
   var plotData: List[Plot] = _
   var currentCrops: ArrayBuffer[Crop] = _
+  var currentAnimals: ArrayBuffer[Animal] = _
+  var currentAnimalProduce: ArrayBuffer[Produce] = _
   var quota: List[Int] = _
 
 end CurrentGameData
