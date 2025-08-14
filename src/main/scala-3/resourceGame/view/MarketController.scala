@@ -4,7 +4,7 @@ import javafx.fxml.FXML
 import javafx.scene.control.Label
 import resourceGame.model.{Bean, Crop, Egg, Lettuce, Milk, Produce, Tomato, Turnip, Wheat}
 import scalafx.Includes.*
-import scalafx.beans.property.{ObjectProperty, StringProperty}
+import scalafx.beans.property.ObjectProperty
 import scalafx.stage.Stage
 
 import scala.collection.mutable.ArrayBuffer
@@ -31,51 +31,79 @@ class MarketController():
   @FXML var eggStockCount: Label = _
   @FXML var milkStockCount: Label = _
 
-  var currentDisplayCount: List[Label] = _
-  var currentStockCount: List[Label] = _
+  lazy val currentDisplayCount = List[Label](wheatCount, lettuceCount, turnipCount, tomatoCount, beanCount, eggCount, milkCount)
+  lazy val currentStockCount = List[Label](wheatStockCount, lettuceStockCount, turnipStockCount, tomatoStockCount, beanStockCount, eggStockCount, milkStockCount)
 
   // STAGE PROPERTY
   var marketStage: Option[Stage] = None
 
   // RETURN PROPERTY
-  @FXML def handleDecWheat(): Unit = {}
+  @FXML def handleDecWheat(): Unit = {
+    checkMin(wheatCount)
+  }
 
-  @FXML def handleIncWheat(): Unit = {}
+  @FXML def handleIncWheat(): Unit = {
+    checkMax(wheatCount, wheatStockCount.getText.toInt)
+  }
 
-  @FXML def handleDecLettuce(): Unit = {}
+  @FXML def handleDecLettuce(): Unit = {
+    checkMin(lettuceCount)
+  }
 
-  @FXML def handleIncLettuce(): Unit = {}
+  @FXML def handleIncLettuce(): Unit = {
+    checkMax(wheatCount, lettuceStockCount.getText.toInt)
+  }
 
-  @FXML def handleDecTurnip(): Unit = {}
+  @FXML def handleDecTurnip(): Unit = {
+    checkMin(turnipCount)
+  }
 
-  @FXML def handleIncTurnip(): Unit = {}
+  @FXML def handleIncTurnip(): Unit = {
+    checkMax(wheatCount, turnipStockCount.getText.toInt)
+  }
 
-  @FXML def handleDecTomato(): Unit = {}
+  @FXML def handleDecTomato(): Unit = {
+    checkMin(tomatoCount)
+  }
 
-  @FXML def handleIncTomato(): Unit = {}
+  @FXML def handleIncTomato(): Unit = {
+    checkMax(wheatCount, tomatoStockCount.getText.toInt)
+  }
 
-  @FXML def handleDecBean(): Unit = {}
+  @FXML def handleDecBean(): Unit = {
+    checkMin(beanCount)
+  }
 
-  @FXML def handleIncBean(): Unit = {}
+  @FXML def handleIncBean(): Unit = {
+    checkMax(wheatCount, beanStockCount.getText.toInt)
+  }
 
-  @FXML def handleDecEgg(): Unit = {}
+  @FXML def handleDecEgg(): Unit = {
+    checkMin(eggCount)
+  }
 
-  @FXML def handleIncEgg(): Unit = {}
+  @FXML def handleIncEgg(): Unit = {
+    checkMax(wheatCount, eggStockCount.getText.toInt)
+  }
 
-  @FXML def handleDecMilk(): Unit = {}
+  @FXML def handleDecMilk(): Unit = {
+    checkMin(milkCount)
+  }
 
-  @FXML def handleIncMilk(): Unit = {}
+  @FXML def handleIncMilk(): Unit = {
+    checkMax(wheatCount, milkStockCount.getText.toInt)
+  }
 
-  @FXML def handleSell(): Unit =
+  @FXML def handleSell(): Unit = {
     marketStage.foreach(_.close())
+  }
 
-  @FXML def handleCancel(): Unit =
+  @FXML def handleCancel(): Unit = {
     marketStage.foreach(_.close())
+  }
 
   def initializeMarket(currentCrops: ArrayBuffer[Crop], currentAnimalProduce: ArrayBuffer[Produce]): Unit = {
 
-    currentDisplayCount = List[Label](wheatCount, lettuceCount, turnipCount, tomatoCount, beanCount, eggCount, milkCount)
-    currentStockCount = List[Label](wheatStockCount, lettuceStockCount, turnipStockCount, tomatoStockCount, beanStockCount, eggStockCount, milkStockCount)
     val cropCounts = currentCrops.groupMapReduce(identity)(_ => 1)(_ + _) // modified from chatGPT
     val produceCounts = currentAnimalProduce.groupMapReduce(identity)(_ => 1)(_ + _) // modified from chatGPT
 
@@ -87,7 +115,7 @@ class MarketController():
     eggStockCount.text <== ObjectProperty[Int]( produceCountForClass(classOf[Egg], produceCounts) ).delegate.asString()
     milkStockCount.text <== ObjectProperty[Int]( produceCountForClass(classOf[Milk], produceCounts) ).delegate.asString()
 
-    currentDisplayCount.foreach(_.text <== StringProperty("0").delegate)
+    currentDisplayCount.foreach(_.text <== ObjectProperty[Int](0).delegate.asString())
   }
 
   // modified from ChatGPT
@@ -102,4 +130,18 @@ class MarketController():
     produceCounts.collectFirst {
       case (produce, count) if produce.getClass == produceClass => count
     }.getOrElse(0)
+  }
+
+  def checkMax(label: Label, max: Int): Unit = {
+    val updatedValue = label.getText.toInt + 1
+    if !(updatedValue > max) then {
+      label.text <== ObjectProperty[Int](updatedValue).delegate.asString()
+    }
+  }
+
+  def checkMin(label: Label): Unit = {
+    val updatedValue = label.getText.toInt - 1
+    if !(updatedValue < 0) then {
+      label.text <== ObjectProperty[Int](updatedValue).delegate.asString()
+    }
   }
