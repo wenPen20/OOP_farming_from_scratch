@@ -18,6 +18,7 @@
             <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
             <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
             <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
           <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
         </columnConstraints>
         <rowConstraints>
@@ -31,38 +32,45 @@
             <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
-            <Button mnemonicParsing="false" onAction="#handleSell" text="Sell" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="7" />
+            <Button mnemonicParsing="false" onAction="#handleSell" text="Sell" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="7" />
             <Button layoutX="344.0" layoutY="465.0" mnemonicParsing="false" onAction="#handleCancel" text="Cancel" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="7" />
-            <ImageView fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
-            <Button layoutX="334.0" layoutY="465.0" mnemonicParsing="false" onAction="#handleDecWheat" text="-1" GridPane.columnIndex="2" GridPane.rowIndex="2" />
-            <Button layoutX="244.0" layoutY="153.0" mnemonicParsing="false" onAction="#handleIncWheat" text="+1" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
-            <Label fx:id="wheatCount" text="Count" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="2" />
-            <ImageView fitHeight="40.0" fitWidth="40.0" layoutX="50.0" layoutY="116.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
-            <Button layoutX="185.0" layoutY="153.0" mnemonicParsing="false" onAction="#handleDecLettuce" text="-1" GridPane.columnIndex="2" GridPane.rowIndex="3" />
-            <Button layoutX="287.0" layoutY="153.0" mnemonicParsing="false" onAction="#handleIncLettuce" text="+1" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
-            <Label fx:id="lettuceCount" layoutX="328.0" layoutY="157.0" text="Count" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="3" />
-            <ImageView fitHeight="40.0" fitWidth="40.0" layoutX="10.0" layoutY="166.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="4" />
-            <Button layoutX="185.0" layoutY="216.0" mnemonicParsing="false" onAction="#handleDecTurnip" text="-1" GridPane.columnIndex="2" GridPane.rowIndex="4" />
-            <Button layoutX="287.0" layoutY="216.0" mnemonicParsing="false" onAction="#handleIncTurnip" text="+1" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="4" />
-            <Label fx:id="turnipCount" layoutX="10.0" layoutY="32.0" text="Count" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="4" />
-            <ImageView fitHeight="40.0" fitWidth="40.0" layoutX="10.0" layoutY="217.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="5" />
-            <Button layoutX="185.0" layoutY="278.0" mnemonicParsing="false" onAction="#handleDecTomato" text="-1" GridPane.columnIndex="2" GridPane.rowIndex="5" />
-            <Button layoutX="287.0" layoutY="278.0" mnemonicParsing="false" onAction="#handleIncTomato" text="+1" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="5" />
-            <Label fx:id="tomatoCount" layoutX="10.0" layoutY="95.0" text="Count" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="5" />
-            <ImageView fitHeight="40.0" fitWidth="40.0" layoutX="10.0" layoutY="268.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="6" />
-            <Button layoutX="185.0" layoutY="340.0" mnemonicParsing="false" onAction="#handleDecBean" text="-1" GridPane.columnIndex="2" GridPane.rowIndex="6" />
-            <Button layoutX="287.0" layoutY="340.0" mnemonicParsing="false" onAction="#handleIncBean" text="+1" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="6" />
-            <Label fx:id="beanCount" layoutX="10.0" layoutY="157.0" text="Count" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="6" />
-            <ImageView fitHeight="40.0" fitWidth="40.0" layoutX="77.0" layoutY="146.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
-            <Button layoutX="244.0" layoutY="153.0" mnemonicParsing="false" onAction="#handleDecEgg" text="-1" GridPane.columnIndex="4" GridPane.rowIndex="2" />
-            <Button layoutX="287.0" layoutY="153.0" mnemonicParsing="false" onAction="#handleIncEgg" text="+1" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
-            <Label fx:id="eggCount" layoutX="328.0" layoutY="157.0" text="Count" GridPane.columnIndex="4" GridPane.halignment="RIGHT" GridPane.rowIndex="2" />
-            <ImageView fitHeight="40.0" fitWidth="40.0" layoutX="10.0" layoutY="21.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
-            <Button layoutX="244.0" layoutY="216.0" mnemonicParsing="false" onAction="#handleDecMilk" text="-1" GridPane.columnIndex="4" GridPane.rowIndex="3" />
-            <Button layoutX="287.0" layoutY="216.0" mnemonicParsing="false" onAction="#handleIncMilk" text="+1" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
-            <Label fx:id="milkCount" layoutX="328.0" layoutY="220.0" text="Count" GridPane.columnIndex="4" GridPane.halignment="RIGHT" GridPane.rowIndex="3" />
+            <ImageView fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="RIGHT" GridPane.rowIndex="2" />
+            <Button layoutX="334.0" layoutY="465.0" mnemonicParsing="false" onAction="#handleDecWheat" text="-1" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
+            <Button layoutX="244.0" layoutY="153.0" mnemonicParsing="false" onAction="#handleIncWheat" text="+1" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="2" />
+            <Label fx:id="wheatStockCount" layoutX="203.0" layoutY="157.0" text="0" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
+            <Label fx:id="wheatCount" text="0" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="2" />
+            <ImageView fitHeight="40.0" fitWidth="40.0" layoutX="50.0" layoutY="116.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="RIGHT" GridPane.rowIndex="3" />
+            <Button layoutX="185.0" layoutY="153.0" mnemonicParsing="false" onAction="#handleDecLettuce" text="-1" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
+            <Button layoutX="287.0" layoutY="153.0" mnemonicParsing="false" onAction="#handleIncLettuce" text="+1" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="3" />
+            <Label fx:id="lettuceStockCount" layoutX="156.0" layoutY="157.0" text="0" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
+            <Label fx:id="lettuceCount" layoutX="328.0" layoutY="157.0" text="0" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="3" />
+            <ImageView fitHeight="40.0" fitWidth="40.0" layoutX="10.0" layoutY="166.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="RIGHT" GridPane.rowIndex="4" />
+            <Button layoutX="185.0" layoutY="216.0" mnemonicParsing="false" onAction="#handleDecTurnip" text="-1" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="4" />
+            <Button layoutX="287.0" layoutY="216.0" mnemonicParsing="false" onAction="#handleIncTurnip" text="+1" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="4" />
+            <Label fx:id="turnipStockCount" layoutX="156.0" layoutY="220.0" text="0" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="4" />
+            <Label fx:id="turnipCount" layoutX="10.0" layoutY="32.0" text="0" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="4" />
+            <ImageView fitHeight="40.0" fitWidth="40.0" layoutX="10.0" layoutY="217.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="RIGHT" GridPane.rowIndex="5" />
+            <Button layoutX="185.0" layoutY="278.0" mnemonicParsing="false" onAction="#handleDecTomato" text="-1" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="5" />
+            <Button layoutX="287.0" layoutY="278.0" mnemonicParsing="false" onAction="#handleIncTomato" text="+1" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="5" />
+            <Label fx:id="tomatoStockCount" layoutX="156.0" layoutY="157.0" text="0" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="5" />
+            <Label fx:id="tomatoCount" layoutX="10.0" layoutY="95.0" text="0" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="5" />
+            <ImageView fitHeight="40.0" fitWidth="40.0" layoutX="10.0" layoutY="268.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="RIGHT" GridPane.rowIndex="6" />
+            <Button layoutX="185.0" layoutY="340.0" mnemonicParsing="false" onAction="#handleDecBean" text="-1" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="6" />
+            <Button layoutX="287.0" layoutY="340.0" mnemonicParsing="false" onAction="#handleIncBean" text="+1" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="6" />
+            <Label fx:id="beanStockCount" layoutX="156.0" layoutY="344.0" text="0" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="6" />
+            <Label fx:id="beanCount" layoutX="10.0" layoutY="157.0" text="0" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="6" />
+            <ImageView fitHeight="40.0" fitWidth="40.0" layoutX="77.0" layoutY="146.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="RIGHT" GridPane.rowIndex="2" />
+            <Button layoutX="244.0" layoutY="153.0" mnemonicParsing="false" onAction="#handleDecEgg" text="-1" GridPane.columnIndex="5" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
+            <Button layoutX="287.0" layoutY="153.0" mnemonicParsing="false" onAction="#handleIncEgg" text="+1" GridPane.columnIndex="5" GridPane.halignment="RIGHT" GridPane.rowIndex="2" />
+            <Label fx:id="eggStockCount" layoutX="156.0" layoutY="407.0" text="0" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
+            <Label fx:id="eggCount" layoutX="328.0" layoutY="157.0" text="0" GridPane.columnIndex="4" GridPane.halignment="RIGHT" GridPane.rowIndex="2" />
+            <ImageView fitHeight="40.0" fitWidth="40.0" layoutX="10.0" layoutY="21.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="RIGHT" GridPane.rowIndex="3" />
+            <Button layoutX="244.0" layoutY="216.0" mnemonicParsing="false" onAction="#handleDecMilk" text="-1" GridPane.columnIndex="5" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
+            <Button layoutX="287.0" layoutY="216.0" mnemonicParsing="false" onAction="#handleIncMilk" text="+1" GridPane.columnIndex="5" GridPane.halignment="RIGHT" GridPane.rowIndex="3" />
+            <Label fx:id="milkStockCount" layoutX="410.0" layoutY="157.0" text="0" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
+            <Label fx:id="milkCount" layoutX="328.0" layoutY="220.0" text="0" GridPane.columnIndex="4" GridPane.halignment="RIGHT" GridPane.rowIndex="3" />
             <Label text="Crops" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
-            <Label layoutX="64.0" layoutY="95.0" text="Produce" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
+            <Label layoutX="64.0" layoutY="95.0" text="Produce" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
             <Label layoutX="82.0" layoutY="95.0" text="Market" GridPane.columnIndex="2" GridPane.columnSpan="2" GridPane.halignment="CENTER" />
          </children>
       </GridPane>

@@ -1,8 +1,9 @@
 package resourceGame
 
 import javafx.fxml.FXMLLoader
-import resourceGame.view.GameSceneController
-//import resourceGame.model.GameHandler
+import resourceGame.model.{Crop, Produce}
+import resourceGame.view.{GameSceneController, MarketController}
+import scala.collection.mutable.ArrayBuffer
 import resourceGame.view.{AboutController, GameSceneRootLayoutController, GameSettingsController, RegisterController}
 import scalafx.application.JFXApp3
 import scalafx.application.JFXApp3.PrimaryStage
@@ -134,5 +135,22 @@ object MainApp extends JFXApp3:
 
   end showAbout
 
+  def showMarket(currentCrops: ArrayBuffer[Crop], currentAnimalProduce: ArrayBuffer[Produce]): Unit =
+    val marketPage = getClass.getResource("/resourceGame/view/Market.fxml")
+    val loader = new FXMLLoader(marketPage)
+    loader.load
+    val pane = loader.getRoot[javafx.scene.layout.AnchorPane]()
+    val marketWindow = new Stage():
+      initOwner(stage)
+      initModality(ApplicationModal)
+      initStyle(Undecorated) // disables minimize, maximize and close button bars.
+      title = "Market"
+      scene = new Scene():
+        root = pane
+    val controller = loader.getController[MarketController]()
+    controller.marketStage = Option(marketWindow)
+    controller.initializeMarket(currentCrops, currentAnimalProduce)
+    marketWindow.showAndWait()
+  end showMarket
 
 end MainApp
