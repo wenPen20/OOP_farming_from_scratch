@@ -112,6 +112,8 @@ class GameSceneController():
     print(currentGameData.currentCrops.toString() + "\n")
     print(currentGameData.currentAnimals.toString() + "\n")
     print(currentGameData.currentAnimalProduce.toString() + "\n")
+    print(currentGameData.trackCurrentCrops)
+    print(currentGameData.trackCurrentAnimals)
     print(currentGameData.money.getValue + "\n")
   }
 
@@ -360,6 +362,14 @@ class GameSceneController():
               currentGameData.trackCurrentAnimals.get(currentPlot.id) match {
                 case Some(seasonStoredAnimal) =>
                   //TODO
+                  if seasonStoredAnimal == currentItem.asInstanceOf[Animal] then {
+                    moneyCostDifference = -seasonStoredAnimal.sellValue
+                    waterCostDifference = -seasonStoredAnimal.waterCost
+                    fodderCostDifference = -seasonStoredAnimal.fodderCost
+                  } else {
+                    waterCostDifference = fromEmptyItem.firstCost - currentItem.asInstanceOf[Animal].waterCost
+                    fodderCostDifference = fromEmptyItem.firstCost - currentItem.asInstanceOf[Animal].fodderCost
+                  }
                 case None =>
                   waterCostDifference = fromEmptyItem.firstCost - currentItem.asInstanceOf[Animal].waterCost
                   fodderCostDifference = fromEmptyItem.firstCost - currentItem.asInstanceOf[Animal].fodderCost
@@ -370,9 +380,14 @@ class GameSceneController():
                   currentGameData.trackCurrentAnimals.get(currentPlot.id) match {
                     case Some(seasonStoredAnimal) =>
                       //TODO
-                      moneyCostDifference = previousItem.firstCost - currentItem.firstCost + fromAnimalItem.sellValue
-                      waterCostDifference = fromAnimalItem.waterCost - currentEmptyItem.firstCost
-                      fodderCostDifference = fromAnimalItem.fodderCost - currentEmptyItem.firstCost
+                      if seasonStoredAnimal == fromAnimalItem then {
+                        moneyCostDifference = seasonStoredAnimal.sellValue
+                        waterCostDifference = fromAnimalItem.waterCost - currentEmptyItem.firstCost
+                        fodderCostDifference = fromAnimalItem.fodderCost - currentEmptyItem.firstCost
+                      } else {
+                        waterCostDifference = fromAnimalItem.waterCost - currentEmptyItem.firstCost
+                        fodderCostDifference = fromAnimalItem.fodderCost - currentEmptyItem.firstCost
+                      }
                     case None =>
                       waterCostDifference = fromAnimalItem.waterCost - currentEmptyItem.firstCost
                       fodderCostDifference = fromAnimalItem.fodderCost - currentEmptyItem.firstCost
@@ -381,8 +396,20 @@ class GameSceneController():
                   currentGameData.trackCurrentAnimals.get(currentPlot.id) match {
                     case Some(seasonStoredAnimal) =>
                       //TODO
+                      if seasonStoredAnimal == fromAnimalItem then {
+                        moneyCostDifference = seasonStoredAnimal.sellValue - currentAnimalItem.firstCost
+                        waterCostDifference = seasonStoredAnimal.waterCost - currentAnimalItem.waterCost
+                        fodderCostDifference = seasonStoredAnimal.fodderCost - currentAnimalItem.fodderCost
+                      }
+                      if seasonStoredAnimal == currentAnimalItem then {
+                        moneyCostDifference = fromAnimalItem.firstCost - seasonStoredAnimal.sellValue
+                        waterCostDifference = fromAnimalItem.waterCost - seasonStoredAnimal.waterCost
+                        fodderCostDifference = fromAnimalItem.fodderCost - seasonStoredAnimal.fodderCost
+                      } else {
+                        waterCostDifference = fromAnimalItem.waterCost - currentAnimalItem.waterCost
+                        fodderCostDifference = fromAnimalItem.fodderCost - currentAnimalItem.fodderCost
+                      }
                     case None =>
-                      currentGameData.trackCurrentAnimals(currentPlot.id)
                       waterCostDifference = fromAnimalItem.waterCost - currentAnimalItem.waterCost
                       fodderCostDifference = fromAnimalItem.fodderCost - currentAnimalItem.fodderCost
                   }
@@ -429,8 +456,12 @@ class GameSceneController():
     currentGameData.money = ObjectProperty[Int](currentMoneyLabel.getText.toInt)
     currentGameData.water = ObjectProperty[Int](currentWaterLabel.getText.toInt)
     currentGameData.fodder = ObjectProperty[Int](currentFodderLabel.getText.toInt)
+
     changeMoneyLabel.text <== 0.asString
-    changeWaterLabel.text <== 0.asString
+
+    currentGameData.trackCurrentCrops
+    val cropWaterChange: Int = currentGameData.trackCurrentCrops.values.map(_.waterCost).sum
+    changeWaterLabel.text <== (changeWaterLabel.getText.toInt + cropWaterChange).asString()
 //    changeFodderLabel.text <== 0.asString
 
     currentGameData.nextSeason()
@@ -443,6 +474,7 @@ class GameSceneController():
   def handleComboBoxDataPerSeason(): Unit = {
 
     currentGameData.trackCurrentAnimals.clear() // clear the previous season's animal maps
+    currentGameData.trackCurrentCrops.clear() // clear the previous season's crop maps
 
     for (plot <- currentGameData.plotData) {
       plot match {
@@ -455,6 +487,7 @@ class GameSceneController():
               comboBoxItem match {
                 case crop: Crop =>
                   currentGameData.currentCrops += crop
+                  currentGameData.trackCurrentCrops += farmPlot.id -> crop
                 case _ =>
                   None
               }

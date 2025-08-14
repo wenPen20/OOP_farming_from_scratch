@@ -14,6 +14,7 @@ abstract class GameData():
   var score: ObjectProperty[Int]
   var plotData: List[Plot] // stores the plot data
   var currentCrops: ArrayBuffer[Crop] // stores the crops harvested this season (planted previous season)
+  var trackCurrentCrops:  mutable.Map[Int, Crop]
   var currentAnimals: ArrayBuffer[Animal] // store the animals in the pens this season (bought previous season)
   var currentAnimalProduce: ArrayBuffer[Produce] // store the produce made by animals
   var trackCurrentAnimals:  mutable.Map[Int, Animal]
@@ -28,6 +29,7 @@ abstract class GameData():
     this.score.set(template.score.value)
     this.plotData = template.plotData
     this.currentCrops = template.currentCrops.clone() // .clone() prevent referencing same contents, suggested by chatGPT
+    this.trackCurrentCrops = template.trackCurrentCrops.clone() // .clone() prevent referencing same contents, suggested by chatGPT
     this.currentAnimals = template.currentAnimals.clone() // .clone() prevent referencing same contents, suggested by chatGPT
     this.currentAnimalProduce = template.currentAnimalProduce.clone() // .clone() prevent referencing same contents, suggested by chatGPT
     this.trackCurrentAnimals = template.trackCurrentAnimals.clone() // .clone() prevent referencing same contents, suggested by chatGPT
@@ -51,6 +53,7 @@ object NormalNewGameData extends GameData:
   var score: ObjectProperty[Int] = ObjectProperty[Int](0)
   var plotData: List[Plot] = _
   var currentCrops: ArrayBuffer[Crop] = new ArrayBuffer[Crop]()
+  var trackCurrentCrops:  mutable.Map[Int, Crop] = mutable.Map[Int, Crop]()
   var currentAnimals: ArrayBuffer[Animal] = new ArrayBuffer[Animal]()
   var currentAnimalProduce: ArrayBuffer[Produce] = new ArrayBuffer[Produce]()
   var trackCurrentAnimals:  mutable.Map[Int, Animal] = mutable.Map[Int, Animal]()
@@ -67,6 +70,7 @@ object CurrentGameData extends GameData:
   var score: ObjectProperty[Int] = ObjectProperty[Int](0)
   var plotData: List[Plot] = _
   var currentCrops: ArrayBuffer[Crop] = _
+  var trackCurrentCrops:  mutable.Map[Int, Crop] = _
   var currentAnimals: ArrayBuffer[Animal] = _
   var currentAnimalProduce: ArrayBuffer[Produce] = _
   var trackCurrentAnimals:  mutable.Map[Int, Animal] = _
