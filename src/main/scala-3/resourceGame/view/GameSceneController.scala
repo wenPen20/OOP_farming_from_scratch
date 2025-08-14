@@ -103,7 +103,7 @@ class GameSceneController():
   @FXML
   def handleMarket(): Unit = {
     // show market window
-    MainApp.showMarket(currentGameData.currentCrops, currentGameData.currentAnimalProduce)
+    MainApp.showMarket(currentGameData.currentCrops, currentGameData.currentAnimalProduce, currentGameData.season.toString())
   }
 
   @FXML

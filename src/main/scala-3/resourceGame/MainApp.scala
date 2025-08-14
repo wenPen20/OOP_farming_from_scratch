@@ -135,7 +135,7 @@ object MainApp extends JFXApp3:
 
   end showAbout
 
-  def showMarket(currentCrops: ArrayBuffer[Crop], currentAnimalProduce: ArrayBuffer[Produce]): Unit =
+  def showMarket(currentCrops: ArrayBuffer[Crop], currentAnimalProduce: ArrayBuffer[Produce], currentSeason: String): Unit =
     val marketPage = getClass.getResource("/resourceGame/view/Market.fxml")
     val loader = new FXMLLoader(marketPage)
     loader.load
@@ -149,7 +149,7 @@ object MainApp extends JFXApp3:
         root = pane
     val controller = loader.getController[MarketController]()
     controller.marketStage = Option(marketWindow)
-    controller.initializeMarket(currentCrops, currentAnimalProduce)
+    controller.initializeMarket(currentCrops, currentAnimalProduce, currentSeason)
     marketWindow.showAndWait()
   end showMarket
 

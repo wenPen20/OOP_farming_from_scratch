@@ -5,9 +5,21 @@ trait ComboBoxItem():
   val name: String
   val firstCost: Int
 
+  // identify based on name instead of reference, modified from ChatGPT
+  override def equals(obj: Any): Boolean = obj match {
+    case secondItem: ComboBoxItem => this.name == secondItem.name
+    case _ => false
+  }
+
+  override def hashCode(): Int = name.hashCode()
+
   override def toString: String = name
 
 end ComboBoxItem
+
+trait Sellable():
+
+end Sellable
 
 // empty ComboBox item, suggested by ChatGPT
 case class EmptyItem() extends ComboBoxItem:
@@ -17,7 +29,7 @@ case class EmptyItem() extends ComboBoxItem:
 end EmptyItem
 
 // Abstract Classes
-abstract class Crop() extends ComboBoxItem:
+abstract class Crop() extends ComboBoxItem, Sellable:
   override val name: String
   override val firstCost: Int
   val waterCost: Int
@@ -52,9 +64,17 @@ abstract class Animal() extends ComboBoxItem:
 
 end Animal
 
-abstract class Produce():
+abstract class Produce() extends Sellable:
   val name: String
   val returns: Int
+
+  // identify based on name instead of reference, modified from ChatGPT
+  override def equals(obj: Any): Boolean = obj match {
+    case secondItem: Produce => this.name == secondItem.name
+    case _ => false
+  }
+
+  override def hashCode(): Int = name.hashCode()
 
   override def toString: String = name
 

@@ -2,11 +2,12 @@ package resourceGame.view
 
 import javafx.fxml.FXML
 import javafx.scene.control.Label
-import resourceGame.model.{Bean, Crop, Egg, Lettuce, Milk, Produce, Tomato, Turnip, Wheat}
+import resourceGame.model.{Bean, Crop, Egg, Lettuce, Milk, Produce, Sellable, Tomato, Turnip, Wheat}
 import scalafx.Includes.*
 import scalafx.beans.property.ObjectProperty
 import scalafx.stage.Stage
 
+import scala.collection.mutable
 import scala.collection.mutable.ArrayBuffer
 
 @FXML
@@ -34,67 +35,78 @@ class MarketController():
   lazy val currentDisplayCount = List[Label](wheatCount, lettuceCount, turnipCount, tomatoCount, beanCount, eggCount, milkCount)
   lazy val currentStockCount = List[Label](wheatStockCount, lettuceStockCount, turnipStockCount, tomatoStockCount, beanStockCount, eggStockCount, milkStockCount)
 
+  var trackChanges: mutable.Map[Sellable, Int] = mutable.Map[Sellable, Int]()
+  var season: String = ""
+
+  var returnMoney: Int = 0
+  var cropBuffer: ArrayBuffer[Crop] = _
+  var animalProduceBuffer: ArrayBuffer[Produce] = _
+
   // STAGE PROPERTY
   var marketStage: Option[Stage] = None
 
   // RETURN PROPERTY
   @FXML def handleDecWheat(): Unit = {
-    checkMin(wheatCount)
+    checkMin(wheatCount, Wheat())
   }
 
   @FXML def handleIncWheat(): Unit = {
-    checkMax(wheatCount, wheatStockCount.getText.toInt)
+    checkMax(wheatCount, wheatStockCount.getText.toInt, Wheat())
   }
 
   @FXML def handleDecLettuce(): Unit = {
-    checkMin(lettuceCount)
+    checkMin(lettuceCount, Lettuce())
   }
 
   @FXML def handleIncLettuce(): Unit = {
-    checkMax(wheatCount, lettuceStockCount.getText.toInt)
+    checkMax(lettuceCount, lettuceStockCount.getText.toInt, Lettuce())
   }
 
   @FXML def handleDecTurnip(): Unit = {
-    checkMin(turnipCount)
+    checkMin(turnipCount, Turnip())
   }
 
   @FXML def handleIncTurnip(): Unit = {
-    checkMax(wheatCount, turnipStockCount.getText.toInt)
+    checkMax(turnipCount, turnipStockCount.getText.toInt, Turnip())
   }
 
   @FXML def handleDecTomato(): Unit = {
-    checkMin(tomatoCount)
+    checkMin(tomatoCount, Tomato())
   }
 
   @FXML def handleIncTomato(): Unit = {
-    checkMax(wheatCount, tomatoStockCount.getText.toInt)
+    checkMax(tomatoCount, tomatoStockCount.getText.toInt, Tomato())
   }
 
   @FXML def handleDecBean(): Unit = {
-    checkMin(beanCount)
+    checkMin(beanCount, Bean())
   }
 
   @FXML def handleIncBean(): Unit = {
-    checkMax(wheatCount, beanStockCount.getText.toInt)
+    checkMax(beanCount, beanStockCount.getText.toInt, Bean())
   }
 
   @FXML def handleDecEgg(): Unit = {
-    checkMin(eggCount)
+    checkMin(eggCount, Egg())
   }
 
   @FXML def handleIncEgg(): Unit = {
-    checkMax(wheatCount, eggStockCount.getText.toInt)
+    checkMax(eggCount, eggStockCount.getText.toInt, Egg())
   }
 
   @FXML def handleDecMilk(): Unit = {
-    checkMin(milkCount)
+    checkMin(milkCount, Milk())
   }
 
   @FXML def handleIncMilk(): Unit = {
-    checkMax(wheatCount, milkStockCount.getText.toInt)
+    checkMax(milkCount, milkStockCount.getText.toInt, Milk())
   }
 
   @FXML def handleSell(): Unit = {
+    obtainSoldAmount()
+    print(returnMoney)
+    print(cropBuffer)
+    print(animalProduceBuffer)
     marketStage.foreach(_.close())
   }
 
@@ -102,8 +114,11 @@ class MarketController():
     marketStage.foreach(_.close())
   }
 
-  def initializeMarket(currentCrops: ArrayBuffer[Crop], currentAnimalProduce: ArrayBuffer[Produce]): Unit = {
+  def initializeMarket(currentCrops: ArrayBuffer[Crop], currentAnimalProduce: ArrayBuffer[Produce], currentSeason: String): Unit = {
 
+    cropBuffer = currentCrops
+    animalProduceBuffer = currentAnimalProduce
+    season = currentSeason
     val cropCounts = currentCrops.groupMapReduce(identity)(_ => 1)(_ + _) // modified from chatGPT
     val produceCounts = currentAnimalProduce.groupMapReduce(identity)(_ => 1)(_ + _) // modified from chatGPT
 
@@ -132,16 +147,51 @@ class MarketController():
     }.getOrElse(0)
   }
 
-  def checkMax(label: Label, max: Int): Unit = {
+  def checkMax(label: Label, max: Int, sellable: Sellable): Unit = {
     val updatedValue = label.getText.toInt + 1
     if !(updatedValue > max) then {
       label.text <== ObjectProperty[Int](updatedValue).delegate.asString()
+      trackChanges(sellable) = updatedValue
     }
   }
 
-  def checkMin(label: Label): Unit = {
+  def checkMin(label: Label, sellable: Sellable): Unit = {
     val updatedValue = label.getText.toInt - 1
     if !(updatedValue < 0) then {
       label.text <== ObjectProperty[Int](updatedValue).delegate.asString()
+      trackChanges(sellable) = updatedValue
     }
+  }
+
+  def obtainSoldAmount(): Unit = {
+    trackChanges.foreach {
+      case (key, count) =>
+        key match {
+          case crop: Crop =>
+            for (_ <- 1 to count) {
+              val index = cropBuffer.indexOf(crop)
+              if (index != -1) then{
+                cropBuffer.remove(index)
+              }
+            }
+            if crop.bestSeason == season then {
+             returnMoney += crop.normalReturn + crop.bestSeasonBonus
+            } else {
+              returnMoney += crop.normalReturn
+            }
+
+          case produce: Produce =>
+            for (_ <- 1 to count) {
+              val index = animalProduceBuffer.indexOf(produce)
+              if (index != -1) then{
+                animalProduceBuffer.remove(index)
+              }
+            }
+            returnMoney += produce.returns
+        }
+    }
+  }
+
+  def calculateSoldCrop(): Unit = {
+
   }
