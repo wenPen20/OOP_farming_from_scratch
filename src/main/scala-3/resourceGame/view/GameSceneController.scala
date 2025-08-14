@@ -108,13 +108,18 @@ class GameSceneController():
   @FXML
   def handleNextSeason(): Unit = {
 //    TODO: update game data, store harvested crops, calculate score, reset farm plot comboBox, generate income, display new season
-    updateGameDataResources()
-    print(currentGameData.currentCrops.toString() + "\n")
-    print(currentGameData.currentAnimals.toString() + "\n")
-    print(currentGameData.currentAnimalProduce.toString() + "\n")
-    print(currentGameData.trackCurrentCrops)
-    print(currentGameData.trackCurrentAnimals)
-    print(currentGameData.money.getValue + "\n")
+    if (isEnoughResource(0, changeMoneyLabel.getText.toInt, currentMoneyLabel)
+      && isEnoughResource(0, changeWaterLabel.getText.toInt, currentWaterLabel)
+      && isEnoughResource(0, changeFodderLabel.getText.toInt, currentFodderLabel)) then {
+
+      updateGameDataResources()
+      print(currentGameData.currentCrops.toString() + "\n")
+      print(currentGameData.currentAnimals.toString() + "\n")
+      print(currentGameData.currentAnimalProduce.toString() + "\n")
+      print(currentGameData.trackCurrentCrops)
+      print(currentGameData.trackCurrentAnimals)
+      print(currentGameData.money.getValue + "\n")
+    }
   }
 
   @FXML
@@ -361,7 +366,6 @@ class GameSceneController():
             case fromEmptyItem: EmptyItem =>
               currentGameData.trackCurrentAnimals.get(currentPlot.id) match {
                 case Some(seasonStoredAnimal) =>
-                  //TODO
                   if seasonStoredAnimal == currentItem.asInstanceOf[Animal] then {
                     moneyCostDifference = -seasonStoredAnimal.sellValue
                     waterCostDifference = -seasonStoredAnimal.waterCost
@@ -379,7 +383,6 @@ class GameSceneController():
                 case currentEmptyItem: EmptyItem =>
                   currentGameData.trackCurrentAnimals.get(currentPlot.id) match {
                     case Some(seasonStoredAnimal) =>
-                      //TODO
                       if seasonStoredAnimal == fromAnimalItem then {
                         moneyCostDifference = seasonStoredAnimal.sellValue
                         waterCostDifference = fromAnimalItem.waterCost - currentEmptyItem.firstCost
@@ -395,7 +398,6 @@ class GameSceneController():
                 case currentAnimalItem: Animal =>
                   currentGameData.trackCurrentAnimals.get(currentPlot.id) match {
                     case Some(seasonStoredAnimal) =>
-                      //TODO
                       if seasonStoredAnimal == fromAnimalItem then {
                         moneyCostDifference = seasonStoredAnimal.sellValue - currentAnimalItem.firstCost
                         waterCostDifference = seasonStoredAnimal.waterCost - currentAnimalItem.waterCost
@@ -458,8 +460,6 @@ class GameSceneController():
     currentGameData.fodder = ObjectProperty[Int](currentFodderLabel.getText.toInt)
 
     changeMoneyLabel.text <== 0.asString
-
-    currentGameData.trackCurrentCrops
     val cropWaterChange: Int = currentGameData.trackCurrentCrops.values.map(_.waterCost).sum
     changeWaterLabel.text <== (changeWaterLabel.getText.toInt + cropWaterChange).asString()
 //    changeFodderLabel.text <== 0.asString
@@ -473,6 +473,7 @@ class GameSceneController():
   // store animal data and animal produce data from combo boxes to currentGameData.currentAnimals & currentGameData.currentProduce
   def handleComboBoxDataPerSeason(): Unit = {
 
+    currentGameData.currentAnimals.clear() // clear the previous season's animals
     currentGameData.trackCurrentAnimals.clear() // clear the previous season's animal maps
     currentGameData.trackCurrentCrops.clear() // clear the previous season's crop maps
 
