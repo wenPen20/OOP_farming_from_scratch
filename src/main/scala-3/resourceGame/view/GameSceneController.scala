@@ -517,11 +517,5 @@ class GameSceneController():
     }
   }
 
-  def sell(): Unit =
-    ???
-
-  def handleDisplay(): Unit =
-    ???
-
 
 

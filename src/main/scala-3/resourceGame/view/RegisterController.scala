@@ -39,7 +39,7 @@ class RegisterController():
 
   end isInputValid
 
-  //MODEL PROPERTY
+  // MODEL PROPERTY
 
   // STAGE PROPERTY
   var registerStage: Option[Stage] = None
