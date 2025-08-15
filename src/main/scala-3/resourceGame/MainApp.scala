@@ -20,7 +20,7 @@ object MainApp extends JFXApp3:
   var rootPane: Option[javafx.scene.layout.BorderPane] = None
   var menuStage: Stage = _
   var gameSceneStage: Stage = _
-
+  var gameSceneController: GameSceneController = _
 
   override def start(): Unit = {
 
@@ -95,8 +95,8 @@ object MainApp extends JFXApp3:
     val loader = new FXMLLoader(gameScenePage)
     val pane = loader.load[javafx.scene.layout.AnchorPane]()
     rootPane.foreach(_.setCenter(pane))
-    val controller = loader.getController[GameSceneController]
-    controller.initializeGameResources()
+    gameSceneController = loader.getController[GameSceneController]
+    gameSceneController.initializeGameResources()
     
   end showGameScene
 
@@ -148,9 +148,12 @@ object MainApp extends JFXApp3:
       scene = new Scene():
         root = pane
     val controller = loader.getController[MarketController]()
+    controller.mainController = gameSceneController
     controller.marketStage = Option(marketWindow)
     controller.initializeMarket(currentCrops, currentAnimalProduce, currentSeason)
+
     marketWindow.showAndWait()
+    
   end showMarket
 
 end MainApp

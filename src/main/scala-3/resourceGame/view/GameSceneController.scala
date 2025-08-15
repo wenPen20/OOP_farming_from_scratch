@@ -132,6 +132,8 @@ class GameSceneController():
   val newGameData = NormalNewGameData
   var currentGameData = CurrentGameData
 
+  var marketReturnVal: Int = 0
+  
   val constructionImage = new Image("resourceGame/images/Construction_Site.png") // Initial construction site image
   val dialogBoxControl: DialogBox = new DialogBox() // initialize dialog control
 

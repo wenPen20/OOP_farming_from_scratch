@@ -37,6 +37,7 @@ class MarketController():
 
   var trackChanges: mutable.Map[Sellable, Int] = mutable.Map[Sellable, Int]()
   var season: String = ""
+  var mainController: GameSceneController = _ // reference to main controller
 
   var returnMoney: Int = 0
   var cropBuffer: ArrayBuffer[Crop] = _
@@ -104,9 +105,8 @@ class MarketController():
 
   @FXML def handleSell(): Unit = {
     obtainSoldAmount()
-    print(returnMoney)
-    print(cropBuffer)
-    print(animalProduceBuffer)
+    mainController.marketReturnVal = returnMoney
+    mainController.updateChangeLabel(1, mainController.marketReturnVal)
     marketStage.foreach(_.close())
   }
 
@@ -174,11 +174,7 @@ class MarketController():
                 cropBuffer.remove(index)
               }
             }
-            if crop.bestSeason == season then {
-             returnMoney += crop.normalReturn + crop.bestSeasonBonus
-            } else {
-              returnMoney += crop.normalReturn
-            }
+            returnMoney += crop.returns(season)
 
           case produce: Produce =>
             for (_ <- 1 to count) {
