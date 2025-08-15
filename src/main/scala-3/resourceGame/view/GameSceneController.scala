@@ -471,7 +471,7 @@ class GameSceneController():
 
     currentGameData.nextSeason()
     currentSeasonLabel.text <== currentGameData.season.delegate
-
+    nextSeasonLabel.text <== currentGameData.getSeason(currentGameData.seasonCount + 1)
   }
 
   // reset farm plots to empty, store crops in currentGameData.currentCrops
