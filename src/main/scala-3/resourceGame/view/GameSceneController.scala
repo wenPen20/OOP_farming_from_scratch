@@ -264,6 +264,8 @@ class GameSceneController():
                       print("To be Implemented") // SHOW MODAL
                   }
                   if buildingPlot.id == 2 then {
+                    updateChangeLabel(2, seasonalWaterIncome())
+                    
                     buildingPlot.imageView.image = new Image("resourceGame/images/Water_Tank.png")
                     buildingPlot.imageView.onMouseClicked = (e: MouseEvent) =>
                       print("To be Implemented") // SHOW MODAL
@@ -278,6 +280,15 @@ class GameSceneController():
         }
       }
     }
+  }
+
+  def seasonalWaterIncome(): Int = {
+    val waterTankPlot = currentGameData.plotData(1) // water tank plot ID
+     if waterTankPlot.isDeveloped then {
+       currentGameData.seasonalWater
+     } else {
+       0
+     }
   }
 
   // update development status, and check for prerequisite buildings

@@ -79,10 +79,10 @@
             <Label fx:id="turnipSeasonBonusLabel" layoutX="10.0" layoutY="220.0" text="Season Bonus Turnip" GridPane.rowIndex="4" />
             <Label fx:id="tomatoSeasonBonusLabel" layoutX="10.0" layoutY="282.0" text="Season Bonus Tomato" GridPane.rowIndex="5" />
             <Label fx:id="beanSeasonBonusLabel" layoutX="10.0" layoutY="344.0" text="Season Bonus Bean" GridPane.rowIndex="6" />
-            <Label layoutX="10.0" layoutY="220.0" text="Current Season" GridPane.columnIndex="4" GridPane.rowIndex="5" />
-            <Label layoutX="410.0" layoutY="344.0" text="Sell Value" GridPane.columnIndex="4" GridPane.rowIndex="6" />
-            <Label fx:id="seasonLabel" layoutX="410.0" layoutY="344.0" text="Season Label" GridPane.columnIndex="5" GridPane.rowIndex="5" />
-            <Label fx:id="sellValueLabel" layoutX="510.0" layoutY="344.0" text="Sell Value Label" GridPane.columnIndex="5" GridPane.rowIndex="6" />
+            <Label layoutX="10.0" layoutY="220.0" text="Current Season" GridPane.columnIndex="3" GridPane.halignment="RIGHT" GridPane.rowIndex="5" />
+            <Label layoutX="410.0" layoutY="344.0" text="Sell Value" GridPane.columnIndex="3" GridPane.halignment="RIGHT" GridPane.rowIndex="6" />
+            <Label fx:id="seasonLabel" layoutX="410.0" layoutY="344.0" text="Season Label" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="5" />
+            <Label fx:id="sellValueLabel" layoutX="510.0" layoutY="344.0" text="Sell Value Label" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="6" />
          </children>
       </GridPane>
    </children>

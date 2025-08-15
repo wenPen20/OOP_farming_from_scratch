@@ -11,6 +11,7 @@ abstract class GameData():
   var fodder: ObjectProperty[Int]
   var seasonCount: Int
   var season: StringProperty
+  var seasonalWater: Int
   var score: ObjectProperty[Int]
   var plotData: List[Plot] // stores the plot data
   var currentCrops: ArrayBuffer[Crop] // stores the crops harvested this season (planted previous season)
@@ -26,6 +27,7 @@ abstract class GameData():
     this.fodder.set(template.fodder.value)
     this.seasonCount = template.seasonCount
     this.season.set(template.season.value)
+    this.seasonalWater = template.seasonalWater
     this.score.set(template.score.value)
     this.plotData = template.plotData
     this.currentCrops = template.currentCrops.clone() // .clone() prevent referencing same contents, suggested by chatGPT
@@ -55,6 +57,7 @@ object NormalNewGameData extends GameData:
   var fodder: ObjectProperty[Int] = ObjectProperty[Int](100)
   var seasonCount: Int = 0
   var season: StringProperty = StringProperty("Summer")
+  var seasonalWater: Int = 50
   var score: ObjectProperty[Int] = ObjectProperty[Int](0)
   var plotData: List[Plot] = _
   var currentCrops: ArrayBuffer[Crop] = new ArrayBuffer[Crop]()
@@ -72,6 +75,7 @@ object CurrentGameData extends GameData:
   var fodder: ObjectProperty[Int] = ObjectProperty[Int](0)
   var seasonCount: Int = 0
   var season: StringProperty = StringProperty("")
+  var seasonalWater: Int = 0
   var score: ObjectProperty[Int] = ObjectProperty[Int](0)
   var plotData: List[Plot] = _
   var currentCrops: ArrayBuffer[Crop] = _
