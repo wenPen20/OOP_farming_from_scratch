@@ -539,7 +539,9 @@ class GameSceneController():
               farmPlot.comboBox.onAction = null
               farmPlot.currentContain = EmptyItem() // reset to Empty
               farmPlot.comboBox.value.setValue(EmptyItem()) // reset to Empty
-              farmPlot.imageView.image = Image("resourceGame/images/Farm_Plot_Empty.png") // reset to empty plot image
+              if farmPlot.isDeveloped then {
+                farmPlot.imageView.image = Image("resourceGame/images/Farm_Plot_Empty.png") // reset to empty plot image
+              }
               containerPlot.comboBox.onAction = _ => {handleComboSelect(containerPlot.comboBox, containerPlot)}
 
             case animalPlot: AnimalPlot =>
