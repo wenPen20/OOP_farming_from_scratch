@@ -23,6 +23,7 @@ class GameSceneController():
   @FXML var currentWaterLabel: Label = _ //label number 2
   @FXML var currentFodderLabel: Label = _ //label number 3
   @FXML var currentSeasonLabel: Label = _ //label number 4
+  @FXML var nextSeasonLabel: Label = _ //label number 5
 
   // change resource labels variables
   @FXML var changeMoneyLabel: Label = _ //change label number 1
@@ -103,7 +104,7 @@ class GameSceneController():
   @FXML
   def handleMarket(): Unit = {
     // show market window
-    MainApp.showMarket(currentGameData.currentCrops, currentGameData.currentAnimalProduce, currentGameData.season.toString())
+    MainApp.showMarket(currentGameData.currentCrops, currentGameData.currentAnimalProduce, currentGameData.season.get())
   }
 
   @FXML
@@ -133,7 +134,7 @@ class GameSceneController():
   var currentGameData = CurrentGameData
 
   var marketReturnVal: Int = 0
-  
+
   val constructionImage = new Image("resourceGame/images/Construction_Site.png") // Initial construction site image
   val dialogBoxControl: DialogBox = new DialogBox() // initialize dialog control
 
@@ -150,6 +151,7 @@ class GameSceneController():
     currentWaterLabel.text <== currentGameData.water.delegate.asString
     currentFodderLabel.text <== currentGameData.fodder.delegate.asString
     currentSeasonLabel.text <== currentGameData.season.delegate
+    nextSeasonLabel.text <== currentGameData.getSeason(currentGameData.seasonCount + 1)
 
     // initialize change resource labels
     changeMoneyLabel.text <== 0.asString

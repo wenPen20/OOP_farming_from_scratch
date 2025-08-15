@@ -174,7 +174,7 @@ class MarketController():
                 cropBuffer.remove(index)
               }
             }
-            returnMoney += crop.returns(season)
+            returnMoney += crop.returns(season) * count
 
           case produce: Produce =>
             for (_ <- 1 to count) {
@@ -183,7 +183,7 @@ class MarketController():
                 animalProduceBuffer.remove(index)
               }
             }
-            returnMoney += produce.returns
+            returnMoney += produce.returns * count
         }
     }
   }

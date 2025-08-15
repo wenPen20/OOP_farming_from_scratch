@@ -41,6 +41,11 @@ abstract class GameData():
     this.seasonCount += 1
     this.season = StringProperty(seasons(seasonCount % seasons.length))
   }
+  
+  def getSeason(seasonCount: Int): StringProperty = {
+    val seasons: List[String] = List("Summer", "Autumn", "Winter", "Spring")
+    StringProperty(seasons(seasonCount % seasons.length))
+  }
 
 end GameData
 

@@ -74,6 +74,7 @@
                         <Image url="@../images/DarkCloud_Sun.png" />
                      </image>
                   </ImageView>
+                  <Label fx:id="nextSeasonLabel" layoutX="164.0" layoutY="125.0" text="Next Season" GridPane.columnIndex="3" GridPane.rowIndex="3" />
                </children>
             </GridPane>
             <Button layoutX="735.0" layoutY="436.0" mnemonicParsing="false" onAction="#handleMarket" text="Market" GridPane.columnIndex="5" GridPane.halignment="CENTER" GridPane.valignment="TOP" />
