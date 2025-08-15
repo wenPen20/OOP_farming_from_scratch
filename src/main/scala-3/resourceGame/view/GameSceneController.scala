@@ -378,6 +378,7 @@ class GameSceneController():
               }
           }
           if isEnoughResource(currentWaterLabel.getText.toInt, waterCostDifference, changeWaterLabel) then {
+            setPlotImage(currentPlot, currentItem)
             updateChangeLabel(1, moneyCostDifference)
             updateChangeLabel(2, waterCostDifference)
           } else {
@@ -444,6 +445,7 @@ class GameSceneController():
           }
           if isEnoughResource(currentWaterLabel.getText.toInt, waterCostDifference, changeWaterLabel) ||
             isEnoughResource(currentFodderLabel.getText.toInt, fodderCostDifference, changeFodderLabel) then {
+            setPlotImage(currentPlot, currentItem)
             updateChangeLabel(1, moneyCostDifference)
             updateChangeLabel(2, waterCostDifference)
             updateChangeLabel(3, fodderCostDifference)
@@ -474,8 +476,15 @@ class GameSceneController():
       case turnip: Turnip => plot.imageView.image = Image("resourceGame/images/Farm_Plot_Turnip.png")
       case tomato: Tomato => plot.imageView.image = Image("resourceGame/images/Farm_Plot_Tomato.png")
       case bean: Bean => plot.imageView.image = Image("resourceGame/images/Farm_Plot_Bean.png")
-      case chicken: Chicken => plot.imageView.image = Image("resourceGame/images/Farm_Plot_Wheat.png")
-      case cow: Cow => plot.imageView.image = Image("resourceGame/images/Farm_Plot_Wheat.png")
+      case chicken: Chicken => plot.imageView.image = Image("resourceGame/images/Animal_Pen_Chicken.png")
+      case cow: Cow => plot.imageView.image = Image("resourceGame/images/Animal_Pen_Cow.png")
+
+      case emptyItem: EmptyItem =>
+        plot match
+          case animalPlot: AnimalPlot =>
+            animalPlot.imageView.image = Image("resourceGame/images/Animal_Pen_Empty.png")
+          case farmPlot: FarmPlot =>
+            farmPlot.imageView.image = Image("resourceGame/images/Farm_Plot_Empty.png")
     }
   }
 
@@ -530,6 +539,7 @@ class GameSceneController():
               farmPlot.comboBox.onAction = null
               farmPlot.currentContain = EmptyItem() // reset to Empty
               farmPlot.comboBox.value.setValue(EmptyItem()) // reset to Empty
+              farmPlot.imageView.image = Image("resourceGame/images/Farm_Plot_Empty.png") // reset to empty plot image
               containerPlot.comboBox.onAction = _ => {handleComboSelect(containerPlot.comboBox, containerPlot)}
 
             case animalPlot: AnimalPlot =>
