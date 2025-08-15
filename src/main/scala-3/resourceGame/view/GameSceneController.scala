@@ -467,6 +467,18 @@ class GameSceneController():
     }
   }
 
+  def setPlotImage(plot: Plot, comboBoxItem: ComboBoxItem): Unit = {
+    comboBoxItem match {
+      case wheat: Wheat => plot.imageView.image = Image("resourceGame/images/Farm_Plot_Wheat.png")
+      case lettuce: Lettuce => plot.imageView.image = Image("resourceGame/images/Farm_Plot_Lettuce.png")
+      case turnip: Turnip => plot.imageView.image = Image("resourceGame/images/Farm_Plot_Turnip.png")
+      case tomato: Tomato => plot.imageView.image = Image("resourceGame/images/Farm_Plot_Tomato.png")
+      case bean: Bean => plot.imageView.image = Image("resourceGame/images/Farm_Plot_Bean.png")
+      case chicken: Chicken => plot.imageView.image = Image("resourceGame/images/Farm_Plot_Wheat.png")
+      case cow: Cow => plot.imageView.image = Image("resourceGame/images/Farm_Plot_Wheat.png")
+    }
+  }
+
   // save resources from each season
   def updateGameDataResources(): Unit = {
 
