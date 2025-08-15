@@ -5,14 +5,13 @@ import javafx.fxml.FXML
 import javafx.scene.control.{ComboBox, Label}
 import javafx.scene.image.ImageView
 import resourceGame.MainApp
-import resourceGame.model.{Animal, AnimalPlot, Bean, BuildingPlot, Chicken, ComboBoxItem, ContainerPlot, Cow, Crop, CurrentGameData, EmptyItem, FarmPlot, Lettuce, NormalNewGameData, Plot, Tomato, Turnip, Wheat}
+import resourceGame.model.{Animal, AnimalPlot, Bean, BuildingPlot, Chicken, ComboBoxItem, ContainerPlot, Cow, Crop, CurrentGameData, EmptyItem, FarmPlot, ForecastRandomizer, Lettuce, NormalNewGameData, Plot, Tomato, Turnip, Wheat}
 import resourceGame.util.DialogBox
 import scalafx.Includes.*
 import scalafx.beans.property.{ObjectProperty, StringProperty}
 import scalafx.collections.ObservableBuffer
 import scalafx.scene.control.{Alert, ButtonType}
 import scalafx.scene.image.Image
-import scalafx.scene.input.MouseEvent
 
 @FXML
 class GameSceneController():
@@ -131,17 +130,21 @@ class GameSceneController():
   }
 
   @FXML
-  def handleForecast(): Unit = {
+  def handleEndGame(): Unit = {
+
     // SHOW MODAL
   }
 
   // Initial resources
   val newGameData = NormalNewGameData
   var currentGameData = CurrentGameData
+  val forecastData = ForecastRandomizer
 
+  // return values from Market and Convert interactions
   var marketReturnVal: Int = 0
   var convertReturnVal: Int = 0
 
+  // reusable resources
   val constructionImage = new Image("resourceGame/images/Construction_Site.png") // Initial construction site image
   val dialogBoxControl: DialogBox = new DialogBox() // initialize dialog control
 
@@ -267,20 +270,17 @@ class GameSceneController():
                 case buildingPlot: BuildingPlot =>
                   if buildingPlot.id == 1 then {
                     buildingPlot.imageView.image = new Image("resourceGame/images/Farm_House.png")
-                    buildingPlot.imageView.onMouseClicked = (e: MouseEvent) =>
-                      print("To be Implemented") // SHOW MODAL
+                    buildingPlot.imageView.onMouseClicked = null
                   }
                   if buildingPlot.id == 2 then {
                     updateChangeLabel(2, seasonalWaterIncome())
 
                     buildingPlot.imageView.image = new Image("resourceGame/images/Water_Tank.png")
-                    buildingPlot.imageView.onMouseClicked = (e: MouseEvent) =>
-                      print("To be Implemented") // SHOW MODAL
+                    buildingPlot.imageView.onMouseClicked = null
                   }
                   if buildingPlot.id == 3 then {
                     buildingPlot.imageView.image = new Image("resourceGame/images/Barn_House.png")
-                    buildingPlot.imageView.onMouseClicked = (e: MouseEvent) =>
-                      print("To be Implemented") // SHOW MODAL
+                    buildingPlot.imageView.onMouseClicked = null
                   }
               }
             }
