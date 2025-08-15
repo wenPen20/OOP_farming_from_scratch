@@ -34,7 +34,7 @@ class ConvertController():
   // initialize lists for easy group access
   lazy val currentDisplayCounts = List[Label](wheatCount, lettuceCount, turnipCount, tomatoCount, beanCount)
   lazy val currentStockCounts = List[Label](wheatStockCount, lettuceStockCount, turnipStockCount, tomatoStockCount, beanStockCount)
-  
+
   // initialize variables
   var trackChanges: mutable.Map[Sellable, Int] = mutable.Map[Sellable, Int]()
   var mainController: GameSceneController = _ // reference to main controller
@@ -42,7 +42,7 @@ class ConvertController():
   // initialize return variables and current game data information
   var returnFodder, displayFodder: Int = 0
   var cropBuffer: ArrayBuffer[Crop] = _
-  
+
   // STAGE PROPERTY
   var convertStage: Option[Stage] = None
 
@@ -87,7 +87,7 @@ class ConvertController():
     checkMax(beanCount, beanStockCount.getText.toInt, Bean())
   }
 
-  @FXML def handleSell(): Unit = {
+  @FXML def handleConvert(): Unit = {
     obtainFodderAmount()
     mainController.convertReturnVal = returnFodder
     mainController.updateChangeLabel(3, mainController.convertReturnVal)
@@ -97,12 +97,13 @@ class ConvertController():
   @FXML def handleCancel(): Unit = {
     convertStage.foreach(_.close())
   }
-  
+
   def initializeConvert(currentCrops: ArrayBuffer[Crop]): Unit = {
     cropBuffer = currentCrops
+    fodderValueLabel.text <== ObjectProperty[Int](0).delegate.asString()
 
     val cropCounts = currentCrops.groupMapReduce(identity)(_ => 1)(_ + _) // modified from chatGPT
-    
+
     wheatStockCount.text <== ObjectProperty[Int](cropCountForClass(classOf[Wheat], cropCounts)).delegate.asString()
     lettuceStockCount.text <== ObjectProperty[Int](cropCountForClass(classOf[Lettuce], cropCounts)).delegate.asString()
     turnipStockCount.text <== ObjectProperty[Int](cropCountForClass(classOf[Turnip], cropCounts)).delegate.asString()
@@ -118,7 +119,7 @@ class ConvertController():
       case (crop, count) if crop.getClass == cropClass => count
     }.getOrElse(0)
   }
-  
+
   def checkMax(label: Label, max: Int, sellable: Sellable): Unit = {
     val updatedValue = label.getText.toInt + 1
     if !(updatedValue > max) then {
@@ -148,11 +149,11 @@ class ConvertController():
                 cropBuffer.remove(index)
               }
             }
-            returnFodder += crop.fodderValue
+            returnFodder += crop.fodderValue * count
         }
     }
   }
-  
+
   def calculateFodderValue(sellable: Sellable, isAdd: Boolean): Unit = {
     sellable match
       case crop: Crop =>

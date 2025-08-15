@@ -165,7 +165,7 @@ object MainApp extends JFXApp3:
       initOwner(stage)
       initModality(ApplicationModal)
       initStyle(Undecorated) // disables minimize, maximize and close button bars.
-      title = "Market"
+      title = "Convert"
       scene = new Scene():
         root = pane
     val controller = loader.getController[ConvertController]()

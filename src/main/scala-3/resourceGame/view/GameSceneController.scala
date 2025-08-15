@@ -108,6 +108,12 @@ class GameSceneController():
   }
 
   @FXML
+  def handleConvert(): Unit = {
+    // show market window
+    MainApp.showConvert(currentGameData.currentCrops)
+  }
+
+  @FXML
   def handleNextSeason(): Unit = {
 //    TODO: update game data, store harvested crops, calculate score, reset farm plot comboBox, generate income, display new season
     if (isEnoughResource(0, changeMoneyLabel.getText.toInt, currentMoneyLabel)
@@ -266,7 +272,7 @@ class GameSceneController():
                   }
                   if buildingPlot.id == 2 then {
                     updateChangeLabel(2, seasonalWaterIncome())
-                    
+
                     buildingPlot.imageView.image = new Image("resourceGame/images/Water_Tank.png")
                     buildingPlot.imageView.onMouseClicked = (e: MouseEvent) =>
                       print("To be Implemented") // SHOW MODAL
