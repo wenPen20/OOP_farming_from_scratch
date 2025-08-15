@@ -2,9 +2,9 @@ package resourceGame
 
 import javafx.fxml.FXMLLoader
 import resourceGame.model.{Crop, Produce}
-import resourceGame.view.{GameSceneController, MarketController}
+import resourceGame.view.{AboutController, ConvertController, GameSceneController, GameSceneRootLayoutController, GameSettingsController, MarketController, RegisterController}
+
 import scala.collection.mutable.ArrayBuffer
-import resourceGame.view.{AboutController, GameSceneRootLayoutController, GameSettingsController, RegisterController}
 import scalafx.application.JFXApp3
 import scalafx.application.JFXApp3.PrimaryStage
 import scalafx.scene.Scene
@@ -155,5 +155,26 @@ object MainApp extends JFXApp3:
     marketWindow.showAndWait()
     
   end showMarket
+
+  def showConvert(currentCrops: ArrayBuffer[Crop]): Unit =
+    val convertPage = getClass.getResource("/resourceGame/view/Convert.fxml")
+    val loader = new FXMLLoader(convertPage)
+    loader.load
+    val pane = loader.getRoot[javafx.scene.layout.AnchorPane]()
+    val convertWindow = new Stage():
+      initOwner(stage)
+      initModality(ApplicationModal)
+      initStyle(Undecorated) // disables minimize, maximize and close button bars.
+      title = "Market"
+      scene = new Scene():
+        root = pane
+    val controller = loader.getController[ConvertController]()
+    controller.mainController = gameSceneController
+    controller.convertStage = Option(convertWindow)
+    controller.initializeConvert(currentCrops)
+
+    convertWindow.showAndWait()
+
+  end showConvert
 
 end MainApp

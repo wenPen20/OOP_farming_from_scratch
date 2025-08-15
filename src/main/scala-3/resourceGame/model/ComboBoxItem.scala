@@ -36,6 +36,7 @@ abstract class Crop() extends ComboBoxItem, Sellable:
   val normalReturn: Int
   val bestSeason: String
   val bestSeasonBonus: Int
+  val fodderValue: Int = 30
 
   def returns(currentSeason: String): Int =
     if currentSeason == bestSeason then {
@@ -52,6 +53,7 @@ abstract class SeasonalCrop() extends Crop:
   val waterCost: Int = 20
   val normalReturn: Int = 100
   val bestSeasonBonus: Int = 50
+  
 end SeasonalCrop
 
 abstract class Animal() extends ComboBoxItem:

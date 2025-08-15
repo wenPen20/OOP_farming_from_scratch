@@ -32,7 +32,7 @@ class MarketController():
   @FXML var eggStockCount: Label = _
   @FXML var milkStockCount: Label = _
 
-  // bonus labels that appear when at crop's good season
+  // bonus labels that appear when at crop's best season
   @FXML var lettuceSeasonBonusLabel: Label = _
   @FXML var turnipSeasonBonusLabel: Label = _
   @FXML var tomatoSeasonBonusLabel: Label = _
@@ -42,14 +42,17 @@ class MarketController():
   @FXML var seasonLabel: Label = _
   @FXML var sellValueLabel: Label = _
 
+  // initialize lists for easy group access
   lazy val currentDisplayCounts = List[Label](wheatCount, lettuceCount, turnipCount, tomatoCount, beanCount, eggCount, milkCount)
   lazy val currentStockCounts = List[Label](wheatStockCount, lettuceStockCount, turnipStockCount, tomatoStockCount, beanStockCount, eggStockCount, milkStockCount)
   lazy val seasonBonusLabels = List[Label](lettuceSeasonBonusLabel, turnipSeasonBonusLabel, tomatoSeasonBonusLabel, beanSeasonBonusLabel)
 
+  // initialize variables
   var trackChanges: mutable.Map[Sellable, Int] = mutable.Map[Sellable, Int]()
   var season: String = ""
   var mainController: GameSceneController = _ // reference to main controller
 
+  // initialize return variables and current game data information
   var returnMoney, displayMoney: Int = 0
   var cropBuffer: ArrayBuffer[Crop] = _
   var animalProduceBuffer: ArrayBuffer[Produce] = _
