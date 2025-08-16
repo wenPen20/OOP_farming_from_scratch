@@ -38,16 +38,8 @@ class GameSettingsController():
       case Some(ButtonType.OK) =>
         // return to Main Menu
         gameSettingsStage.foreach(_.close())
-        val rootLayoutResource: URL = getClass.getResource("/resourceGame/view/MenuRootLayout.fxml")
-        val loader = new FXMLLoader(rootLayoutResource)
-        val rootLayout = loader.load[javafx.scene.layout.BorderPane]()
-        rootPane = Option(loader.getRoot[javafx.scene.layout.BorderPane]())
-        MainApp.menuStage = new PrimaryStage():
-          title = "Farming From Scratch"
-          scene = new Scene():
-            root = rootLayout
-
         MainApp.showMainMenu()
+        
       case Some(ButtonType.Cancel) =>
         alert.close() // close alert
     }

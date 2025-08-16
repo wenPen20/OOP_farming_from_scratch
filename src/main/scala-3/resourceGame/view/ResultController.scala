@@ -35,8 +35,8 @@ class ResultController():
 
   @FXML
   def handleReturnToMainMenu(): Unit = {
+    // return to Main Menu
     resultStage.foreach(_.close())
-    
     MainApp.showMainMenu()
   }
 
