@@ -119,6 +119,8 @@ class GameSceneController():
 
   @FXML
   def handleNextSeason(): Unit = {
+
+
     if (isEnoughResourceSeason(currentMoneyLabel.getText.toInt, changeMoneyLabel.getText.toInt + -currentGameData.currentQuota)
       && isEnoughResourceSeason(currentWaterLabel.getText.toInt, changeWaterLabel.getText.toInt)
       && isEnoughResourceSeason(currentFodderLabel.getText.toInt, changeFodderLabel.getText.toInt))
@@ -267,7 +269,7 @@ class GameSceneController():
     for (plot <- currentGameData.plotData) {
       if (plot.id == plotId) then {
         if checkDevelop(plotId) then {
-          if dialogBoxControl.confirmAction(1, plot.unlockCost) then
+          if dialogBoxControl.confirmPlotAction(plot, plot.unlockCost) then
             val isSuccessful = isEnoughResource(currentMoneyLabel.getText.toInt, -plot.unlockCost, changeMoneyLabel)
             if isSuccessful then {
               updateChangeLabel(1, -plot.unlockCost)
@@ -371,23 +373,23 @@ class GameSceneController():
 
     currentPlot match {
       case farmPlot: FarmPlot =>
-        itemCostHandler(1, currentItem, previousItem, currentPlot)
+        itemCostHandler(currentItem, previousItem, farmPlot)
 
       case animalPlot: AnimalPlot =>
-        itemCostHandler(2, currentItem, previousItem, currentPlot)
+        itemCostHandler(currentItem, previousItem, animalPlot)
     }
   }
 
   // match the abstract class to concrete class
-  def itemCostHandler(matchType: Int ,currentItem: ComboBoxItem, previousItem: ComboBoxItem, currentPlot: ContainerPlot): Unit = {
+  def itemCostHandler(currentItem: ComboBoxItem, previousItem: ComboBoxItem, currentPlot: ContainerPlot): Unit = {
     // match type 1: Crops, match type 2: Animals
     var moneyCostDifference = previousItem.firstCost - currentItem.firstCost
     var waterCostDifference, fodderCostDifference = 0
 
     currentPlot.currentContain = currentItem
 
-    matchType match {
-      case 1 => // crop costs
+    currentPlot match {
+      case farmPlot: FarmPlot => // crop costs
         previousItem match {
           case fromEmptyItem: EmptyItem =>
             waterCostDifference = fromEmptyItem.firstCost - currentItem.asInstanceOf[Crop].waterCost
@@ -409,7 +411,7 @@ class GameSceneController():
           resetAction(currentPlot, previousItem)
         }
 
-      case 2 => // animal costs
+      case animalPlot: AnimalPlot => // animal costs
         previousItem match {
           case fromEmptyItem: EmptyItem =>
             currentGameData.trackCurrentAnimals.get(currentPlot.id) match {

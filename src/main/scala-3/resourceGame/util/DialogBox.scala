@@ -1,6 +1,7 @@
 package resourceGame.util
 
 import resourceGame.MainApp
+import resourceGame.model.{AnimalPlot, BuildingPlot, FarmPlot, Plot}
 import scalafx.scene.control.{Alert, ButtonType}
 
 class DialogBox():
@@ -20,24 +21,31 @@ class DialogBox():
     // Confirmation alert
     val alert = new Alert(Alert.AlertType.Information):
       initOwner(MainApp.stage)
-      title = "Prerequisites not met!"
+      title = "Prerequisites Not Met!"
       headerText = headText
     // Show alert and wait for response
     val result = alert.showAndWait()
   }
 
-  // confirmation prompt with cost
-  def confirmAction(dialogueType: Int, dialogValue: Int): Boolean = {
+  // confirmation prompt with money cost
+  def confirmPlotAction(plot: Plot, dialogValue: Int): Boolean = {
 
     var headText: String = ""
     
-    dialogueType match
-      case 1 => // money
-        headText = s"Spend $dialogValue money to do this?"
-      case 2 => // water
-        headText = s"Spend $dialogValue water to do this?"
-      case 3 => // fodder
-        headText = s"Spend $dialogValue fodder to do this?"
+      plot match
+        case buildingPlot: BuildingPlot => // farm house
+          buildingPlot.id match
+            case 1 =>
+              headText = s"Spend $dialogValue money to unlock Farm House?"
+            case 2 => // water tank
+              headText = s"Spend $dialogValue money to unlock Water Tank?"
+            case 3 => // barn house
+              headText = s"Spend $dialogValue money to unlock Barn House?"
+        case farmPlot: FarmPlot =>
+          headText = s"Spend $dialogValue money to unlock Farm Plot?"
+        case animalPlot: AnimalPlot => // animal pen
+          headText = s"Spend $dialogValue money to unlock Animal Pen?"
+      
     
     // Confirmation alert
     val alert = new Alert(Alert.AlertType.Confirmation):
