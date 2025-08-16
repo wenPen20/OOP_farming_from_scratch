@@ -90,7 +90,7 @@ class ConvertController():
   @FXML def handleConvert(): Unit = {
     obtainFodderAmount()
     mainController.convertReturnVal = returnFodder
-    mainController.updateChangeLabel(3, mainController.convertReturnVal)
+    mainController.updateResourceLabel(mainController.currentFodderLabel, mainController.convertReturnVal)
     convertStage.foreach(_.close())
   }
 

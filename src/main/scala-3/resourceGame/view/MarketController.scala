@@ -120,7 +120,7 @@ class MarketController():
   @FXML def handleSell(): Unit = {
     obtainSoldAmount()
     mainController.marketReturnVal = returnMoney
-    mainController.updateChangeLabel(1, mainController.marketReturnVal)
+    mainController.updateResourceLabel(mainController.currentMoneyLabel, mainController.marketReturnVal)
     marketStage.foreach(_.close())
   }
 
