@@ -5,7 +5,7 @@ import javafx.fxml.FXML
 import javafx.scene.control.{ComboBox, Label}
 import javafx.scene.image.ImageView
 import resourceGame.MainApp
-import resourceGame.model.{Animal, AnimalPlot, Bean, BuildingPlot, Chicken, ComboBoxItem, ContainerPlot, Cow, Crop, CurrentGameData, EmptyItem, FarmPlot, ForecastRandomizer, Lettuce, NormalNewGameData, Plot, Tomato, Turnip, Wheat}
+import resourceGame.model.{Animal, AnimalPlot, Bean, BuildingPlot, Chicken, ComboBoxItem, ContainerPlot, Cow, Crop, CurrentGameData, EmptyItem, FarmPlot, Lettuce, NormalNewGameData, Plot, Tomato, Turnip, Wheat}
 import resourceGame.util.DialogBox
 import scalafx.Includes.*
 import scalafx.beans.property.ObjectProperty
@@ -132,7 +132,6 @@ class GameSceneController():
   // Initial resources
   val newGameData = NormalNewGameData
   var currentGameData = CurrentGameData
-  val forecastData = ForecastRandomizer
 
   // return values from Market and Convert interactions
   var marketReturnVal: Int = 0
