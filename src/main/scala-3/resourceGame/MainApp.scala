@@ -51,7 +51,7 @@ object MainApp extends JFXApp3:
 
   end showWelcome
 
-  def showRegister(): Boolean =
+  def showRegister(): Unit =
     val registerPage = getClass.getResource("/resourceGame/view/Register.fxml")
     val loader = new FXMLLoader(registerPage)
     loader.load
@@ -66,8 +66,6 @@ object MainApp extends JFXApp3:
     val controller = loader.getController[RegisterController]()
     controller.registerStage = Option(registerWindow)
     registerWindow.showAndWait()
-
-    controller.clicked
 
   end showRegister
 
@@ -132,6 +130,7 @@ object MainApp extends JFXApp3:
     val controller = loader.getController[GameSettingsController]()
     controller.gameSettingsStage = Option(gameSettingsWindow)
     gameSettingsWindow.showAndWait()
+    
   end showGameSettings
   
   def showAbout(): Unit =
