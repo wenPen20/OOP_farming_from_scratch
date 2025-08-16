@@ -354,102 +354,102 @@ class GameSceneController():
     // match type 1: Crops, match type 2: Animals
     var moneyCostDifference = previousItem.firstCost - currentItem.firstCost
     var waterCostDifference, fodderCostDifference = 0
-    if isEnoughResource(currentMoneyLabel.getText.toInt, moneyCostDifference, changeMoneyLabel) then {
-      currentPlot.currentContain = currentItem
 
-      matchType match {
-        case 1 => // crop costs
-          previousItem match {
-            case fromEmptyItem: EmptyItem =>
-              waterCostDifference = fromEmptyItem.firstCost - currentItem.asInstanceOf[Crop].waterCost
-            case fromCropItem: Crop =>
-              currentItem match {
-                case currentEmptyItem: EmptyItem =>
-                  waterCostDifference = fromCropItem.waterCost - currentEmptyItem.firstCost
-                case currentCropItem: Crop =>
-                  waterCostDifference = fromCropItem.waterCost - currentCropItem.waterCost
-              }
-          }
-          if isEnoughResource(currentWaterLabel.getText.toInt, waterCostDifference, changeWaterLabel) then {
-            setPlotImage(currentPlot, currentItem)
-            updateChangeLabel(1, moneyCostDifference)
-            updateChangeLabel(2, waterCostDifference)
-          } else {
-            resetAction(currentPlot, previousItem)
-          }
+    currentPlot.currentContain = currentItem
 
-        case 2 => // animal costs
-          previousItem match {
-            case fromEmptyItem: EmptyItem =>
-              currentGameData.trackCurrentAnimals.get(currentPlot.id) match {
-                case Some(seasonStoredAnimal) =>
-                  if seasonStoredAnimal == currentItem.asInstanceOf[Animal] then {
-                    moneyCostDifference = -seasonStoredAnimal.sellValue
-                    waterCostDifference = -seasonStoredAnimal.waterCost
-                    fodderCostDifference = -seasonStoredAnimal.fodderCost
-                  } else {
-                    waterCostDifference = fromEmptyItem.firstCost - currentItem.asInstanceOf[Animal].waterCost
-                    fodderCostDifference = fromEmptyItem.firstCost - currentItem.asInstanceOf[Animal].fodderCost
-                  }
-                case None =>
+    matchType match {
+      case 1 => // crop costs
+        previousItem match {
+          case fromEmptyItem: EmptyItem =>
+            waterCostDifference = fromEmptyItem.firstCost - currentItem.asInstanceOf[Crop].waterCost
+          case fromCropItem: Crop =>
+            currentItem match {
+              case currentEmptyItem: EmptyItem =>
+                waterCostDifference = fromCropItem.waterCost - currentEmptyItem.firstCost
+              case currentCropItem: Crop =>
+                waterCostDifference = fromCropItem.waterCost - currentCropItem.waterCost
+            }
+        }
+        if isEnoughResource(currentMoneyLabel.getText.toInt, moneyCostDifference, changeMoneyLabel) &&
+          isEnoughResource(currentWaterLabel.getText.toInt, waterCostDifference, changeWaterLabel)
+        then {
+          setPlotImage(currentPlot, currentItem)
+          updateChangeLabel(1, moneyCostDifference)
+          updateChangeLabel(2, waterCostDifference)
+        } else {
+          resetAction(currentPlot, previousItem)
+        }
+
+      case 2 => // animal costs
+        previousItem match {
+          case fromEmptyItem: EmptyItem =>
+            currentGameData.trackCurrentAnimals.get(currentPlot.id) match {
+              case Some(seasonStoredAnimal) =>
+                if seasonStoredAnimal == currentItem.asInstanceOf[Animal] then {
+                  moneyCostDifference = -seasonStoredAnimal.sellValue
+                  waterCostDifference = -seasonStoredAnimal.waterCost
+                  fodderCostDifference = -seasonStoredAnimal.fodderCost
+                } else {
                   waterCostDifference = fromEmptyItem.firstCost - currentItem.asInstanceOf[Animal].waterCost
                   fodderCostDifference = fromEmptyItem.firstCost - currentItem.asInstanceOf[Animal].fodderCost
-              }
-            case fromAnimalItem: Animal =>
-              currentItem match {
-                case currentEmptyItem: EmptyItem =>
-                  currentGameData.trackCurrentAnimals.get(currentPlot.id) match {
-                    case Some(seasonStoredAnimal) =>
-                      if seasonStoredAnimal == fromAnimalItem then {
-                        moneyCostDifference = seasonStoredAnimal.sellValue
-                        waterCostDifference = fromAnimalItem.waterCost - currentEmptyItem.firstCost
-                        fodderCostDifference = fromAnimalItem.fodderCost - currentEmptyItem.firstCost
-                      } else {
-                        waterCostDifference = fromAnimalItem.waterCost - currentEmptyItem.firstCost
-                        fodderCostDifference = fromAnimalItem.fodderCost - currentEmptyItem.firstCost
-                      }
-                    case None =>
+                }
+              case None =>
+                waterCostDifference = fromEmptyItem.firstCost - currentItem.asInstanceOf[Animal].waterCost
+                fodderCostDifference = fromEmptyItem.firstCost - currentItem.asInstanceOf[Animal].fodderCost
+            }
+          case fromAnimalItem: Animal =>
+            currentItem match {
+              case currentEmptyItem: EmptyItem =>
+                currentGameData.trackCurrentAnimals.get(currentPlot.id) match {
+                  case Some(seasonStoredAnimal) =>
+                    if seasonStoredAnimal == fromAnimalItem then {
+                      moneyCostDifference = seasonStoredAnimal.sellValue
                       waterCostDifference = fromAnimalItem.waterCost - currentEmptyItem.firstCost
                       fodderCostDifference = fromAnimalItem.fodderCost - currentEmptyItem.firstCost
-                  }
-                case currentAnimalItem: Animal =>
-                  currentGameData.trackCurrentAnimals.get(currentPlot.id) match {
-                    case Some(seasonStoredAnimal) =>
-                      if seasonStoredAnimal == fromAnimalItem then {
-                        moneyCostDifference = seasonStoredAnimal.sellValue - currentAnimalItem.firstCost
-                        waterCostDifference = seasonStoredAnimal.waterCost - currentAnimalItem.waterCost
-                        fodderCostDifference = seasonStoredAnimal.fodderCost - currentAnimalItem.fodderCost
-                      }
-                      if seasonStoredAnimal == currentAnimalItem then {
-                        moneyCostDifference = fromAnimalItem.firstCost - seasonStoredAnimal.sellValue
-                        waterCostDifference = fromAnimalItem.waterCost - seasonStoredAnimal.waterCost
-                        fodderCostDifference = fromAnimalItem.fodderCost - seasonStoredAnimal.fodderCost
-                      } else {
-                        waterCostDifference = fromAnimalItem.waterCost - currentAnimalItem.waterCost
-                        fodderCostDifference = fromAnimalItem.fodderCost - currentAnimalItem.fodderCost
-                      }
-                    case None =>
+                    } else {
+                      waterCostDifference = fromAnimalItem.waterCost - currentEmptyItem.firstCost
+                      fodderCostDifference = fromAnimalItem.fodderCost - currentEmptyItem.firstCost
+                    }
+                  case None =>
+                    waterCostDifference = fromAnimalItem.waterCost - currentEmptyItem.firstCost
+                    fodderCostDifference = fromAnimalItem.fodderCost - currentEmptyItem.firstCost
+                }
+              case currentAnimalItem: Animal =>
+                currentGameData.trackCurrentAnimals.get(currentPlot.id) match {
+                  case Some(seasonStoredAnimal) =>
+                    if seasonStoredAnimal == fromAnimalItem then {
+                      moneyCostDifference = seasonStoredAnimal.sellValue - currentAnimalItem.firstCost
+                      waterCostDifference = seasonStoredAnimal.waterCost - currentAnimalItem.waterCost
+                      fodderCostDifference = seasonStoredAnimal.fodderCost - currentAnimalItem.fodderCost
+                    }
+                    if seasonStoredAnimal == currentAnimalItem then {
+                      moneyCostDifference = fromAnimalItem.firstCost - seasonStoredAnimal.sellValue
+                      waterCostDifference = fromAnimalItem.waterCost - seasonStoredAnimal.waterCost
+                      fodderCostDifference = fromAnimalItem.fodderCost - seasonStoredAnimal.fodderCost
+                    } else {
                       waterCostDifference = fromAnimalItem.waterCost - currentAnimalItem.waterCost
                       fodderCostDifference = fromAnimalItem.fodderCost - currentAnimalItem.fodderCost
-                  }
+                    }
+                  case None =>
+                    waterCostDifference = fromAnimalItem.waterCost - currentAnimalItem.waterCost
+                    fodderCostDifference = fromAnimalItem.fodderCost - currentAnimalItem.fodderCost
+                }
 
 
-              }
-          }
-          if isEnoughResource(currentWaterLabel.getText.toInt, waterCostDifference, changeWaterLabel) ||
-            isEnoughResource(currentFodderLabel.getText.toInt, fodderCostDifference, changeFodderLabel) then {
-            setPlotImage(currentPlot, currentItem)
-            updateChangeLabel(1, moneyCostDifference)
-            updateChangeLabel(2, waterCostDifference)
-            updateChangeLabel(3, fodderCostDifference)
-          } else {
-            resetAction(currentPlot, previousItem)
-          }
+            }
+        }
+        if isEnoughResource(currentMoneyLabel.getText.toInt, moneyCostDifference, changeMoneyLabel) &&
+          isEnoughResource(currentWaterLabel.getText.toInt, waterCostDifference, changeWaterLabel) &&
+          isEnoughResource(currentFodderLabel.getText.toInt, fodderCostDifference, changeFodderLabel) then {
+          setPlotImage(currentPlot, currentItem)
+          updateChangeLabel(1, moneyCostDifference)
+          updateChangeLabel(2, waterCostDifference)
+          updateChangeLabel(3, fodderCostDifference)
+        } else {
+          resetAction(currentPlot, previousItem)
+        }
 
       }
-    } else {
-      resetAction(currentPlot, previousItem)
-    }
   }
 
   // reset comboBox selection due to insufficient resource
@@ -462,6 +462,7 @@ class GameSceneController():
     }
   }
 
+  // update plot image based on current plot item
   def setPlotImage(plot: Plot, comboBoxItem: ComboBoxItem): Unit = {
     comboBoxItem match {
       case wheat: Wheat => plot.imageView.image = Image("resourceGame/images/Farm_Plot_Wheat.png")
