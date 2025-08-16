@@ -5,6 +5,7 @@ import scalafx.beans.property.StringProperty
 class Score():
   var totalScore: Int = 0
   var seasonalScore: Int = 0
+  
   var currentMoneyScore: Int = 0
   var currentWaterScore: Int = 0
   var currentFodderScore: Int = 0

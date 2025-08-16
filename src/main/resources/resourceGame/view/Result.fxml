@@ -41,11 +41,11 @@
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
-                  <ImageView fx:id="star1" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
-                  <ImageView fx:id="star2" fitHeight="50.0" fitWidth="50.0" layoutX="18.0" layoutY="18.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" />
-                  <ImageView fx:id="star3" fitHeight="50.0" fitWidth="50.0" layoutX="76.0" layoutY="18.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" />
-                  <ImageView fx:id="star4" fitHeight="50.0" fitWidth="50.0" layoutX="142.0" layoutY="18.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" />
-                  <ImageView fx:id="star5" fitHeight="50.0" fitWidth="50.0" layoutX="208.0" layoutY="18.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="4" GridPane.halignment="CENTER" />
+                  <ImageView fx:id="star1" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" visible="false" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
+                  <ImageView fx:id="star2" fitHeight="50.0" fitWidth="50.0" layoutX="18.0" layoutY="18.0" pickOnBounds="true" preserveRatio="true" visible="false" GridPane.columnIndex="1" GridPane.halignment="CENTER" />
+                  <ImageView fx:id="star3" fitHeight="50.0" fitWidth="50.0" layoutX="76.0" layoutY="18.0" pickOnBounds="true" preserveRatio="true" visible="false" GridPane.columnIndex="2" GridPane.halignment="CENTER" />
+                  <ImageView fx:id="star4" fitHeight="50.0" fitWidth="50.0" layoutX="142.0" layoutY="18.0" pickOnBounds="true" preserveRatio="true" visible="false" GridPane.columnIndex="3" GridPane.halignment="CENTER" />
+                  <ImageView fx:id="star5" fitHeight="50.0" fitWidth="50.0" layoutX="208.0" layoutY="18.0" pickOnBounds="true" preserveRatio="true" visible="false" GridPane.columnIndex="4" GridPane.halignment="CENTER" />
                </children>
             </GridPane>
             <ImageView fx:id="suImage" fitHeight="200.0" fitWidth="120.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.rowSpan="2" GridPane.valignment="BOTTOM" />

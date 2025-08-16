@@ -141,8 +141,6 @@ class GameSceneController():
       }
     } else {
       if dialogBoxControl.confirmNextSeason(2) then { // End Game
-        score.calculateTotalScore()
-        score.handleRating()
         MainApp.showResult(score)
       }
     }
