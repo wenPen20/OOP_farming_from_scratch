@@ -50,7 +50,7 @@ class Player (_username: String, _password: String) extends Database:
       else
         0 // Don't throw, just return 0 deleted rows
     }
-  
+
   def isExist: Boolean =
     DB readOnly { implicit session =>
       sql"""
@@ -69,7 +69,7 @@ object Player extends Database:
   def apply(_username: String, _password: String, _highestScore: Int): Player =
     new Player(_username, _password):
       highestScore.value = _highestScore
-      
+
   end apply
 
   def initializeTable() =
@@ -80,7 +80,7 @@ object Player extends Database:
             (START WITH 1, INCREMENT BY 1),
             username varchar(64),
             password varchar(64),
-            highestScore int,
+            highestScore int
             )
         """.execute.apply()
     }
@@ -94,5 +94,5 @@ object Player extends Database:
       )).list.apply()
     }
   end getAllPlayers
-  
+
 end Player
