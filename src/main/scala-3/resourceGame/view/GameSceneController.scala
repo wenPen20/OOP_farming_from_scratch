@@ -1,17 +1,22 @@
 package resourceGame.view
 
 import javafx.event.ActionEvent
-import javafx.fxml.FXML
+import javafx.fxml.{FXML, FXMLLoader}
 import javafx.scene.control.{ComboBox, Label}
 import javafx.scene.image.ImageView
 import resourceGame.MainApp
+import resourceGame.MainApp.rootPane
 import resourceGame.model.{Animal, AnimalPlot, Bean, BuildingPlot, Chicken, ComboBoxItem, ContainerPlot, Cow, Crop, CurrentGameData, EmptyItem, FarmPlot, Lettuce, NormalNewGameData, Plot, Tomato, Turnip, Wheat}
 import resourceGame.util.DialogBox
 import scalafx.Includes.*
+import scalafx.application.JFXApp3.PrimaryStage
 import scalafx.beans.property.ObjectProperty
 import scalafx.collections.ObservableBuffer
+import scalafx.scene.Scene
 import scalafx.scene.control.{Alert, ButtonType}
 import scalafx.scene.image.Image
+
+import java.net.URL
 
 @FXML
 class GameSceneController():
@@ -28,6 +33,9 @@ class GameSceneController():
   @FXML var changeMoneyLabel: Label = _ //change label number 1
   @FXML var changeWaterLabel: Label = _ //change label number 2
   @FXML var changeFodderLabel: Label = _ //change label number 3
+
+  // information labels
+  @FXML var quotaLabel: Label = _
 
   // imageView variables
   @FXML var farmHouseImageView : ImageView = _ //plot id 1
@@ -111,11 +119,10 @@ class GameSceneController():
 
   @FXML
   def handleNextSeason(): Unit = {
-//    TODO: calculate score, handle some quota
-    if (isEnoughResource(0, changeMoneyLabel.getText.toInt, currentMoneyLabel)
-      && isEnoughResource(0, changeWaterLabel.getText.toInt, currentWaterLabel)
-      && isEnoughResource(0, changeFodderLabel.getText.toInt, currentFodderLabel)) then {
-
+    if (isEnoughResourceSeason(currentMoneyLabel.getText.toInt, changeMoneyLabel.getText.toInt + -currentGameData.currentQuota)
+      && isEnoughResourceSeason(currentWaterLabel.getText.toInt, changeWaterLabel.getText.toInt)
+      && isEnoughResourceSeason(currentFodderLabel.getText.toInt, changeFodderLabel.getText.toInt))
+    then {
       updateGameDataResources()
       print(currentGameData.currentCrops.toString() + "\n")
       print(currentGameData.currentAnimals.toString() + "\n")
@@ -123,6 +130,18 @@ class GameSceneController():
       print(currentGameData.trackCurrentCrops)
       print(currentGameData.trackCurrentAnimals)
       print(currentGameData.money.getValue + "\n")
+    } else {
+      // TODO: calculate score
+      val rootLayoutResource: URL = getClass.getResource("/resourceGame/view/MenuRootLayout.fxml")
+      val loader = new FXMLLoader(rootLayoutResource)
+      val rootLayout = loader.load[javafx.scene.layout.BorderPane]()
+      rootPane = Option(loader.getRoot[javafx.scene.layout.BorderPane]())
+      MainApp.menuStage = new PrimaryStage():
+        title = "Farming From Scratch"
+        scene = new Scene():
+          root = rootLayout
+
+      MainApp.showMainMenu()
     }
   }
 
@@ -145,6 +164,9 @@ class GameSceneController():
   def initializeGameResources(): Unit = {
     // store current game data
     currentGameData.copyData(newGameData)
+
+    // initialize quota label
+    quotaLabel.text <== ObjectProperty[Int](currentGameData.currentQuota).delegate.asString
 
     // initialize current resource labels
     currentMoneyLabel.text <== currentGameData.money.delegate.asString
@@ -203,6 +225,16 @@ class GameSceneController():
         val updatedFodderChange: Int = currentFodderChange + changeValue
         val updatedChangeProperty = ObjectProperty[Int](updatedFodderChange)
         changeFodderLabel.text <== updatedChangeProperty.delegate.asString
+    }
+  }
+
+  // specialized function to check if enough resource to finish season
+  def isEnoughResourceSeason(currentValue: Int, changeValue: Int): Boolean = {
+    val totalChangeValue: Int = currentValue + changeValue
+    if checkValueAboveZero(totalChangeValue) then
+      true
+    else {
+      false
     }
   }
 
@@ -485,7 +517,7 @@ class GameSceneController():
     // reset farm plots for the new season, and save them to "inventory" in currentGameData.currentCrops
     handleComboBoxDataPerSeason()
 
-    updateResourceLabel(currentMoneyLabel, changeMoneyLabel.getText.toInt)
+    updateResourceLabel(currentMoneyLabel, changeMoneyLabel.getText.toInt + -currentGameData.currentQuota)
     updateResourceLabel(currentWaterLabel, changeWaterLabel.getText.toInt)
     updateResourceLabel(currentFodderLabel, changeFodderLabel.getText.toInt)
 
@@ -493,6 +525,10 @@ class GameSceneController():
     currentGameData.money = ObjectProperty[Int](currentMoneyLabel.getText.toInt)
     currentGameData.water = ObjectProperty[Int](currentWaterLabel.getText.toInt)
     currentGameData.fodder = ObjectProperty[Int](currentFodderLabel.getText.toInt)
+
+    // update quota label
+    currentGameData.currentQuota += currentGameData.quotaIncrement
+    quotaLabel.text <== ObjectProperty[Int](currentGameData.currentQuota).delegate.asString()
 
     changeMoneyLabel.text <== 0.asString
     val cropWaterChange: Int = currentGameData.trackCurrentCrops.values.map(_.waterCost).sum
