@@ -128,9 +128,7 @@ class GameSceneController():
       if dialogBoxControl.confirmNextSeason(1) then { // Proceed to next season
 
         updateGameDataResources()
-        score.obtainGameDataScores()
-        score.calculateTotalScore()
-        currentGameData.finalScore = ObjectProperty[Int](score.totalScore)
+
         print(score.toString)
         // TODO: display season summary
 
@@ -572,6 +570,11 @@ class GameSceneController():
     currentGameData.nextSeason()
     currentSeasonLabel.text <== currentGameData.season.delegate
     nextSeasonLabel.text <== currentGameData.getSeason(currentGameData.seasonCount + 1)
+
+    // tabulate seasonal scores, and add to total score
+    score.obtainGameDataScores()
+    score.calculateScore()
+    currentGameData.finalScore = ObjectProperty[Int](score.totalScore)
   }
 
   // reset farm plots to empty, store crops in currentGameData.currentCrops

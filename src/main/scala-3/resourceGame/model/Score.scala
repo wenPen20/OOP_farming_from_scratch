@@ -2,6 +2,7 @@ package resourceGame.model
 
 abstract class Score():
   var totalScore: Int
+  var seasonalScore: Int
   var currentMoneyScore: Int
   var currentWaterScore: Int
   var currentFodderScore: Int
@@ -15,6 +16,7 @@ abstract class Score():
 
   override def toString: String =
     s"Total Score: $totalScore \n" +
+    s"Seasonal Score: $seasonalScore \n" +
     s"currentMoneyScore: $currentMoneyScore \n" +
     s"currentWaterScore: $currentWaterScore \n" +
     s"currentFodderScore: $currentFodderScore \n" +
@@ -26,11 +28,11 @@ abstract class Score():
     s"itemsSoldScore: $itemsSoldScore \n" +
     s"itemsConvertedScore: $itemsConvertedScore \n"
 
-
 end Score
 
 object ScoreData extends Score:
   var totalScore: Int = 0
+  var seasonalScore: Int = 0
   var currentMoneyScore: Int = 0
   var currentWaterScore: Int = 0
   var currentFodderScore: Int = 0
@@ -44,9 +46,10 @@ object ScoreData extends Score:
 
   var currentGameData: GameData = _ // keep a reference of currentGameData in Score
 
-  def calculateTotalScore(): Unit = {
-    totalScore += (currentMoneyScore + currentWaterScore + currentFodderScore + seasonCountScore + cropsHarvestedScore
+  def calculateScore(): Unit = {
+    seasonalScore = (currentMoneyScore + currentWaterScore + currentFodderScore + seasonCountScore + cropsHarvestedScore
       + animalsMaintainedScore + animalProduceScore + plotsDevelopedScore + itemsSoldScore + itemsConvertedScore)
+    totalScore += seasonalScore
   }
 
   def obtainGameDataScores(): Unit = {
