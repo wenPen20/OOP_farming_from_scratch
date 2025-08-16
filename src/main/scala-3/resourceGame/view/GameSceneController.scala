@@ -141,17 +141,8 @@ class GameSceneController():
       }
     } else {
       if dialogBoxControl.confirmNextSeason(2) then { // End Game
-
-        val rootLayoutResource: URL = getClass.getResource("/resourceGame/view/MenuRootLayout.fxml")
-        val loader = new FXMLLoader(rootLayoutResource)
-        val rootLayout = loader.load[javafx.scene.layout.BorderPane]()
-        rootPane = Option(loader.getRoot[javafx.scene.layout.BorderPane]())
-        MainApp.menuStage = new PrimaryStage():
-          title = "Farming From Scratch"
-          scene = new Scene():
-            root = rootLayout
-
-        MainApp.showMainMenu()
+        score.calculateTotalScore()
+        MainApp.showResult(score)
       }
     }
   }
@@ -571,7 +562,7 @@ class GameSceneController():
 
     // tabulate seasonal scores, and add to total score
     score.obtainGameDataScores()
-    score.calculateScore()
+    score.obtainSeasonalScore()
     currentGameData.finalScore = ObjectProperty[Int](score.totalScore)
   }
 

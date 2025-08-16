@@ -1,8 +1,8 @@
 package resourceGame
 
 import javafx.fxml.FXMLLoader
-import resourceGame.model.{Crop, Produce}
-import resourceGame.view.{AboutController, ConvertController, GameSceneController, GameSceneRootLayoutController, GameSettingsController, MarketController, RegisterController}
+import resourceGame.model.{Crop, Produce, Score}
+import resourceGame.view.{AboutController, ConvertController, GameSceneController, GameSceneRootLayoutController, GameSettingsController, MarketController, RegisterController, ResultController}
 
 import scala.collection.mutable.ArrayBuffer
 import scalafx.application.JFXApp3
@@ -177,4 +177,24 @@ object MainApp extends JFXApp3:
 
   end showConvert
 
+  def showResult(score: Score): Unit =
+    val resultPage = getClass.getResource("/resourceGame/view/Result.fxml")
+    val loader = new FXMLLoader(resultPage)
+    loader.load
+    val pane = loader.getRoot[javafx.scene.layout.AnchorPane]()
+    val resultWindow = new Stage():
+      initOwner(stage)
+      initModality(ApplicationModal)
+      initStyle(Undecorated) // disables minimize, maximize and close button bars.
+      title = "Result Screen"
+      scene = new Scene():
+        root = pane
+    val controller = loader.getController[ResultController]()
+    //controller.mainController = gameSceneController
+    controller.resultStage = Option(resultWindow)
+    controller.initializeResult(score)
+
+    resultWindow.showAndWait()
+  end showResult
+  
 end MainApp

@@ -1,5 +1,7 @@
 package resourceGame.model
 
+import scalafx.beans.property.StringProperty
+
 abstract class Score():
   var totalScore: Int
   var seasonalScore: Int
@@ -14,19 +16,34 @@ abstract class Score():
   var itemsSoldScore: Int
   var itemsConvertedScore: Int
 
-  override def toString: String =
+  var stringPropertyScore: StringProperty = _
+  
+  override def toString: String = // toString for testing
     s"Total Score: $totalScore \n" +
     s"Seasonal Score: $seasonalScore \n" +
-    s"currentMoneyScore: $currentMoneyScore \n" +
-    s"currentWaterScore: $currentWaterScore \n" +
-    s"currentFodderScore: $currentFodderScore \n" +
-    s"seasonCountScore: $seasonCountScore \n" +
-    s"cropsHarvestedScore: $cropsHarvestedScore \n" +
-    s"animalsMaintainedScore: $animalsMaintainedScore \n" +
-    s"animalProduceScore: $animalProduceScore \n" +
-    s"plotsDevelopedScore: $plotsDevelopedScore \n" +
-    s"itemsSoldScore: $itemsSoldScore \n" +
-    s"itemsConvertedScore: $itemsConvertedScore \n"
+    s"Current Money Score: $currentMoneyScore \n" +
+    s"Current Water Score: $currentWaterScore \n" +
+    s"Current Fodder Score: $currentFodderScore \n" +
+    s"Season Count Score: $seasonCountScore \n" +
+    s"Crops Harvested Score: $cropsHarvestedScore \n" +
+    s"Animals Maintained Score: $animalsMaintainedScore \n" +
+    s"Animal Produce Score: $animalProduceScore \n" +
+    s"Plots Developed Score: $plotsDevelopedScore \n" +
+    s"Items Sold Score: $itemsSoldScore \n" +
+    s"Items Converted Score: $itemsConvertedScore \n"
+
+  def toResultString(): String = // String needed in results screen
+    s"Money: $currentMoneyScore \n" +
+    s"Water: $currentWaterScore \n" +
+    s"Fodder: $currentFodderScore \n" +
+    s"Seasons Passed: $seasonCountScore \n" +
+    s"Crops Harvested: $cropsHarvestedScore \n" +
+    s"Animals Maintained: $animalsMaintainedScore \n" +
+    s"Animal Produce Made: $animalProduceScore \n" +
+    s"Plots Developed: $plotsDevelopedScore \n" +
+    s"Items Sold: $itemsSoldScore \n" +
+    s"Items Converted: $itemsConvertedScore \n"
+
 
 end Score
 
@@ -46,23 +63,34 @@ object ScoreData extends Score:
 
   var currentGameData: GameData = _ // keep a reference of currentGameData in Score
 
-  def calculateScore(): Unit = {
-    seasonalScore = (currentMoneyScore + currentWaterScore + currentFodderScore + seasonCountScore + cropsHarvestedScore
+  def calculateTotalScore(): Unit = {
+    totalScore = (currentMoneyScore + currentWaterScore + currentFodderScore + seasonCountScore + cropsHarvestedScore
       + animalsMaintainedScore + animalProduceScore + plotsDevelopedScore + itemsSoldScore + itemsConvertedScore)
-    totalScore += seasonalScore
   }
 
   def obtainGameDataScores(): Unit = {
-    currentMoneyScore = currentGameData.money.value * 10
-    currentWaterScore = currentGameData.water.value * 10
-    currentFodderScore = currentGameData.fodder.value * 10
-    seasonCountScore = currentGameData.seasonCount * 1000
-    cropsHarvestedScore = currentGameData.totalCropsHarvested * 500
-    animalsMaintainedScore = currentGameData.totalAnimalsMaintainedPerSeason * 200
-    animalProduceScore = currentGameData.totalAnimalProduceMade * 500
-    plotsDevelopedScore = currentGameData.totalPlotsDeveloped * 1200
-    itemsSoldScore = currentGameData.itemsSold * 200
-    itemsConvertedScore = currentGameData.itemsConverted * 200
+    currentMoneyScore += currentGameData.money.value * 10
+    currentWaterScore += currentGameData.water.value * 10
+    currentFodderScore += currentGameData.fodder.value * 10
+    seasonCountScore += currentGameData.seasonCount * 1000
+    cropsHarvestedScore += currentGameData.totalCropsHarvested * 500
+    animalsMaintainedScore += currentGameData.totalAnimalsMaintainedPerSeason * 200
+    animalProduceScore += currentGameData.totalAnimalProduceMade * 500
+    plotsDevelopedScore += currentGameData.totalPlotsDeveloped * 1200
+    itemsSoldScore += currentGameData.itemsSold * 200
+    itemsConvertedScore += currentGameData.itemsConverted * 200
+  }
+  
+  def obtainSeasonalScore(): Unit = {
+    seasonalScore = (currentGameData.money.value * 10) + (currentGameData.water.value * 10) + (currentGameData.fodder.value * 10)
+      + (currentGameData.seasonCount * 1000) + (currentGameData.totalCropsHarvested * 500) + (currentGameData.totalAnimalsMaintainedPerSeason * 200)
+      + (currentGameData.totalAnimalProduceMade * 500) + (currentGameData.totalPlotsDeveloped * 1200) + (currentGameData.itemsSold * 200)
+      + (currentGameData.itemsConverted * 200)
+    
+  }
+
+  def handleRating(): Unit = {
+
   }
 
 end ScoreData
