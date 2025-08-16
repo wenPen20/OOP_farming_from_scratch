@@ -132,18 +132,16 @@ class GameSceneController():
         print(score.toString)
         // TODO: display season summary
 
-        print(currentGameData.currentCrops.toString() + "\n")
-        print(currentGameData.currentAnimals.toString() + "\n")
-        print(currentGameData.currentAnimalProduce.toString() + "\n")
-        print(currentGameData.trackCurrentCrops)
-        print(currentGameData.trackCurrentAnimals)
-        print(currentGameData.money.getValue + "\n")
+//        print(currentGameData.currentCrops.toString() + "\n")
+//        print(currentGameData.currentAnimals.toString() + "\n")
+//        print(currentGameData.currentAnimalProduce.toString() + "\n")
+//        print(currentGameData.trackCurrentCrops + "\n")
+//        print(currentGameData.trackCurrentAnimals + "\n")
+//        print(currentGameData.money.getValue + "\n")
       }
     } else {
       if dialogBoxControl.confirmNextSeason(2) then { // End Game
 
-
-        // TODO: calculate score
         val rootLayoutResource: URL = getClass.getResource("/resourceGame/view/MenuRootLayout.fxml")
         val loader = new FXMLLoader(rootLayoutResource)
         val rootLayout = loader.load[javafx.scene.layout.BorderPane]()

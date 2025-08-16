@@ -13,7 +13,7 @@ import scala.collection.mutable.ArrayBuffer
 @FXML
 class MarketController():
 
-  //MODEL PROPERTY
+  // MODEL PROPERTY
   // current display number
   @FXML var wheatCount: Label = _
   @FXML var lettuceCount: Label = _
