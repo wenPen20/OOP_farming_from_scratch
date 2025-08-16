@@ -56,17 +56,14 @@ class GameSceneController():
   def handleClickFarm(): Unit = {
     handleClickPlot(1)
   }
-
   @FXML
   def handleClickWater(): Unit = {
     handleClickPlot(2)
   }
-
   @FXML
   def handleClickBarn(): Unit = {
     handleClickPlot(3)
   }
-
   @FXML
   def handleClickFarmPlot1(): Unit = {
     handleClickPlot(4)

@@ -19,7 +19,8 @@ abstract class GameData():
   var currentAnimals: ArrayBuffer[Animal] // store the animals in the pens this season (bought previous season)
   var currentAnimalProduce: ArrayBuffer[Produce] // store the produce made by animals
   var trackCurrentAnimals:  mutable.Map[Int, Animal]
-  var quota: Int // stores the seasonal quota
+  var currentQuota: Int // stores the seasonal quota
+  var quotaIncrement: Int // determines how much quota increments per season
 
   def copyData(template: GameData): Unit = {
     this.money.set(template.money.value)
@@ -35,7 +36,8 @@ abstract class GameData():
     this.currentAnimals = template.currentAnimals.clone() // .clone() prevent referencing same contents, suggested by chatGPT
     this.currentAnimalProduce = template.currentAnimalProduce.clone() // .clone() prevent referencing same contents, suggested by chatGPT
     this.trackCurrentAnimals = template.trackCurrentAnimals.clone() // .clone() prevent referencing same contents, suggested by chatGPT
-    this.quota = template.quota
+    this.currentQuota = template.currentQuota
+    this.quotaIncrement = template.quotaIncrement
   }
 
   def nextSeason(): Unit = {
@@ -65,7 +67,8 @@ object NormalNewGameData extends GameData:
   var currentAnimals: ArrayBuffer[Animal] = new ArrayBuffer[Animal]()
   var currentAnimalProduce: ArrayBuffer[Produce] = new ArrayBuffer[Produce]()
   var trackCurrentAnimals:  mutable.Map[Int, Animal] = mutable.Map[Int, Animal]()
-  var quota: Int = 0
+  var currentQuota: Int = 0
+  var quotaIncrement: Int = 50
 
 end NormalNewGameData
 
@@ -83,7 +86,8 @@ object CurrentGameData extends GameData:
   var currentAnimals: ArrayBuffer[Animal] = _
   var currentAnimalProduce: ArrayBuffer[Produce] = _
   var trackCurrentAnimals:  mutable.Map[Int, Animal] = _
-  var quota: Int = _
+  var currentQuota: Int = 0
+  var quotaIncrement: Int = 0
 
 end CurrentGameData
 
