@@ -25,7 +25,7 @@ class Player (_username: String, _password: String) extends Database:
     else
       Try(DB autoCommit { implicit session =>
         sql"""
-            UPDATE person
+            UPDATE player
             SET
             username = ${username.value},
             password = ${password.value},
@@ -42,7 +42,7 @@ class Player (_username: String, _password: String) extends Database:
       if (isExist) then
         DB autoCommit { implicit session =>
           sql"""
-              DELETE FROM person
+              DELETE FROM player
               WHERE username = ${username.value}
               AND password = ${password.value}
             """.update.apply()
@@ -54,9 +54,8 @@ class Player (_username: String, _password: String) extends Database:
   def isExist: Boolean =
     DB readOnly { implicit session =>
       sql"""
-        SELECT * FROM person WHERE
+        SELECT * FROM player WHERE
         firstName = ${username.value}
-        AND password = ${password.value}
       """.map(rs => rs.string("username")).single.apply()
     } match
       case Some(x) => true
@@ -76,7 +75,7 @@ object Player extends Database:
   def initializeTable() =
     DB autoCommit { implicit session =>
       sql"""
-          CREATE TABLE person (
+          CREATE TABLE player (
             id int NOT NULL GENERATED ALWAYS AS IDENTITY
             (START WITH 1, INCREMENT BY 1),
             username varchar(64),

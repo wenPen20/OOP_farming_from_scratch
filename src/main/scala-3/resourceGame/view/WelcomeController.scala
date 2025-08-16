@@ -11,8 +11,8 @@ import scalafx.scene.control.{Alert, ButtonType}
 @FXML
 class WelcomeController():
 
-  @FXML private var usernameField: TextField = null
-  @FXML private var passwordField: TextField = null
+  @FXML private var usernameField: TextField = _
+  @FXML private var passwordField: TextField = _
 
   // checks for null text values
   def nullChecking(x: String) = x == null || x.length == 0
