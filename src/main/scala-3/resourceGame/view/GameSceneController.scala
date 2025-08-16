@@ -120,30 +120,38 @@ class GameSceneController():
   @FXML
   def handleNextSeason(): Unit = {
 
-
+    // TODO: check for quota mode
     if (isEnoughResourceSeason(currentMoneyLabel.getText.toInt, changeMoneyLabel.getText.toInt + -currentGameData.currentQuota)
       && isEnoughResourceSeason(currentWaterLabel.getText.toInt, changeWaterLabel.getText.toInt)
       && isEnoughResourceSeason(currentFodderLabel.getText.toInt, changeFodderLabel.getText.toInt))
     then {
-      updateGameDataResources()
-      print(currentGameData.currentCrops.toString() + "\n")
-      print(currentGameData.currentAnimals.toString() + "\n")
-      print(currentGameData.currentAnimalProduce.toString() + "\n")
-      print(currentGameData.trackCurrentCrops)
-      print(currentGameData.trackCurrentAnimals)
-      print(currentGameData.money.getValue + "\n")
-    } else {
-      // TODO: calculate score
-      val rootLayoutResource: URL = getClass.getResource("/resourceGame/view/MenuRootLayout.fxml")
-      val loader = new FXMLLoader(rootLayoutResource)
-      val rootLayout = loader.load[javafx.scene.layout.BorderPane]()
-      rootPane = Option(loader.getRoot[javafx.scene.layout.BorderPane]())
-      MainApp.menuStage = new PrimaryStage():
-        title = "Farming From Scratch"
-        scene = new Scene():
-          root = rootLayout
+      if dialogBoxControl.confirmNextSeason(1) then { // Proceed to next season
 
-      MainApp.showMainMenu()
+        updateGameDataResources()
+
+        // TODO: display season summary
+
+        print(currentGameData.currentCrops.toString() + "\n")
+        print(currentGameData.currentAnimals.toString() + "\n")
+        print(currentGameData.currentAnimalProduce.toString() + "\n")
+        print(currentGameData.trackCurrentCrops)
+        print(currentGameData.trackCurrentAnimals)
+        print(currentGameData.money.getValue + "\n")
+      }
+    } else {
+      if dialogBoxControl.confirmNextSeason(2) then { // End Game
+        // TODO: calculate score
+        val rootLayoutResource: URL = getClass.getResource("/resourceGame/view/MenuRootLayout.fxml")
+        val loader = new FXMLLoader(rootLayoutResource)
+        val rootLayout = loader.load[javafx.scene.layout.BorderPane]()
+        rootPane = Option(loader.getRoot[javafx.scene.layout.BorderPane]())
+        MainApp.menuStage = new PrimaryStage():
+          title = "Farming From Scratch"
+          scene = new Scene():
+            root = rootLayout
+
+        MainApp.showMainMenu()
+      }
     }
   }
 

@@ -6,6 +6,55 @@ import scalafx.scene.control.{Alert, ButtonType}
 
 class DialogBox():
 
+  def confirmNextSeason(dialogueType: Int): Boolean = {
+
+    var headText: String = ""
+    var contText = ""
+
+    dialogueType match
+      case 1 => // enough resources
+        headText = s"Proceed to Next Season?"
+
+        // Confirmation alert
+        val alert = new Alert(Alert.AlertType.Confirmation):
+          initOwner(MainApp.stage)
+          title = "Confirm Action"
+          headerText = headText
+        // Show alert and wait for response
+        val result = alert.showAndWait()
+        result match {
+          case Some(ButtonType.OK) =>
+            alert.close()
+            true
+          case Some(ButtonType.Cancel) =>
+            alert.close()
+            false
+        }
+
+      case 2 => // not enough resources
+
+        headText = s"Not enough Money, Water, or Fodder for next season "
+        contText = s"The game will end if you proceed. Do you still wish to continue?"
+
+        // Confirmation alert
+        val alert = new Alert(Alert.AlertType.Confirmation):
+          initOwner(MainApp.stage)
+          title = "Insufficient Resources"
+          headerText = headText
+          contentText = contText
+        // Show alert and wait for response
+        val result = alert.showAndWait()
+        result match {
+          case Some(ButtonType.OK) =>
+            alert.close()
+            true
+          case Some(ButtonType.Cancel) =>
+            alert.close()
+            false
+        }
+
+  }
+
   def prerequisite(dialogueType:Int): Unit = {
 
     var headText: String = ""
