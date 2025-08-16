@@ -53,7 +53,7 @@ class MarketController():
   var mainController: GameSceneController = _ // reference to main controller
 
   // initialize return variables and current game data information
-  var returnMoney, displayMoney: Int = 0
+  var returnMoney, displayMoney, totalSoldCount, cropsStockCount, produceStockCount: Int = 0
   var cropBuffer: ArrayBuffer[Crop] = _
   var animalProduceBuffer: ArrayBuffer[Produce] = _
 
@@ -119,8 +119,10 @@ class MarketController():
 
   @FXML def handleSell(): Unit = {
     obtainSoldAmount()
-    mainController.marketReturnVal = returnMoney
-    mainController.updateResourceLabel(mainController.currentMoneyLabel, mainController.marketReturnVal)
+    mainController.marketMoneyReturnVal = returnMoney
+    totalSoldCount = cropsStockCount + produceStockCount - cropBuffer.length - animalProduceBuffer.length
+    mainController.marketItemsSoldReturnVal += totalSoldCount
+    mainController.updateResourceLabel(mainController.currentMoneyLabel, mainController.marketMoneyReturnVal)
     marketStage.foreach(_.close())
   }
 
@@ -130,6 +132,7 @@ class MarketController():
 
   def initializeMarket(currentCrops: ArrayBuffer[Crop], currentAnimalProduce: ArrayBuffer[Produce], currentSeason: String): Unit = {
 
+    // initialize variables
     cropBuffer = currentCrops
     animalProduceBuffer = currentAnimalProduce
     season = currentSeason
@@ -138,6 +141,11 @@ class MarketController():
     seasonBonusLabels.foreach(_.text <== ObjectProperty[String]("").delegate)
     setSeasonLabel()
 
+    // count number of items in cropBuffer and animalProduceBuffer to get number of items sold
+    cropsStockCount = cropBuffer.length
+    produceStockCount = animalProduceBuffer.length
+    
+    // get stock number
     val cropCounts = currentCrops.groupMapReduce(identity)(_ => 1)(_ + _) // modified from chatGPT
     val produceCounts = currentAnimalProduce.groupMapReduce(identity)(_ => 1)(_ + _) // modified from chatGPT
 
@@ -149,6 +157,7 @@ class MarketController():
     eggStockCount.text <== ObjectProperty[Int]( produceCountForClass(classOf[Egg], produceCounts) ).delegate.asString()
     milkStockCount.text <== ObjectProperty[Int]( produceCountForClass(classOf[Milk], produceCounts) ).delegate.asString()
 
+    // initialize display numbers to 0
     currentDisplayCounts.foreach(_.text <== ObjectProperty[Int](0).delegate.asString())
   }
 

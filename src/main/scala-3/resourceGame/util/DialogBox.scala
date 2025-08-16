@@ -34,7 +34,7 @@ class DialogBox():
       case 2 => // not enough resources
 
         headText = s"Not enough Money, Water, or Fodder for next season "
-        contText = s"The game will end if you proceed. Do you still wish to continue?"
+        contText = s"The game will end if you proceed, and this season's progress will not be saved. Do you still wish to continue?"
 
         // Confirmation alert
         val alert = new Alert(Alert.AlertType.Confirmation):

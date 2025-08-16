@@ -6,7 +6,7 @@ import javafx.scene.control.{ComboBox, Label}
 import javafx.scene.image.ImageView
 import resourceGame.MainApp
 import resourceGame.MainApp.rootPane
-import resourceGame.model.{Animal, AnimalPlot, Bean, BuildingPlot, Chicken, ComboBoxItem, ContainerPlot, Cow, Crop, CurrentGameData, EmptyItem, FarmPlot, Lettuce, NormalNewGameData, Plot, Tomato, Turnip, Wheat}
+import resourceGame.model.{Animal, AnimalPlot, Bean, BuildingPlot, Chicken, ComboBoxItem, ContainerPlot, Cow, Crop, CurrentGameData, EmptyItem, FarmPlot, Lettuce, NormalNewGameData, Plot, ScoreData, Tomato, Turnip, Wheat}
 import resourceGame.util.DialogBox
 import scalafx.Includes.*
 import scalafx.application.JFXApp3.PrimaryStage
@@ -128,7 +128,10 @@ class GameSceneController():
       if dialogBoxControl.confirmNextSeason(1) then { // Proceed to next season
 
         updateGameDataResources()
-
+        score.obtainGameDataScores()
+        score.calculateTotalScore()
+        currentGameData.finalScore = ObjectProperty[Int](score.totalScore)
+        print(score.toString)
         // TODO: display season summary
 
         print(currentGameData.currentCrops.toString() + "\n")
@@ -140,6 +143,8 @@ class GameSceneController():
       }
     } else {
       if dialogBoxControl.confirmNextSeason(2) then { // End Game
+
+
         // TODO: calculate score
         val rootLayoutResource: URL = getClass.getResource("/resourceGame/view/MenuRootLayout.fxml")
         val loader = new FXMLLoader(rootLayoutResource)
@@ -157,11 +162,15 @@ class GameSceneController():
 
   // Initial resources
   val newGameData = NormalNewGameData
-  var currentGameData = CurrentGameData
+  val currentGameData = CurrentGameData
+  val score = ScoreData
+  score.currentGameData = currentGameData
 
   // return values from Market and Convert interactions
-  var marketReturnVal: Int = 0
-  var convertReturnVal: Int = 0
+  var marketMoneyReturnVal: Int = 0
+  var marketItemsSoldReturnVal: Int = 0
+  var convertFodderReturnVal: Int = 0
+  var convertItemsConvertedReturnVal: Int = 0
 
   // reusable resources
   val constructionImage = new Image("resourceGame/images/Construction_Site.png") // Initial construction site image
@@ -527,6 +536,20 @@ class GameSceneController():
     // reset farm plots for the new season, and save them to "inventory" in currentGameData.currentCrops
     handleComboBoxDataPerSeason()
 
+    // calculate number of plots developed this season
+    var numberPlotsDeveloped = 0
+    currentGameData.plotData.foreach( plot =>
+      if (plot.isDeveloped) then {
+        numberPlotsDeveloped += 1
+      }
+    )
+    currentGameData.totalPlotsDeveloped = numberPlotsDeveloped
+
+    // tracks number of item sold and converted in market and convert
+    currentGameData.itemsSold += marketItemsSoldReturnVal
+    currentGameData.itemsConverted += convertItemsConvertedReturnVal
+
+    // update current resource labels with change label values
     updateResourceLabel(currentMoneyLabel, changeMoneyLabel.getText.toInt + -currentGameData.currentQuota)
     updateResourceLabel(currentWaterLabel, changeWaterLabel.getText.toInt)
     updateResourceLabel(currentFodderLabel, changeFodderLabel.getText.toInt)
@@ -545,6 +568,7 @@ class GameSceneController():
     changeWaterLabel.text <== (changeWaterLabel.getText.toInt + cropWaterChange).asString()
 //    changeFodderLabel.text <== 0.asString
 
+    // handle season information labels
     currentGameData.nextSeason()
     currentSeasonLabel.text <== currentGameData.season.delegate
     nextSeasonLabel.text <== currentGameData.getSeason(currentGameData.seasonCount + 1)
@@ -569,6 +593,7 @@ class GameSceneController():
               comboBoxItem match {
                 case crop: Crop =>
                   currentGameData.currentCrops += crop
+                  currentGameData.totalCropsHarvested += 1
                   currentGameData.trackCurrentCrops += farmPlot.id -> crop
                 case _ =>
                   None
@@ -586,8 +611,10 @@ class GameSceneController():
               comboBoxItem match {
                 case animal: Animal =>
                   currentGameData.currentAnimals += animal
+                  currentGameData.totalAnimalsMaintainedPerSeason += 1
                   currentGameData.trackCurrentAnimals += animalPlot.id -> animal
                   currentGameData.currentAnimalProduce += animal.produce
+                  currentGameData.totalAnimalProduceMade += 1
                 case _ =>
                   None
               }

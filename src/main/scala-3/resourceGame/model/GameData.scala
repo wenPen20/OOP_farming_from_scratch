@@ -12,13 +12,19 @@ abstract class GameData():
   var seasonCount: Int
   var season: StringProperty
   var seasonalWater: Int
-  var score: ObjectProperty[Int]
+  var finalScore: ObjectProperty[Int]
   var plotData: List[Plot] // stores the plot data
   var currentCrops: ArrayBuffer[Crop] // stores the crops harvested this season (planted previous season)
   var trackCurrentCrops:  mutable.Map[Int, Crop]
+  var totalCropsHarvested: Int
   var currentAnimals: ArrayBuffer[Animal] // store the animals in the pens this season (bought previous season)
   var currentAnimalProduce: ArrayBuffer[Produce] // store the produce made by animals
   var trackCurrentAnimals:  mutable.Map[Int, Animal]
+  var totalAnimalsMaintainedPerSeason: Int
+  var totalAnimalProduceMade: Int
+  var totalPlotsDeveloped: Int
+  var itemsSold: Int
+  var itemsConverted: Int
   var currentQuota: Int // stores the seasonal quota
   var quotaIncrement: Int // determines how much quota increments per season
 
@@ -29,13 +35,19 @@ abstract class GameData():
     this.seasonCount = template.seasonCount
     this.season.set(template.season.value)
     this.seasonalWater = template.seasonalWater
-    this.score.set(template.score.value)
+    this.finalScore.set(template.finalScore.value)
     this.plotData = template.plotData
     this.currentCrops = template.currentCrops.clone() // .clone() prevent referencing same contents, suggested by chatGPT
     this.trackCurrentCrops = template.trackCurrentCrops.clone() // .clone() prevent referencing same contents, suggested by chatGPT
+    this.totalCropsHarvested = template.totalCropsHarvested
     this.currentAnimals = template.currentAnimals.clone() // .clone() prevent referencing same contents, suggested by chatGPT
     this.currentAnimalProduce = template.currentAnimalProduce.clone() // .clone() prevent referencing same contents, suggested by chatGPT
     this.trackCurrentAnimals = template.trackCurrentAnimals.clone() // .clone() prevent referencing same contents, suggested by chatGPT
+    this.totalAnimalsMaintainedPerSeason = template.totalAnimalsMaintainedPerSeason
+    this.totalAnimalProduceMade = template.totalAnimalProduceMade
+    this.totalPlotsDeveloped = template.totalPlotsDeveloped
+    this.itemsSold = template.itemsSold
+    this.itemsConverted = template.itemsConverted
     this.currentQuota = template.currentQuota
     this.quotaIncrement = template.quotaIncrement
   }
@@ -60,13 +72,19 @@ object NormalNewGameData extends GameData:
   var seasonCount: Int = 0
   var season: StringProperty = StringProperty("Summer")
   var seasonalWater: Int = 50
-  var score: ObjectProperty[Int] = ObjectProperty[Int](0)
+  var finalScore: ObjectProperty[Int] = ObjectProperty[Int](0)
   var plotData: List[Plot] = _
   var currentCrops: ArrayBuffer[Crop] = new ArrayBuffer[Crop]()
   var trackCurrentCrops:  mutable.Map[Int, Crop] = mutable.Map[Int, Crop]()
+  var totalCropsHarvested: Int = 0
   var currentAnimals: ArrayBuffer[Animal] = new ArrayBuffer[Animal]()
   var currentAnimalProduce: ArrayBuffer[Produce] = new ArrayBuffer[Produce]()
   var trackCurrentAnimals:  mutable.Map[Int, Animal] = mutable.Map[Int, Animal]()
+  var totalAnimalsMaintainedPerSeason: Int = 0
+  var totalAnimalProduceMade: Int = 0
+  var totalPlotsDeveloped: Int = 0
+  var itemsSold: Int = 0
+  var itemsConverted: Int = 0
   var currentQuota: Int = 0
   var quotaIncrement: Int = 50
 
@@ -79,13 +97,19 @@ object CurrentGameData extends GameData:
   var seasonCount: Int = 0
   var season: StringProperty = StringProperty("")
   var seasonalWater: Int = 0
-  var score: ObjectProperty[Int] = ObjectProperty[Int](0)
+  var finalScore: ObjectProperty[Int] = ObjectProperty[Int](0)
   var plotData: List[Plot] = _
   var currentCrops: ArrayBuffer[Crop] = _
   var trackCurrentCrops:  mutable.Map[Int, Crop] = _
+  var totalCropsHarvested: Int = 0
   var currentAnimals: ArrayBuffer[Animal] = _
   var currentAnimalProduce: ArrayBuffer[Produce] = _
   var trackCurrentAnimals:  mutable.Map[Int, Animal] = _
+  var totalAnimalsMaintainedPerSeason: Int = 0
+  var totalAnimalProduceMade: Int = 0
+  var totalPlotsDeveloped: Int = 0
+  var itemsSold: Int = 0
+  var itemsConverted: Int = 0
   var currentQuota: Int = 0
   var quotaIncrement: Int = 0
 

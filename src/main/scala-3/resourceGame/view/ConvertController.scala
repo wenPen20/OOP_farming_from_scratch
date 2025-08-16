@@ -40,7 +40,7 @@ class ConvertController():
   var mainController: GameSceneController = _ // reference to main controller
 
   // initialize return variables and current game data information
-  var returnFodder, displayFodder: Int = 0
+  var returnFodder, displayFodder, totalConvertedCount, cropsStockCount: Int = 0
   var cropBuffer: ArrayBuffer[Crop] = _
 
   // STAGE PROPERTY
@@ -89,8 +89,10 @@ class ConvertController():
 
   @FXML def handleConvert(): Unit = {
     obtainFodderAmount()
-    mainController.convertReturnVal = returnFodder
-    mainController.updateResourceLabel(mainController.currentFodderLabel, mainController.convertReturnVal)
+    mainController.convertFodderReturnVal = returnFodder
+    totalConvertedCount = cropsStockCount - cropBuffer.length
+    mainController.convertItemsConvertedReturnVal += totalConvertedCount
+    mainController.updateResourceLabel(mainController.currentFodderLabel, mainController.convertFodderReturnVal)
     convertStage.foreach(_.close())
   }
 
@@ -99,9 +101,15 @@ class ConvertController():
   }
 
   def initializeConvert(currentCrops: ArrayBuffer[Crop]): Unit = {
+
+    // initialize variables
     cropBuffer = currentCrops
     fodderValueLabel.text <== ObjectProperty[Int](0).delegate.asString()
 
+    // count number of items in cropBuffer to get number of items converted
+    cropsStockCount = cropBuffer.length
+
+    // get stock number
     val cropCounts = currentCrops.groupMapReduce(identity)(_ => 1)(_ + _) // modified from chatGPT
 
     wheatStockCount.text <== ObjectProperty[Int](cropCountForClass(classOf[Wheat], cropCounts)).delegate.asString()
@@ -110,6 +118,7 @@ class ConvertController():
     tomatoStockCount.text <== ObjectProperty[Int](cropCountForClass(classOf[Tomato], cropCounts)).delegate.asString()
     beanStockCount.text <== ObjectProperty[Int](cropCountForClass(classOf[Bean], cropCounts)).delegate.asString()
 
+    // initialize display numbers to 0
     currentDisplayCounts.foreach(_.text <== ObjectProperty[Int](0).delegate.asString())
   }
 
