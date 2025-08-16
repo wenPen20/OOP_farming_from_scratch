@@ -5,7 +5,7 @@ import scalafx.beans.property.StringProperty
 class Score():
   var totalScore: Int = 0
   var seasonalScore: Int = 0
-  
+
   var currentMoneyScore: Int = 0
   var currentWaterScore: Int = 0
   var currentFodderScore: Int = 0
@@ -21,7 +21,7 @@ class Score():
 
   var stringPropertyScore: StringProperty = _
   var starRating: Int = -1
-  
+
   def calculateTotalScore(): Unit = {
     totalScore = (currentMoneyScore + currentWaterScore + currentFodderScore + seasonCountScore + cropsHarvestedScore
       + animalsMaintainedScore + animalProduceScore + plotsDevelopedScore + itemsSoldScore + itemsConvertedScore)
@@ -49,20 +49,20 @@ class Score():
   }
 
   def handleRating(): Unit = {
-    if totalScore < 100000 then {
-      starRating = 1
+    if totalScore > 1000000 then {
+      starRating = 5
     }
-    if totalScore < 300000 then {
-      starRating = 2
-    }
-    if totalScore < 500000 then {
-      starRating = 3
-    }
-    if totalScore < 1000000 then {
+    if totalScore > 500000 then {
       starRating = 4
     }
+    if totalScore > 300000 then {
+      starRating = 3
+    }
+    if totalScore > 100000 then {
+      starRating = 2
+    }
     else {
-      starRating = 5
+      starRating = 1
     }
   }
 
@@ -91,5 +91,5 @@ class Score():
       s"Plots Developed: $plotsDevelopedScore \n" +
       s"Items Sold: $itemsSoldScore \n" +
       s"Items Converted: $itemsConvertedScore \n"
-  
+
 end Score
