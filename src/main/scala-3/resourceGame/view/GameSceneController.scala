@@ -6,7 +6,7 @@ import javafx.scene.control.{ComboBox, Label}
 import javafx.scene.image.ImageView
 import resourceGame.MainApp
 import resourceGame.MainApp.rootPane
-import resourceGame.model.{Animal, AnimalPlot, Bean, BuildingPlot, Chicken, ComboBoxItem, ContainerPlot, Cow, Crop, CurrentGameData, EmptyItem, FarmPlot, Lettuce, NormalNewGameData, Plot, ScoreData, Tomato, Turnip, Wheat}
+import resourceGame.model.{Animal, AnimalPlot, Bean, BuildingPlot, Chicken, ComboBoxItem, ContainerPlot, Cow, Crop, CurrentGameData, EmptyItem, FarmPlot, Lettuce, NormalNewGameData, Plot, Score, Tomato, Turnip, Wheat}
 import resourceGame.util.DialogBox
 import scalafx.Includes.*
 import scalafx.application.JFXApp3.PrimaryStage
@@ -142,6 +142,7 @@ class GameSceneController():
     } else {
       if dialogBoxControl.confirmNextSeason(2) then { // End Game
         score.calculateTotalScore()
+        score.handleRating()
         MainApp.showResult(score)
       }
     }
@@ -150,8 +151,7 @@ class GameSceneController():
   // Initial resources
   val newGameData = NormalNewGameData
   val currentGameData = CurrentGameData
-  val score = ScoreData
-  score.currentGameData = currentGameData
+  var score = new Score 
 
   // return values from Market and Convert interactions
   var marketMoneyReturnVal: Int = 0
@@ -170,6 +170,7 @@ class GameSceneController():
   def initializeGameResources(): Unit = {
     // store current game data
     currentGameData.copyData(newGameData)
+    score.currentGameData = currentGameData
 
     // initialize quota label
     quotaLabel.text <== ObjectProperty[Int](currentGameData.currentQuota).delegate.asString

@@ -190,7 +190,6 @@ object MainApp extends JFXApp3:
       scene = new Scene():
         root = pane
     val controller = loader.getController[ResultController]()
-    //controller.mainController = gameSceneController
     controller.resultStage = Option(resultWindow)
     controller.initializeResult(score)
 

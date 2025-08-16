@@ -1,15 +1,20 @@
 package resourceGame.view
 
 import javafx.animation.{KeyFrame, Timeline}
-import javafx.fxml.FXML
+import javafx.fxml.{FXML, FXMLLoader}
 import javafx.scene.control.{Button, Label}
 import javafx.scene.image.ImageView
 import javafx.util.Duration
 import resourceGame.MainApp
+import resourceGame.MainApp.rootPane
 import resourceGame.model.Score
 import scalafx.Includes.*
+import scalafx.application.JFXApp3.PrimaryStage
 import scalafx.beans.property.StringProperty
+import scalafx.scene.Scene
 import scalafx.stage.Stage
+
+import java.net.URL
 
 @FXML
 class ResultController():
@@ -31,6 +36,7 @@ class ResultController():
   @FXML
   def handleReturnToMainMenu(): Unit = {
     resultStage.foreach(_.close())
+    
     MainApp.showMainMenu()
   }
 

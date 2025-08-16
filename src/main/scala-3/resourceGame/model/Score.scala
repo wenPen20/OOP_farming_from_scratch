@@ -2,52 +2,7 @@ package resourceGame.model
 
 import scalafx.beans.property.StringProperty
 
-abstract class Score():
-  var totalScore: Int
-  var seasonalScore: Int
-  var currentMoneyScore: Int
-  var currentWaterScore: Int
-  var currentFodderScore: Int
-  var seasonCountScore: Int
-  var cropsHarvestedScore: Int
-  var animalsMaintainedScore: Int
-  var animalProduceScore: Int
-  var plotsDevelopedScore: Int
-  var itemsSoldScore: Int
-  var itemsConvertedScore: Int
-
-  var stringPropertyScore: StringProperty = _
-  
-  override def toString: String = // toString for testing
-    s"Total Score: $totalScore \n" +
-    s"Seasonal Score: $seasonalScore \n" +
-    s"Current Money Score: $currentMoneyScore \n" +
-    s"Current Water Score: $currentWaterScore \n" +
-    s"Current Fodder Score: $currentFodderScore \n" +
-    s"Season Count Score: $seasonCountScore \n" +
-    s"Crops Harvested Score: $cropsHarvestedScore \n" +
-    s"Animals Maintained Score: $animalsMaintainedScore \n" +
-    s"Animal Produce Score: $animalProduceScore \n" +
-    s"Plots Developed Score: $plotsDevelopedScore \n" +
-    s"Items Sold Score: $itemsSoldScore \n" +
-    s"Items Converted Score: $itemsConvertedScore \n"
-
-  def toResultString(): String = // String needed in results screen
-    s"Money: $currentMoneyScore \n" +
-    s"Water: $currentWaterScore \n" +
-    s"Fodder: $currentFodderScore \n" +
-    s"Seasons Passed: $seasonCountScore \n" +
-    s"Crops Harvested: $cropsHarvestedScore \n" +
-    s"Animals Maintained: $animalsMaintainedScore \n" +
-    s"Animal Produce Made: $animalProduceScore \n" +
-    s"Plots Developed: $plotsDevelopedScore \n" +
-    s"Items Sold: $itemsSoldScore \n" +
-    s"Items Converted: $itemsConvertedScore \n"
-
-
-end Score
-
-object ScoreData extends Score:
+class Score():
   var totalScore: Int = 0
   var seasonalScore: Int = 0
   var currentMoneyScore: Int = 0
@@ -63,6 +18,9 @@ object ScoreData extends Score:
 
   var currentGameData: GameData = _ // keep a reference of currentGameData in Score
 
+  var stringPropertyScore: StringProperty = _
+  var starRating: Int = -1
+  
   def calculateTotalScore(): Unit = {
     totalScore = (currentMoneyScore + currentWaterScore + currentFodderScore + seasonCountScore + cropsHarvestedScore
       + animalsMaintainedScore + animalProduceScore + plotsDevelopedScore + itemsSoldScore + itemsConvertedScore)
@@ -80,17 +38,57 @@ object ScoreData extends Score:
     itemsSoldScore += currentGameData.itemsSold * 200
     itemsConvertedScore += currentGameData.itemsConverted * 200
   }
-  
+
   def obtainSeasonalScore(): Unit = {
     seasonalScore = (currentGameData.money.value * 10) + (currentGameData.water.value * 10) + (currentGameData.fodder.value * 10)
       + (currentGameData.seasonCount * 1000) + (currentGameData.totalCropsHarvested * 500) + (currentGameData.totalAnimalsMaintainedPerSeason * 200)
       + (currentGameData.totalAnimalProduceMade * 500) + (currentGameData.totalPlotsDeveloped * 1200) + (currentGameData.itemsSold * 200)
       + (currentGameData.itemsConverted * 200)
-    
+
   }
 
   def handleRating(): Unit = {
-
+    if totalScore < 100000 then {
+      starRating = 1
+    }
+    if totalScore < 300000 then {
+      starRating = 2
+    }
+    if totalScore < 500000 then {
+      starRating = 3
+    }
+    if totalScore < 1000000 then {
+      starRating = 4
+    }
+    else {
+      starRating = 5
+    }
   }
 
-end ScoreData
+  override def toString: String = // toString for testing
+    s"Total Score: $totalScore \n" +
+      s"Seasonal Score: $seasonalScore \n" +
+      s"Current Money Score: $currentMoneyScore \n" +
+      s"Current Water Score: $currentWaterScore \n" +
+      s"Current Fodder Score: $currentFodderScore \n" +
+      s"Season Count Score: $seasonCountScore \n" +
+      s"Crops Harvested Score: $cropsHarvestedScore \n" +
+      s"Animals Maintained Score: $animalsMaintainedScore \n" +
+      s"Animal Produce Score: $animalProduceScore \n" +
+      s"Plots Developed Score: $plotsDevelopedScore \n" +
+      s"Items Sold Score: $itemsSoldScore \n" +
+      s"Items Converted Score: $itemsConvertedScore \n"
+
+  def toResultString(): String = // String needed in results screen
+    s"Money: $currentMoneyScore \n" +
+      s"Water: $currentWaterScore \n" +
+      s"Fodder: $currentFodderScore \n" +
+      s"Seasons Passed: $seasonCountScore \n" +
+      s"Crops Harvested: $cropsHarvestedScore \n" +
+      s"Animals Maintained: $animalsMaintainedScore \n" +
+      s"Animal Produce Made: $animalProduceScore \n" +
+      s"Plots Developed: $plotsDevelopedScore \n" +
+      s"Items Sold: $itemsSoldScore \n" +
+      s"Items Converted: $itemsConvertedScore \n"
+  
+end Score
