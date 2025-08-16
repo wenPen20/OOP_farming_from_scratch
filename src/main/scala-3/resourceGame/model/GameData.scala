@@ -19,7 +19,7 @@ abstract class GameData():
   var currentAnimals: ArrayBuffer[Animal] // store the animals in the pens this season (bought previous season)
   var currentAnimalProduce: ArrayBuffer[Produce] // store the produce made by animals
   var trackCurrentAnimals:  mutable.Map[Int, Animal]
-  var quota: List[Int] // stores the seasonal quota
+  var quota: Int // stores the seasonal quota
 
   def copyData(template: GameData): Unit = {
     this.money.set(template.money.value)
@@ -65,7 +65,7 @@ object NormalNewGameData extends GameData:
   var currentAnimals: ArrayBuffer[Animal] = new ArrayBuffer[Animal]()
   var currentAnimalProduce: ArrayBuffer[Produce] = new ArrayBuffer[Produce]()
   var trackCurrentAnimals:  mutable.Map[Int, Animal] = mutable.Map[Int, Animal]()
-  var quota: List[Int] = List[Int](0, 500, 1000, 1500)
+  var quota: Int = 0
 
 end NormalNewGameData
 
@@ -83,7 +83,7 @@ object CurrentGameData extends GameData:
   var currentAnimals: ArrayBuffer[Animal] = _
   var currentAnimalProduce: ArrayBuffer[Produce] = _
   var trackCurrentAnimals:  mutable.Map[Int, Animal] = _
-  var quota: List[Int] = _
+  var quota: Int = _
 
 end CurrentGameData
 

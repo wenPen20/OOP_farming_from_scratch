@@ -8,44 +8,50 @@ import scala.util.Random
 
 abstract class Forecast():
   val name: String
-  val description: String
+  val modifiers: String
   val forecastWeight: Int
 
 end Forecast
 
-object Normal extends Forecast:
+object NormalForecast extends Forecast:
   val name: String = "Normal Forecast"
-  val description: String = "A normal season, good harvests all-around!"
-  val forecastWeight: Int = 8
+  val modifiers: String = "No modifiers"
+  val forecastWeight: Int = 10
 
-end Normal
+end NormalForecast
 
-object Drought extends Forecast:
+object DroughtForecast extends Forecast:
   val name: String = "Drought Forecast"
-  val description: String = "The land is dry and there had been no rain in months, water supply this season is 0."
+  val modifiers: String = "No water supply"
   val forecastWeight: Int = 1
 
-end Drought
+end DroughtForecast
 
-object Monsoon extends Forecast:
+object MonsoonForecast extends Forecast:
   val name: String = "Monsoon Forecast"
-  val description: String = "It is currently raining heavily! Water supply is now doubled this season."
+  val modifiers: String = "Water supply gain doubled"
   val forecastWeight: Int = 2
 
-end Monsoon
+end MonsoonForecast
 
 object ForecastRandomizer:
-  val forecasts = List[Forecast](Normal, Drought, Monsoon)
-  var filteredForecasts = ArrayBuffer[Forecast](Normal, Drought, Monsoon)
-  var controller: GameSceneController = _
-  var currentGameData: GameData = _
-  var currentForecast: Forecast = Normal
+  val forecasts = List[Forecast](NormalForecast, DroughtForecast, MonsoonForecast)
+  var filteredForecasts = ArrayBuffer[Forecast](NormalForecast, DroughtForecast, MonsoonForecast)
+  var currentForecast: Forecast = NormalForecast
+  var nextForecast: Forecast = _
 
   val forecastWeights: Map[Forecast, Int] = Map(
-    Normal -> Normal.forecastWeight, // Normal has a weight of 8
-    Drought -> Drought.forecastWeight, // Drought has a weight of 1
-    Monsoon -> Monsoon.forecastWeight // Monsoon has a weight of 2
+    NormalForecast -> NormalForecast.forecastWeight, // Normal has a weight of 8
+    DroughtForecast -> DroughtForecast.forecastWeight, // Drought has a weight of 1
+    MonsoonForecast -> MonsoonForecast.forecastWeight // Monsoon has a weight of 2
   )
+
+  // Randomly pick a forecast based on the filtered weights
+  def randomForecast(): Forecast = {
+    val cumulativeWeights = weightedForecasts(filteredForecasts)
+    val randomIndex = Random.nextInt(cumulativeWeights.length)
+    cumulativeWeights(randomIndex)
+  }
 
   // Create a list of forecasts with their weighted occurrences, modified from chatGPT
   def weightedForecasts(forecasts: ArrayBuffer[Forecast]): List[Forecast] = {
@@ -56,30 +62,23 @@ object ForecastRandomizer:
     cumulativeWeights.filter(forecasts.contains)
   }
 
-  // Randomly pick a forecast based on the filtered weights
-  def randomForecast(): Forecast = {
-    val cumulativeWeights = weightedForecasts(filteredForecasts)
-    val randomIndex = Random.nextInt(cumulativeWeights.length)
-    cumulativeWeights(randomIndex)
-  }
-
-  def filterForecast(forecast: Forecast, previousForecast: Forecast): Unit = {
+  def filterForecast(previousForecast: Forecast): Unit = {
     if isNormal(previousForecast) then {
       filteredForecasts ++= forecasts
     } else {
       filteredForecasts ++= forecasts.filter {
-        case previousForecast => false
-        case _ => true
+        previousForecast => false
       }
     }
   }
 
   def isNormal(forecast: Forecast): Boolean = {
     forecast match {
-      case Normal => true
+      case NormalForecast => true
       case _ => false
     }
   }
+
 end ForecastRandomizer
 
   

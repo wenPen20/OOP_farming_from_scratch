@@ -8,7 +8,7 @@ import resourceGame.MainApp
 import resourceGame.model.{Animal, AnimalPlot, Bean, BuildingPlot, Chicken, ComboBoxItem, ContainerPlot, Cow, Crop, CurrentGameData, EmptyItem, FarmPlot, ForecastRandomizer, Lettuce, NormalNewGameData, Plot, Tomato, Turnip, Wheat}
 import resourceGame.util.DialogBox
 import scalafx.Includes.*
-import scalafx.beans.property.{ObjectProperty, StringProperty}
+import scalafx.beans.property.ObjectProperty
 import scalafx.collections.ObservableBuffer
 import scalafx.scene.control.{Alert, ButtonType}
 import scalafx.scene.image.Image
@@ -114,7 +114,7 @@ class GameSceneController():
 
   @FXML
   def handleNextSeason(): Unit = {
-//    TODO: update game data, store harvested crops, calculate score, reset farm plot comboBox, generate income, display new season
+//    TODO: calculate score, handle some quota
     if (isEnoughResource(0, changeMoneyLabel.getText.toInt, currentMoneyLabel)
       && isEnoughResource(0, changeWaterLabel.getText.toInt, currentWaterLabel)
       && isEnoughResource(0, changeFodderLabel.getText.toInt, currentFodderLabel)) then {
@@ -127,12 +127,6 @@ class GameSceneController():
       print(currentGameData.trackCurrentAnimals)
       print(currentGameData.money.getValue + "\n")
     }
-  }
-
-  @FXML
-  def handleEndGame(): Unit = {
-
-    // SHOW MODAL
   }
 
   // Initial resources

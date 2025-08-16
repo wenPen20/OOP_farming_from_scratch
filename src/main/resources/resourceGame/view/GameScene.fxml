@@ -77,10 +77,9 @@
                   <Label fx:id="nextSeasonLabel" layoutX="164.0" layoutY="125.0" text="Next Season" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
                </children>
             </GridPane>
-            <Button layoutX="735.0" layoutY="436.0" onAction="#handleMarket" text="_Market" GridPane.columnIndex="5" GridPane.halignment="CENTER" GridPane.valignment="TOP" />
-            <Button layoutX="209.0" layoutY="376.0" onAction="#handleNextSeason" text="_Next Season" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.valignment="TOP" />
-            <Button onAction="#handleForecast" text="_Forecast" GridPane.columnIndex="5" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
-            <Button layoutX="897.0" layoutY="68.0" onAction="#handleConvert" text="_Convert" GridPane.columnIndex="4" GridPane.halignment="CENTER" />
+            <Button layoutX="735.0" layoutY="436.0" onAction="#handleMarket" text="_Market" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
+            <Button layoutX="209.0" layoutY="376.0" onAction="#handleNextSeason" text="_Next Season" GridPane.columnIndex="5" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
+            <Button layoutX="897.0" layoutY="68.0" onAction="#handleConvert" text="_Convert" GridPane.columnIndex="4" GridPane.columnSpan="2" GridPane.halignment="CENTER" />
             <ImageView fx:id="farmHouseImageView" fitHeight="78.0" fitWidth="90.0" onMouseClicked="#handleClickFarm" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
             <Label text="Farm House" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="TOP" />
             <ImageView fx:id="waterTankImageView" fitHeight="78.0" fitWidth="90.0" layoutX="190.0" layoutY="134.0" onMouseClicked="#handleClickWater" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
