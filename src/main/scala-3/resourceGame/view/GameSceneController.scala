@@ -34,7 +34,8 @@ class GameSceneController():
   @FXML var changeWaterLabel: Label = _ //change label number 2
   @FXML var changeFodderLabel: Label = _ //change label number 3
 
-  // information labels
+  // quota labels
+  @FXML var quotaChangingLabel: Label = _
   @FXML var quotaLabel: Label = _
 
   // imageView variables
@@ -142,8 +143,13 @@ class GameSceneController():
 //        print(currentGameData.money.getValue + "\n")
       }
     } else {
-      if dialogBoxControl.confirmNextSeason(2) then { // End Game
-        MainApp.showResult(score)
+      if gameMode == 1 then {
+        if dialogBoxControl.confirmNextSeason(2) then { // end game free play
+          MainApp.showResult(score, 1)
+      } else if gameMode == 2 then {
+          dialogBoxControl.confirmNextSeason(2)
+          MainApp.showResult(score, 2)
+        }
       }
     }
   }
@@ -153,13 +159,16 @@ class GameSceneController():
   val currentGameData = CurrentGameData
   var score = new Score 
 
-  // return values from Market and Convert interactions
+  // Game Mode variable
+  var gameMode: Int = _
+
+  // Return values from Market and Convert interactions
   var marketMoneyReturnVal: Int = 0
   var marketItemsSoldReturnVal: Int = 0
   var convertFodderReturnVal: Int = 0
   var convertItemsConvertedReturnVal: Int = 0
 
-  // reusable resources
+  // Reusable resources
   val constructionImage = new Image("resourceGame/images/Construction_Site.png") // Initial construction site image
   val dialogBoxControl = DialogBoxControl // initialize dialog control
 
@@ -172,8 +181,14 @@ class GameSceneController():
     currentGameData.copyData(newGameData)
     score.currentGameData = currentGameData
 
-    // initialize quota label
-    quotaLabel.text <== ObjectProperty[Int](currentGameData.currentQuota).delegate.asString
+    // prepare game mode
+    if gameMode == 1 then { // free play
+      quotaLabel.visible = false
+      quotaChangingLabel.visible = false
+    } else if gameMode == 2 then { // quota
+      // initialize quota label
+      quotaChangingLabel.text <== ObjectProperty[Int](currentGameData.currentQuota).delegate.asString
+    }
 
     // initialize current resource labels
     currentMoneyLabel.text <== currentGameData.money.delegate.asString
@@ -538,7 +553,11 @@ class GameSceneController():
     currentGameData.itemsConverted += convertItemsConvertedReturnVal
 
     // update current resource labels with change label values
-    updateResourceLabel(currentMoneyLabel, changeMoneyLabel.getText.toInt + -currentGameData.currentQuota)
+    if gameMode == 1 then {
+      updateResourceLabel(currentMoneyLabel, changeMoneyLabel.getText.toInt)
+    } else if gameMode == 2 then {
+      updateResourceLabel(currentMoneyLabel, changeMoneyLabel.getText.toInt + -currentGameData.currentQuota)
+    }
     updateResourceLabel(currentWaterLabel, changeWaterLabel.getText.toInt)
     updateResourceLabel(currentFodderLabel, changeFodderLabel.getText.toInt)
 
@@ -547,9 +566,11 @@ class GameSceneController():
     currentGameData.water = ObjectProperty[Int](currentWaterLabel.getText.toInt)
     currentGameData.fodder = ObjectProperty[Int](currentFodderLabel.getText.toInt)
 
-    // update quota label
-    currentGameData.currentQuota += currentGameData.quotaIncrement
-    quotaLabel.text <== ObjectProperty[Int](currentGameData.currentQuota).delegate.asString()
+    // update quota label in normal game mode
+    if gameMode == 2 then{
+      currentGameData.currentQuota += currentGameData.quotaIncrement
+      quotaChangingLabel.text <== ObjectProperty[Int](currentGameData.currentQuota).delegate.asString()
+    }
 
     changeMoneyLabel.text <== 0.asString
     val cropWaterChange: Int = currentGameData.trackCurrentCrops.values.map(_.waterCost).sum

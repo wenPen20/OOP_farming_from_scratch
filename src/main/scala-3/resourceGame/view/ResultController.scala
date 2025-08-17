@@ -33,20 +33,24 @@ class ResultController():
 
   @FXML var scoreDetailsLabel: Label = _
   @FXML var totalScoreLabel: Label = _
+  @FXML var disclaimerLabel: Label = _
 
   @FXML
   def handleReturnToMainMenu(): Unit = {
     // return to Main Menu
     resultStage.foreach(_.close())
-    MainApp.currentPlayer.updatePlayerData(playerTotalScore)
+    if gameModeValue == 2 then {
+      MainApp.currentPlayer.updatePlayerData(playerTotalScore)
+    }
     MainApp.showMainMenu()
   }
 
   // initiate list for easier group access
   lazy val starList: List[ImageView] = List(star1, star2, star3, star4, star5)
 
-  // store score integer
-  var playerTotalScore: Int = 0
+  // store variables for return
+  var playerTotalScore: Int = _
+  var gameModeValue: Int = _
 
   // STAGE PROPERTY
   var resultStage: Option[Stage] = None
@@ -61,8 +65,10 @@ class ResultController():
     score.stringPropertyScore = StringProperty(score.toResultString())
     totalScoreLabel.text <== StringProperty("").delegate
 
-    playerTotalScore = score.totalScore
-    
+    if gameModeValue == 1 then {
+      disclaimerLabel.visible = true
+    }
+
     score.starRating match { // assign star images based on score rating
       case 1 =>
         val goldStars = starList.take(1)

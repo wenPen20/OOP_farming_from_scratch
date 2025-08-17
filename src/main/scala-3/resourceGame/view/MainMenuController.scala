@@ -18,7 +18,7 @@ class MainMenuController():
   @FXML
   def handleNewGame(action: ActionEvent): Unit = {
     // Start new game
-    MainApp.showGameScene()
+    MainApp.showGameModeSelect()
   }
 
   @FXML

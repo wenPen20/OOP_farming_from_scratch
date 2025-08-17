@@ -110,8 +110,8 @@
             <ComboBox fx:id="animalPen2ComboBox" layoutX="10.0" layoutY="68.0" prefWidth="150.0" visible="false" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="BOTTOM" />
             <ImageView fx:id="animalPen2ImageView" fitHeight="78.0" fitWidth="90.0" layoutX="460.0" layoutY="459.0" onMouseClicked="#handleClickAnimalPen2" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
             <Label layoutX="610.0" layoutY="380.0" text="Animal Pen" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="TOP" />
-            <Label text="Quota" GridPane.columnIndex="2" GridPane.halignment="CENTER" />
-            <Label fx:id="quotaLabel" layoutX="384.0" layoutY="72.0" text="Quota Label" GridPane.columnIndex="3" GridPane.halignment="LEFT" />
+            <Label fx:id="quotaLabel" text="Quota" GridPane.columnIndex="2" GridPane.halignment="CENTER" />
+            <Label fx:id="quotaChangingLabel" layoutX="384.0" layoutY="72.0" text="Quota Label" GridPane.columnIndex="3" GridPane.halignment="LEFT" />
          </children>
       </GridPane>
    </children>

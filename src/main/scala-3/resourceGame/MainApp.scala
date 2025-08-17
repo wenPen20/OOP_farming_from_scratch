@@ -3,7 +3,7 @@ package resourceGame
 import javafx.fxml.FXMLLoader
 import resourceGame.model.{Crop, Player, Produce, Score}
 import resourceGame.util.Database
-import resourceGame.view.{AboutController, ConvertController, GameSceneController, GameSceneRootLayoutController, GameSettingsController, HowToPlayController, LeaderboardController, MainMenuController, MarketController, RegisterController, ResultController}
+import resourceGame.view.{AboutController, ConvertController, GameModeSelectController, GameSceneController, GameSceneRootLayoutController, GameSettingsController, HowToPlayController, LeaderboardController, MainMenuController, MarketController, RegisterController, ResultController}
 
 import scala.collection.mutable.ArrayBuffer
 import scalafx.application.JFXApp3
@@ -100,7 +100,7 @@ object MainApp extends JFXApp3:
 
   end showMainMenu
 
-  def showGameScene(): Unit =
+  def showGameScene(gameModeNumber: Int): Unit =
     // show home window in the root pane
     val gameSceneRootLayout = getClass.getResource("/resourceGame/view/GameSceneRootLayout.fxml")
     val rootLoader = new FXMLLoader(gameSceneRootLayout)
@@ -118,6 +118,7 @@ object MainApp extends JFXApp3:
     val pane = loader.load[javafx.scene.layout.AnchorPane]()
     rootPane.foreach(_.setCenter(pane))
     gameSceneController = loader.getController[GameSceneController]
+    gameSceneController.gameMode = gameModeNumber
     gameSceneController.initializeGameResources()
     
   end showGameScene
@@ -187,6 +188,24 @@ object MainApp extends JFXApp3:
 
   end showAbout
 
+  def showGameModeSelect(): Unit =
+    val gameModeSelectPage = getClass.getResource("/resourceGame/view/GameModeSelect.fxml")
+    val loader = new FXMLLoader(gameModeSelectPage)
+    loader.load
+    val pane = loader.getRoot[javafx.scene.layout.AnchorPane]()
+    val gameModeSelectWindow = new Stage():
+      initOwner(stage)
+      initModality(ApplicationModal)
+      initStyle(Undecorated) // disables minimize, maximize and close button bars.
+      title = "Select Game Mode"
+      scene = new Scene():
+        root = pane
+    val controller = loader.getController[GameModeSelectController]()
+    controller.gameModeSelectStage = Option(gameModeSelectWindow)
+    gameModeSelectWindow.showAndWait()
+
+  end showGameModeSelect
+  
   def showMarket(currentCrops: ArrayBuffer[Crop], currentAnimalProduce: ArrayBuffer[Produce], currentSeason: String): Unit =
     val marketPage = getClass.getResource("/resourceGame/view/Market.fxml")
     val loader = new FXMLLoader(marketPage)
@@ -229,7 +248,7 @@ object MainApp extends JFXApp3:
 
   end showConvert
 
-  def showResult(score: Score): Unit =
+  def showResult(score: Score, gameModeNumber: Int): Unit =
     val resultPage = getClass.getResource("/resourceGame/view/Result.fxml")
     val loader = new FXMLLoader(resultPage)
     loader.load
@@ -243,6 +262,7 @@ object MainApp extends JFXApp3:
         root = pane
     val controller = loader.getController[ResultController]()
     controller.resultStage = Option(resultWindow)
+    controller.gameModeValue = gameModeNumber
     controller.initializeResult(score)
 
     resultWindow.showAndWait()
