@@ -2,12 +2,18 @@ package resourceGame.view
 
 import javafx.event.ActionEvent
 import javafx.fxml.FXML
+import javafx.scene.control.Label
 import resourceGame.MainApp
+import scalafx.Includes.*
+import scalafx.beans.property.StringProperty
 import scalafx.scene.control.{Alert, ButtonType}
 import scalafx.stage.Stage
 
 @FXML
 class MainMenuController():
+
+  // MODEL PROPERTY
+  @FXML var usernameLabel: Label = _
 
   // STAGE PROPERTY
   var mainMenuStage: Option[Stage] = None
@@ -48,9 +54,13 @@ class MainMenuController():
 
     result match {
       case Some(ButtonType.OK) =>
+        MainApp.currentPlayer = null
         MainApp.showWelcome() // return to Welcome window
       case Some(ButtonType.Cancel) =>
         alert.close() // close alert
     }
   }
 
+  def initializeMainMenu(): Unit = {
+    usernameLabel.text <== StringProperty("     username: " + MainApp.currentPlayer.username.getValue).delegate
+  }

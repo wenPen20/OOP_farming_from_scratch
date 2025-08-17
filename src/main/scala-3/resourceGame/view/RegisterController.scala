@@ -7,6 +7,7 @@ import resourceGame.model.Player
 import resourceGame.util.{DialogBoxControl, ValidationCheckControl}
 import scalafx.stage.Stage
 import scalafx.Includes.*
+import scalafx.beans.property.ObjectProperty
 import scalafx.scene.control.Alert
 
 @FXML
@@ -55,8 +56,8 @@ class RegisterController():
       Left(4)
     } else {
       val player = new Player(username, password)
-      print(player.username.value + " " + player.password.value)
-//      player.save()
+      player.highestScore = ObjectProperty[Int](0)
+      player.save()
       Right(player)
     }
   }
