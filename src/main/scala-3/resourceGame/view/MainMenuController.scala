@@ -15,13 +15,9 @@ class MainMenuController():
   // MODEL PROPERTY
   @FXML var usernameLabel: Label = _
 
-  // STAGE PROPERTY
-  var mainMenuStage: Option[Stage] = None
-
   // RETURN PROPERTIES
   @FXML
   def handleNewGame(action: ActionEvent): Unit = {
-    mainMenuStage.foreach(_.close())
     MainApp.showGameScene()
   }
 

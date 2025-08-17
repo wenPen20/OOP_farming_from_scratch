@@ -42,9 +42,8 @@ class RegisterController():
   var registerStage: Option[Stage] = None
 
   // RETURN PROPERTY
-
-  // checks for null text values
-
+  
+  // register fields checking
   def registerPlayer(username: String, password: String): Either[Int, Player] = {
     if (ValidationCheckControl.nullChecking(username) || ValidationCheckControl.nullChecking(password)) {
       Left(1)

@@ -78,18 +78,15 @@ object MainApp extends JFXApp3:
   // show home window in the root pane
   def showMainMenu(): Unit =
 
-    if menuStage.isEmpty then {
-      val rootLayoutResource: URL = getClass.getResource("/resourceGame/view/MenuRootLayout.fxml")
-      val loader = new FXMLLoader(rootLayoutResource)
-      val rootLayout = loader.load[javafx.scene.layout.BorderPane]()
-      rootPane = Option(loader.getRoot[javafx.scene.layout.BorderPane]()) //initialize
-
-      menuStage = Some( new PrimaryStage():
-        title = "Farming From Scratch"
-        scene = new Scene():
-          root = rootLayout
-        )
-    }
+    val rootLayoutResource: URL = getClass.getResource("/resourceGame/view/MenuRootLayout.fxml")
+    val loader = new FXMLLoader(rootLayoutResource)
+    val rootLayout = loader.load[javafx.scene.layout.BorderPane]()
+    rootPane = Option(loader.getRoot[javafx.scene.layout.BorderPane]()) //initialize
+    menuStage = Some( new PrimaryStage():
+      title = "Farming From Scratch"
+      scene = new Scene():
+        root = rootLayout
+      )
 
     val mainMenuPage = getClass.getResource("/resourceGame/view/MainMenu.fxml")
     val menuLoader = new FXMLLoader(mainMenuPage)
@@ -105,14 +102,13 @@ object MainApp extends JFXApp3:
     val gameSceneRootLayout = getClass.getResource("/resourceGame/view/GameSceneRootLayout.fxml")
     val rootLoader = new FXMLLoader(gameSceneRootLayout)
     val rootLayout = rootLoader.load[javafx.scene.layout.BorderPane]()
-    rootPane = Option(rootLoader.getRoot[javafx.scene.layout.BorderPane]())
+    rootPane = Option(rootLoader.getRoot[javafx.scene.layout.BorderPane]()) //initialize
     gameSceneStage = Some( new PrimaryStage():
       title = "Farming From Scratch"
       scene = new Scene():
         root = rootLayout
       )
     val rootController = rootLoader.getController[GameSceneRootLayoutController]
-    
 
     val gameScenePage = getClass.getResource("/resourceGame/view/GameScene.fxml")
     val loader = new FXMLLoader(gameScenePage)
