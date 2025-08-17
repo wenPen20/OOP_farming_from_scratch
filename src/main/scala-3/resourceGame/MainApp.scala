@@ -24,7 +24,6 @@ object MainApp extends JFXApp3:
   var currentPlayer: Player = _
 
   val playerData = new ObservableBuffer[Player]()
-  playerData ++= Player.getAllPlayers
 
   // setup stage variables
   var rootPane: Option[javafx.scene.layout.BorderPane] = None
@@ -142,6 +141,8 @@ object MainApp extends JFXApp3:
   end showGameSettings
 
   def showLeaderboard(): Unit = {
+    playerData.clear()
+    playerData ++= Player.getAllPlayers
     val leaderboardPage = getClass.getResource("/resourceGame/view/Leaderboard.fxml")
     val leaderboardLoader = new FXMLLoader(leaderboardPage)
     val pane = leaderboardLoader.load[javafx.scene.layout.AnchorPane]()

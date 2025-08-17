@@ -127,11 +127,13 @@ class GameSceneController():
     then {
       if dialogBoxControl.confirmNextSeason(1) then { // Proceed to next season
 
-        updateGameDataResources()
+        updateGameDataResources() // update all relevant data for next season
 
-        print(score.toString)
+
         // TODO: display season summary
 
+//        print statements for error checking
+//        print(score.toString)
 //        print(currentGameData.currentCrops.toString() + "\n")
 //        print(currentGameData.currentAnimals.toString() + "\n")
 //        print(currentGameData.currentAnimalProduce.toString() + "\n")

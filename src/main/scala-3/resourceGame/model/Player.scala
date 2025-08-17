@@ -13,6 +13,13 @@ class Player (_username: String, _password: String) extends Database:
   var password = new StringProperty(_password)
   var highestScore = new ObjectProperty[Int]()
 
+  def updatePlayerData(score: Int): Unit = {
+    if (this.highestScore.value < score) then {
+      this.highestScore.value = score
+    }
+    this.save()
+  }
+
   def save(): Try[Int] =
     if (!(isExist)) then
       Try(DB autoCommit { implicit session =>

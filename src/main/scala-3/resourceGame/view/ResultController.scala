@@ -38,10 +38,15 @@ class ResultController():
   def handleReturnToMainMenu(): Unit = {
     // return to Main Menu
     resultStage.foreach(_.close())
+    MainApp.currentPlayer.updatePlayerData(playerTotalScore)
     MainApp.showMainMenu()
   }
 
+  // initiate list for easier group access
   lazy val starList: List[ImageView] = List(star1, star2, star3, star4, star5)
+
+  // store score integer
+  var playerTotalScore: Int = 0
 
   // STAGE PROPERTY
   var resultStage: Option[Stage] = None
@@ -56,7 +61,8 @@ class ResultController():
     score.stringPropertyScore = StringProperty(score.toResultString())
     totalScoreLabel.text <== StringProperty("").delegate
 
-    print(score.starRating)
+    playerTotalScore = score.totalScore
+    
     score.starRating match { // assign star images based on score rating
       case 1 =>
         val goldStars = starList.take(1)
