@@ -1,7 +1,6 @@
 package resourceGame.view
 
 import javafx.fxml.FXML
-import scalafx.Includes.*
 import resourceGame.MainApp
 
 

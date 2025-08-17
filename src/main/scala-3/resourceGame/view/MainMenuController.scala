@@ -7,7 +7,6 @@ import resourceGame.MainApp
 import scalafx.Includes.*
 import scalafx.beans.property.StringProperty
 import scalafx.scene.control.{Alert, ButtonType}
-import scalafx.stage.Stage
 
 @FXML
 class MainMenuController():

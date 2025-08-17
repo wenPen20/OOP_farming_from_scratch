@@ -1,11 +1,7 @@
 package resourceGame.view
 
-import javafx.fxml.{FXML, FXMLLoader}
+import javafx.fxml.FXML
 import resourceGame.MainApp
-import resourceGame.MainApp.{getClass, menuStage, rootPane}
-import scalafx.application.JFXApp3.PrimaryStage
-import scalafx.Includes.*
-import scalafx.scene.Scene
 import scalafx.scene.control.{Alert, ButtonType}
 import scalafx.stage.Stage
 
