@@ -3,7 +3,7 @@ package resourceGame
 import javafx.fxml.FXMLLoader
 import resourceGame.model.{Crop, Player, Produce, Score}
 import resourceGame.util.Database
-import resourceGame.view.{AboutController, ConvertController, GameSceneController, GameSceneRootLayoutController, GameSettingsController, LeaderboardController, MainMenuController, MarketController, RegisterController, ResultController}
+import resourceGame.view.{AboutController, ConvertController, GameSceneController, GameSceneRootLayoutController, GameSettingsController, HowToPlayController, LeaderboardController, MainMenuController, MarketController, RegisterController, ResultController}
 
 import scala.collection.mutable.ArrayBuffer
 import scalafx.application.JFXApp3
@@ -11,7 +11,7 @@ import scalafx.application.JFXApp3.PrimaryStage
 import scalafx.scene.Scene
 import scalafx.Includes.*
 import scalafx.collections.ObservableBuffer
-import scalafx.stage.Modality.ApplicationModal
+import scalafx.stage.Modality.{ApplicationModal, WindowModal}
 import scalafx.stage.StageStyle.Undecorated
 import scalafx.stage.{Stage, StageStyle}
 
@@ -151,6 +151,22 @@ object MainApp extends JFXApp3:
   }
 
   end showLeaderboard
+
+  def showHowToPlay(): Unit = {
+    val howToPlayPage = getClass.getResource("/resourceGame/view/HowToPlay.fxml")
+    val loader = new FXMLLoader(howToPlayPage)
+    loader.load
+    val pane = loader.getRoot[javafx.scene.layout.AnchorPane]()
+    val howToPlayWindow = new Stage():
+      initOwner(stage)
+      initModality(WindowModal)
+      initStyle(Undecorated) // disables minimize, maximize and close button bars.
+      title = "Main Menu"
+      scene = new Scene():
+        root = pane
+    val controller = loader.getController[HowToPlayController]()
+    howToPlayWindow.showAndWait()
+  }
 
   def showAbout(): Unit =
     val aboutPage = getClass.getResource("/resourceGame/view/About.fxml")

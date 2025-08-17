@@ -14,6 +14,7 @@ class GameSceneRootLayoutController():
   }
 
   @FXML
-  def handleHowToPlay(): Unit =
-    ???
-
+  def handleHowToPlay(): Unit = {
+    // show how to play page when selected
+    MainApp.showHowToPlay()
+  }

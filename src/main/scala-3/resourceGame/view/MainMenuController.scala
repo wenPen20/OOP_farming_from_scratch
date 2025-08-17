@@ -17,12 +17,14 @@ class MainMenuController():
   // RETURN PROPERTIES
   @FXML
   def handleNewGame(action: ActionEvent): Unit = {
+    // Start new game
     MainApp.showGameScene()
   }
 
   @FXML
   def handleHowToPlay(action: ActionEvent): Unit = {
-    ???
+    // Show how to play page
+    MainApp.showHowToPlay()
   }
 
   @FXML
