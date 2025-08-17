@@ -3,7 +3,7 @@ package resourceGame
 import javafx.fxml.FXMLLoader
 import resourceGame.model.{Crop, Player, Produce, Score}
 import resourceGame.util.Database
-import resourceGame.view.{AboutController, ConvertController, GameModeSelectController, GameSceneController, GameSceneRootLayoutController, GameSettingsController, HowToPlayController, LeaderboardController, MainMenuController, MarketController, RegisterController, ResultController}
+import resourceGame.view.{AboutController, ConvertController, GameModeSelectController, GameSceneController, GameSceneRootLayoutController, GameSettingsController, HowToPlayController, LeaderboardController, MainMenuController, MarketController, RegisterController, ResultController, SeasonSummaryController}
 
 import scala.collection.mutable.ArrayBuffer
 import scalafx.application.JFXApp3
@@ -248,6 +248,26 @@ object MainApp extends JFXApp3:
 
   end showConvert
 
+  def showSeasonSummary(score: Score): Unit =
+    val seasonSummaryPage = getClass.getResource("/resourceGame/view/SeasonSummary.fxml")
+    val loader = new FXMLLoader(seasonSummaryPage)
+    loader.load
+    val pane = loader.getRoot[javafx.scene.layout.AnchorPane]()
+    val seasonSummaryWindow = new Stage():
+      initOwner(stage)
+      initModality(ApplicationModal)
+      initStyle(Undecorated) // disables minimize, maximize and close button bars.
+      title = "Season Summary"
+      scene = new Scene():
+        root = pane
+    val controller = loader.getController[SeasonSummaryController]()
+    controller.seasonSummaryStage = Option(seasonSummaryWindow)
+    controller.initializeSeasonSummary(score)
+
+    seasonSummaryWindow.showAndWait()
+
+  end showSeasonSummary
+  
   def showResult(score: Score, gameModeNumber: Int): Unit =
     val resultPage = getClass.getResource("/resourceGame/view/Result.fxml")
     val loader = new FXMLLoader(resultPage)

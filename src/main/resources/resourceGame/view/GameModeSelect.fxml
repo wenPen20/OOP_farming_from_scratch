@@ -23,9 +23,11 @@
         </rowConstraints>
          <children>
             <Label text="Game Mode Select" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
-            <ImageView fitHeight="60.0" fitWidth="300.0" onMouseClicked="#handleFreePlay" pickOnBounds="true" preserveRatio="true" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
-            <ImageView fitHeight="60.0" fitWidth="300.0" layoutX="160.0" layoutY="88.0" onMouseClicked="#handleNormalPlay" pickOnBounds="true" preserveRatio="true" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
+            <ImageView fitHeight="60.0" fitWidth="300.0" onMouseClicked="#handleFreePlay" pickOnBounds="true" preserveRatio="true" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="TOP" />
+            <ImageView fitHeight="60.0" fitWidth="300.0" layoutX="160.0" layoutY="88.0" onMouseClicked="#handleNormalPlay" pickOnBounds="true" preserveRatio="true" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="TOP" />
             <ImageView fitHeight="50.0" fitWidth="150.0" layoutX="160.0" layoutY="168.0" onMouseClicked="#handleClose" pickOnBounds="true" preserveRatio="true" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
+            <Label text="Free play - Recommended for beginners" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="BOTTOM" />
+            <Label layoutX="199.0" layoutY="144.0" text="Normal - Quotas increasingly deducts your money each season" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="BOTTOM" />
          </children>
       </GridPane>
    </children>

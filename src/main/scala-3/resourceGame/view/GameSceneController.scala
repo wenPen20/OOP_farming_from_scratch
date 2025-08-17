@@ -123,7 +123,7 @@ class GameSceneController():
 
   @FXML
   def handleNextSeason(): Unit = {
-    
+
     if (isEnoughResourceSeason(currentMoneyLabel.getText.toInt, changeMoneyLabel.getText.toInt + -currentGameData.currentQuota)
       && isEnoughResourceSeason(currentWaterLabel.getText.toInt, changeWaterLabel.getText.toInt)
       && isEnoughResourceSeason(currentFodderLabel.getText.toInt, changeFodderLabel.getText.toInt))
@@ -131,7 +131,8 @@ class GameSceneController():
       if dialogBoxControl.confirmNextSeason(1) then { // Proceed to next season
 
         updateGameDataResources() // update all relevant data for next season
-        // TODO: display season summary
+        MainApp.showSeasonSummary(score)
+
 //        print statements for error checking
 //        print(score.toString)
 //        print(currentGameData.currentCrops.toString() + "\n")

@@ -67,28 +67,38 @@ class Score():
 
   override def toString: String = // toString for testing
     s"Total Score: $totalScore \n" +
-      s"Seasonal Score: $seasonalScore \n" +
-      s"Current Money Score: $currentMoneyScore \n" +
-      s"Current Water Score: $currentWaterScore \n" +
-      s"Current Fodder Score: $currentFodderScore \n" +
-      s"Season Count Score: $seasonCountScore \n" +
-      s"Crops Harvested Score: $cropsHarvestedScore \n" +
-      s"Animals Maintained Score: $animalsMaintainedScore \n" +
-      s"Animal Produce Score: $animalProduceScore \n" +
-      s"Plots Developed Score: $plotsDevelopedScore \n" +
-      s"Items Sold Score: $itemsSoldScore \n" +
-      s"Items Converted Score: $itemsConvertedScore \n"
+    s"Seasonal Score: $seasonalScore \n" +
+    s"Current Money Score: $currentMoneyScore \n" +
+    s"Current Water Score: $currentWaterScore \n" +
+    s"Current Fodder Score: $currentFodderScore \n" +
+    s"Season Count Score: $seasonCountScore \n" +
+    s"Crops Harvested Score: $cropsHarvestedScore \n" +
+    s"Animals Maintained Score: $animalsMaintainedScore \n" +
+    s"Animal Produce Score: $animalProduceScore \n" +
+    s"Plots Developed Score: $plotsDevelopedScore \n" +
+    s"Items Sold Score: $itemsSoldScore \n" +
+    s"Items Converted Score: $itemsConvertedScore \n"
 
   def toResultString(): String = // String needed in results screen
     s"Money: $currentMoneyScore \n" +
-      s"Water: $currentWaterScore \n" +
-      s"Fodder: $currentFodderScore \n" +
-      s"Seasons Passed: $seasonCountScore \n" +
-      s"Crops Harvested: $cropsHarvestedScore \n" +
-      s"Animals Maintained: $animalsMaintainedScore \n" +
-      s"Animal Produce Made: $animalProduceScore \n" +
-      s"Plots Developed: $plotsDevelopedScore \n" +
-      s"Items Sold: $itemsSoldScore \n" +
-      s"Items Converted: $itemsConvertedScore \n"
+    s"Water: $currentWaterScore \n" +
+    s"Fodder: $currentFodderScore \n" +
+    s"Seasons Passed: $seasonCountScore \n" +
+    s"Crops Harvested: $cropsHarvestedScore \n" +
+    s"Animals Maintained: $animalsMaintainedScore \n" +
+    s"Animal Produce Made: $animalProduceScore \n" +
+    s"Plots Developed: $plotsDevelopedScore \n" +
+    s"Items Sold: $itemsSoldScore \n" +
+    s"Items Converted: $itemsConvertedScore \n"
+
+  def toSeasonSummaryString(): String = {
+    s"Current Season: ${currentGameData.seasonCount} \n\n" +
+    s"Cumulative Crops Harvested: ${currentGameData.totalCropsHarvested} \n" +
+    s"Cumulative Animal Products Made: ${currentGameData.totalAnimalProduceMade} \n" +
+    s"Plots Developed: ${currentGameData.totalPlotsDeveloped} \n" +
+    s"Total Items Sold: ${currentGameData.itemsSold} \n" +
+    s"Total Items Converted: ${currentGameData.itemsConverted} \n\n" +
+    s"Next Season: ${currentGameData.season.value}"
+  }
 
 end Score
