@@ -160,11 +160,11 @@ object MainApp extends JFXApp3:
     val howToPlayWindow = new Stage():
       initOwner(stage)
       initModality(WindowModal)
-      initStyle(Undecorated) // disables minimize, maximize and close button bars.
-      title = "Main Menu"
+      title = "How To Play"
       scene = new Scene():
         root = pane
     val controller = loader.getController[HowToPlayController]()
+    controller.howToPlayStage = Option(howToPlayWindow)
     howToPlayWindow.showAndWait()
   }
 

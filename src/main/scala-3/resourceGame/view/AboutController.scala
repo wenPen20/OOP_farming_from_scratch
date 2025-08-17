@@ -12,9 +12,7 @@ class AboutController():
   var aboutStage: Option[Stage] = None
   
   // RETURN PROPERTY
-  var clicked = false
   @FXML
   def handleBack(action: ActionEvent): Unit = {
-    clicked = true
     aboutStage.foreach(_.close())
   }
