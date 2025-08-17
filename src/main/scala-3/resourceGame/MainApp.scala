@@ -2,6 +2,7 @@ package resourceGame
 
 import javafx.fxml.FXMLLoader
 import resourceGame.model.{Crop, Produce, Score}
+import resourceGame.util.Database
 import resourceGame.view.{AboutController, ConvertController, GameSceneController, GameSceneRootLayoutController, GameSettingsController, MarketController, RegisterController, ResultController}
 
 import scala.collection.mutable.ArrayBuffer
@@ -17,6 +18,9 @@ import java.net.URL
 
 object MainApp extends JFXApp3:
 
+  //setup db
+  Database.setupDB()
+  // 
   var rootPane: Option[javafx.scene.layout.BorderPane] = None
   var menuStage: Option[Stage] = _
   var gameSceneStage: Option[Stage] = _

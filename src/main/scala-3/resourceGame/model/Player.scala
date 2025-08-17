@@ -55,7 +55,7 @@ class Player (_username: String, _password: String) extends Database:
     DB readOnly { implicit session =>
       sql"""
         SELECT * FROM player WHERE
-        firstName = ${username.value}
+        username = ${username.value}
       """.map(rs => rs.string("username")).single.apply()
     } match
       case Some(x) => true
@@ -66,7 +66,7 @@ end Player
 
 object Player extends Database:
 
-  def apply(_username: String, _password: String, _highestScore: Int): Player =
+  def apply(_username: String, _password: String, _highestScore: Int = 0): Player =
     new Player(_username, _password):
       highestScore.value = _highestScore
 
