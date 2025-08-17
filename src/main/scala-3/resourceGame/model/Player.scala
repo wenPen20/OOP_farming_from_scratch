@@ -56,6 +56,7 @@ class Player (_username: String, _password: String) extends Database:
       sql"""
         SELECT * FROM player WHERE
         username = ${username.value}
+        AND password = ${password.value}
       """.map(rs => rs.string("username")).single.apply()
     } match
       case Some(x) => true

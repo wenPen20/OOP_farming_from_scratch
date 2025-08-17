@@ -16,12 +16,18 @@ class DialogBox():
           case 1 => contText = "Player successfully registered!"
           case 2 => contText = "Login successful!"
         }
+        val alert = new Alert(Alert.AlertType.Information):
+          initOwner(MainApp.stage)
+          title = "Action Successful"
+          headerText = headText
+          contentText = contText
+        alert.showAndWait()
       case 2 => // alert of wrong password or username
         dialogNum match {
           case 1 => contText = "Username and password must not be empty."
           case 2 => contText = "Username can only contain alphanumeric characters."
           case 3 => contText = "Username already exists."
-          case 4 => contText = "Password must be at least 8 characters long, contain one uppercase letter, one lowercase letter, and one special character."
+          case 4 => contText = "Password must be at least 8 characters long, and contain at least one uppercase, lowercase, and special character."
         }
         val alert = new Alert(Alert.AlertType.Warning):
           initOwner(MainApp.stage)

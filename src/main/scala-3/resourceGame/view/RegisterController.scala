@@ -25,7 +25,7 @@ class RegisterController():
       case Left(errorNum) =>
         dialogBoxControl.registrationLoginDialog(errorNum, 2)
       case Right(player) =>
-        dialogBoxControl.registrationLoginDialog(1, 2)
+        dialogBoxControl.registrationLoginDialog(1, 1)
         registerStage.foreach(_.close())
     }
   }
@@ -56,7 +56,7 @@ class RegisterController():
       Left(4)
     } else {
       val player = new Player(username, password)
-      print(player)
+      print(player.username.value + " " + player.password.value)
 //      player.save()
       Right(player)
     }
