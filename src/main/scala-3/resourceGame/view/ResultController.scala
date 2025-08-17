@@ -62,7 +62,6 @@ class ResultController():
     // initialize score items
     score.calculateTotalScore()
     score.handleRating()
-    score.stringPropertyScore = StringProperty(score.toResultString())
     totalScoreLabel.text <== StringProperty("").delegate
 
     if gameModeValue == 1 then {

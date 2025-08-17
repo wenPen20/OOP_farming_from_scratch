@@ -18,8 +18,7 @@ class Score():
   var itemsConvertedScore: Int = 0
 
   var currentGameData: GameData = _ // keep a reference of currentGameData in Score
-
-  var stringPropertyScore: StringProperty = _
+  
   var starRating: Int = -1
 
   def calculateTotalScore(): Unit = {
