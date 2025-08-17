@@ -3,13 +3,14 @@ package resourceGame
 import javafx.fxml.FXMLLoader
 import resourceGame.model.{Crop, Player, Produce, Score}
 import resourceGame.util.Database
-import resourceGame.view.{AboutController, ConvertController, GameSceneController, GameSceneRootLayoutController, GameSettingsController, MainMenuController, MarketController, RegisterController, ResultController}
+import resourceGame.view.{AboutController, ConvertController, GameSceneController, GameSceneRootLayoutController, GameSettingsController, LeaderboardController, MainMenuController, MarketController, RegisterController, ResultController}
 
 import scala.collection.mutable.ArrayBuffer
 import scalafx.application.JFXApp3
 import scalafx.application.JFXApp3.PrimaryStage
 import scalafx.scene.Scene
 import scalafx.Includes.*
+import scalafx.collections.ObservableBuffer
 import scalafx.stage.Modality.ApplicationModal
 import scalafx.stage.StageStyle.Undecorated
 import scalafx.stage.{Stage, StageStyle}
@@ -21,6 +22,9 @@ object MainApp extends JFXApp3:
   // setup db
   Database.setupDB()
   var currentPlayer: Player = _
+
+  val playerData = new ObservableBuffer[Player]()
+  playerData ++= Player.getAllPlayers
 
   // setup stage variables
   var rootPane: Option[javafx.scene.layout.BorderPane] = None
@@ -136,7 +140,18 @@ object MainApp extends JFXApp3:
     gameSettingsWindow.showAndWait()
     
   end showGameSettings
-  
+
+  def showLeaderboard(): Unit = {
+    val leaderboardPage = getClass.getResource("/resourceGame/view/Leaderboard.fxml")
+    val leaderboardLoader = new FXMLLoader(leaderboardPage)
+    val pane = leaderboardLoader.load[javafx.scene.layout.AnchorPane]()
+    rootPane.foreach(_.setCenter(pane))
+    val leaderboardController = leaderboardLoader.getController[LeaderboardController]
+    leaderboardController.initializeLeaderboard()
+  }
+
+  end showLeaderboard
+
   def showAbout(): Unit =
     val aboutPage = getClass.getResource("/resourceGame/view/About.fxml")
     val loader = new FXMLLoader(aboutPage)
@@ -214,6 +229,7 @@ object MainApp extends JFXApp3:
     controller.initializeResult(score)
 
     resultWindow.showAndWait()
+
   end showResult
   
 end MainApp

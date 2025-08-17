@@ -27,7 +27,8 @@ class MainMenuController():
 
   @FXML
   def handleLeaderboard(action: ActionEvent): Unit = {
-    ???
+    // Show leaderboard
+    MainApp.showLeaderboard()
   }
 
   @FXML
