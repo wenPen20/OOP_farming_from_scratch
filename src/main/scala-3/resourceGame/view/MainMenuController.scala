@@ -4,9 +4,9 @@ import javafx.event.ActionEvent
 import javafx.fxml.FXML
 import javafx.scene.control.Label
 import resourceGame.MainApp
+import resourceGame.util.DialogBoxControl
 import scalafx.Includes.*
 import scalafx.beans.property.StringProperty
-import scalafx.scene.control.{Alert, ButtonType}
 
 @FXML
 class MainMenuController():
@@ -41,21 +41,10 @@ class MainMenuController():
 
   @FXML
   def handleLogout(action: ActionEvent): Unit = {
-    // Confirmation alert before returning to login page
-    val alert = new Alert(Alert.AlertType.Confirmation):
-      initOwner(MainApp.stage)
-      title = "Confirm Action"
-      headerText = "You are about to log out."
-      contentText = "Are you sure?"
-    // Show alert and wait for response
-    val result = alert.showAndWait()
 
-    result match {
-      case Some(ButtonType.OK) =>
-        MainApp.currentPlayer = null
-        MainApp.showWelcome() // return to Welcome window
-      case Some(ButtonType.Cancel) =>
-        alert.close() // close alert
+    if DialogBoxControl.confirmExitQuitGame(2) then {
+      MainApp.currentPlayer = null
+      MainApp.showWelcome() // return to Welcome window
     }
   }
 

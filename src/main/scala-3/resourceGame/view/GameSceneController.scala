@@ -1,22 +1,17 @@
 package resourceGame.view
 
 import javafx.event.ActionEvent
-import javafx.fxml.{FXML, FXMLLoader}
+import javafx.fxml.FXML
 import javafx.scene.control.{ComboBox, Label}
 import javafx.scene.image.ImageView
 import resourceGame.MainApp
-import resourceGame.MainApp.rootPane
 import resourceGame.model.{Animal, AnimalPlot, Bean, BuildingPlot, Chicken, ComboBoxItem, ContainerPlot, Cow, Crop, CurrentGameData, EmptyItem, FarmPlot, Lettuce, NormalNewGameData, Plot, Score, Tomato, Turnip, Wheat}
 import resourceGame.util.DialogBoxControl
 import scalafx.Includes.*
-import scalafx.application.JFXApp3.PrimaryStage
 import scalafx.beans.property.ObjectProperty
 import scalafx.collections.ObservableBuffer
-import scalafx.scene.Scene
-import scalafx.scene.control.{Alert, ButtonType}
+import scalafx.scene.control.{Alert}
 import scalafx.scene.image.Image
-
-import java.net.URL
 
 @FXML
 class GameSceneController():
@@ -121,8 +116,9 @@ class GameSceneController():
   @FXML
   def handleEndGame(): Unit = {
     // end game
-    
-    MainApp.showResult(score,gameMode)
+    if DialogBoxControl.confirmExitQuitGame(1) then {
+      MainApp.showResult(score,gameMode)
+    }
   }
 
   @FXML

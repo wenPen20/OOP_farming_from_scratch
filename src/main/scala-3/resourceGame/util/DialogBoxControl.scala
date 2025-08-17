@@ -47,6 +47,38 @@ object DialogBoxControl:
     
   }
   
+  def confirmExitQuitGame(dialogueType: Int): Boolean = {
+    var headText: String = ""
+    var contText: String = ""
+    
+    dialogueType match
+      case 1 => // return to main menu
+        headText = s"You are about to return to main menu."
+        contText = s"Are you sure?"
+      case 2 =>
+        headText = s"You are about to log out."
+        contText = s"Are you sure?"
+      case 3 =>
+        headText = s"You are about to exit game."
+        contText = s"Are you sure?"
+
+    val alert = new Alert(Alert.AlertType.Confirmation):
+      initOwner(MainApp.stage)
+      title = "Confirm Action"
+      headerText = headText
+      contentText = contText
+    // Show alert and wait for response
+    val result = alert.showAndWait()
+    result match {
+      case Some(ButtonType.OK) =>
+        alert.close()
+        true
+      case Some(ButtonType.Cancel) =>
+        alert.close()
+        false
+    }
+  }
+  
   def confirmNextSeason(dialogueType: Int): Boolean = {
     var headText: String = ""
     var contText: String = ""
