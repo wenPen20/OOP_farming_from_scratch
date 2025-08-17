@@ -6,10 +6,36 @@ import scalafx.scene.control.{Alert, ButtonType}
 
 class DialogBox():
 
-  def confirmNextSeason(dialogueType: Int): Boolean = {
-
+  def registrationLoginDialog(dialogNum : Int, dialogType: Int): Unit = {
     var headText: String = ""
-    var contText = ""
+    var contText: String = ""
+
+    dialogType match {
+      case 1 => // information successful login/register
+        dialogNum match {
+          case 1 => contText = "Player successfully registered!"
+          case 2 => contText = "Login successful!"
+        }
+      case 2 => // alert of wrong password or username
+        dialogNum match {
+          case 1 => contText = "Username and password must not be empty."
+          case 2 => contText = "Username can only contain alphanumeric characters."
+          case 3 => contText = "Username already exists."
+          case 4 => contText = "Password must be at least 8 characters long, contain one uppercase letter, one lowercase letter, and one special character."
+        }
+        val alert = new Alert(Alert.AlertType.Warning):
+          initOwner(MainApp.stage)
+          title = "Input Error"
+          headerText = headText
+          contentText = contText
+        alert.showAndWait()
+    }
+    
+  }
+  
+  def confirmNextSeason(dialogueType: Int): Boolean = {
+    var headText: String = ""
+    var contText: String = ""
 
     dialogueType match
       case 1 => // enough resources
@@ -32,7 +58,6 @@ class DialogBox():
         }
 
       case 2 => // not enough resources
-
         headText = s"Not enough Money, Water, or Fodder for next season "
         contText = s"The game will end if you proceed, and this season's progress will not be saved. Do you still wish to continue?"
 
@@ -52,11 +77,9 @@ class DialogBox():
             alert.close()
             false
         }
-
   }
 
   def prerequisite(dialogueType:Int): Unit = {
-
     var headText: String = ""
 
     dialogueType match
@@ -78,7 +101,6 @@ class DialogBox():
 
   // confirmation prompt with money cost
   def confirmPlotAction(plot: Plot, dialogValue: Int): Boolean = {
-
     var headText: String = ""
     
       plot match
@@ -94,7 +116,6 @@ class DialogBox():
           headText = s"Spend $dialogValue money to unlock Farm Plot?"
         case animalPlot: AnimalPlot => // animal pen
           headText = s"Spend $dialogValue money to unlock Animal Pen?"
-      
     
     // Confirmation alert
     val alert = new Alert(Alert.AlertType.Confirmation):
