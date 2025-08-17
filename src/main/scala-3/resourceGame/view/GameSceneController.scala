@@ -10,7 +10,7 @@ import resourceGame.util.DialogBoxControl
 import scalafx.Includes.*
 import scalafx.beans.property.ObjectProperty
 import scalafx.collections.ObservableBuffer
-import scalafx.scene.control.{Alert}
+import scalafx.scene.control.Alert
 import scalafx.scene.image.Image
 
 @FXML
@@ -123,8 +123,7 @@ class GameSceneController():
 
   @FXML
   def handleNextSeason(): Unit = {
-
-    // TODO: check for quota mode
+    
     if (isEnoughResourceSeason(currentMoneyLabel.getText.toInt, changeMoneyLabel.getText.toInt + -currentGameData.currentQuota)
       && isEnoughResourceSeason(currentWaterLabel.getText.toInt, changeWaterLabel.getText.toInt)
       && isEnoughResourceSeason(currentFodderLabel.getText.toInt, changeFodderLabel.getText.toInt))
@@ -132,10 +131,7 @@ class GameSceneController():
       if dialogBoxControl.confirmNextSeason(1) then { // Proceed to next season
 
         updateGameDataResources() // update all relevant data for next season
-
-
         // TODO: display season summary
-
 //        print statements for error checking
 //        print(score.toString)
 //        print(currentGameData.currentCrops.toString() + "\n")
