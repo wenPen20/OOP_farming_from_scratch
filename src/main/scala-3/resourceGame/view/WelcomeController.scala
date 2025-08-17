@@ -3,7 +3,9 @@ package resourceGame.view
 import javafx.event.ActionEvent
 import javafx.fxml.FXML
 import javafx.scene.control.TextField
-import resourceGame.MainApp
+import resourceGame.model.Player
+import resourceGame.util.{DialogBoxControl, ValidationCheckControl}
+import resourceGame.{MainApp, util}
 import scalafx.stage.Stage
 import scalafx.Includes.*
 import scalafx.scene.control.{Alert, ButtonType}
@@ -11,56 +13,28 @@ import scalafx.scene.control.{Alert, ButtonType}
 @FXML
 class WelcomeController():
 
+  // MODEL PROPERTY
   @FXML private var usernameField: TextField = _
   @FXML private var passwordField: TextField = _
 
-  // checks for null text values
-  def nullChecking(x: String) = x == null || x.length == 0
-
-  // input validator
-  def isInputValid(): Boolean =
-    var errorMessage = ""
-
-    if (nullChecking(usernameField.text.value)) then
-      errorMessage += "No valid username!\n"
-    if (nullChecking(passwordField.text.value)) then
-      errorMessage += "No valid password!\n"
-
-    if errorMessage.length() == 0 then
-      true // return true if no errors
-
-    else
-      val alert = new Alert(Alert.AlertType.Error):
-        initOwner(MainApp.stage)
-        title = "Invalid Inputs"
-        headerText = "Please re-enter invalid fields."
-        contentText = errorMessage
-      alert.showAndWait()
-      false // return false if errors occurred
-
-  end isInputValid
-
-  // MODEL PROPERTY
-
-  // STAGE PROPERTY
-  var welcomeStage: Option[Stage] = None
-
-  // RETURN PROPERTIES
-  var clicked = false
   @FXML
   def handleStart(action: ActionEvent): Unit =
+    val username = usernameField.getText
+    val password = passwordField.getText
 
-    if isInputValid() then
-      clicked = true
-      welcomeStage.foreach(_.close())
-
-      MainApp.showMainMenu()  // Call the main menu window
-    end if
+    loginPlayer(username, password) match {
+      case Left(errorNum) =>
+        DialogBoxControl.registrationLoginDialog(errorNum, 2)
+      case Right(player) =>
+        welcomeStage.foreach(_.close())
+        MainApp.currentPlayer = player
+        MainApp.showMainMenu() // Call the main menu window
+    }
 
   end handleStart
 
   @FXML
-  def handleExit(action: ActionEvent): Unit =
+  def handleExit(action: ActionEvent): Unit = {
 
     // Confirmation alert before exiting application
     val alert = new Alert(Alert.AlertType.Confirmation):
@@ -78,12 +52,37 @@ class WelcomeController():
       case Some(ButtonType.Cancel) =>
         alert.close() // close alert
     }
-
-  end handleExit
+  }
 
   @FXML
-  def handleRegister(action: ActionEvent): Unit = 
+  def handleRegister(action: ActionEvent): Unit = {
     //  Show register window
     MainApp.showRegister()
-  
-  end handleRegister
+  }
+
+  // STAGE PROPERTY
+  var welcomeStage: Option[Stage] = None
+
+  // RETURN PROPERTIES
+  def loginPlayer(username: String, password: String): Either[Int, Player] = {
+    if (ValidationCheckControl.nullChecking(username) || ValidationCheckControl.nullChecking(password)) {
+      Left(1)
+    } else if (!ValidationCheckControl.usernameExist(username)) {
+      Left(5)
+    } else if (!ValidationCheckControl.detailsMatch(username, password)){
+      Left(6)
+    } else {
+      val playerValue: Option[Player] = Player.getPlayerByUsername(username)
+      playerValue match
+        case Some(player) =>
+          Right(player)
+        case None =>
+          Left(7)
+    }
+  }
+
+
+
+
+
+

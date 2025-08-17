@@ -4,7 +4,7 @@ import javafx.event.ActionEvent
 import javafx.fxml.FXML
 import javafx.scene.control.TextField
 import resourceGame.model.Player
-import resourceGame.util.{DialogBox, ValidationCheck}
+import resourceGame.util.{DialogBoxControl, ValidationCheckControl}
 import scalafx.stage.Stage
 import scalafx.Includes.*
 import scalafx.scene.control.Alert
@@ -35,7 +35,7 @@ class RegisterController():
     registerStage.foreach(_.close())
   }
 
-  val dialogBoxControl = new DialogBox
+  val dialogBoxControl = DialogBoxControl
 
   // STAGE PROPERTY
   var registerStage: Option[Stage] = None
@@ -43,16 +43,15 @@ class RegisterController():
   // RETURN PROPERTY
 
   // checks for null text values
-  def nullChecking(input: String): Boolean = input == null || input.trim.isEmpty // returns true if empty
 
   def registerPlayer(username: String, password: String): Either[Int, Player] = {
-    if (ValidationCheck.nullChecking(username) || ValidationCheck.nullChecking(password)) {
+    if (ValidationCheckControl.nullChecking(username) || ValidationCheckControl.nullChecking(password)) {
       Left(1)
-    } else if (!ValidationCheck.validCharacterUsername(username)) {
+    } else if (!ValidationCheckControl.validCharacterUsername(username)) {
       Left(2)
-    } else if (ValidationCheck.usernameExist(username)) {
+    } else if (ValidationCheckControl.usernameExist(username)) {
       Left(3)
-    } else if (!ValidationCheck.isValidPassword(password)) {
+    } else if (!ValidationCheckControl.isValidPassword(password)) {
       Left(4)
     } else {
       val player = new Player(username, password)

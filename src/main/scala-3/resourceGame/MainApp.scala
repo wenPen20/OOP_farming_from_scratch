@@ -20,7 +20,7 @@ object MainApp extends JFXApp3:
 
   // setup db
   Database.setupDB()
-  var currentPlayer: Option[Player] = None
+  var currentPlayer: Player = _
 
   // setup stage variables
   var rootPane: Option[javafx.scene.layout.BorderPane] = None

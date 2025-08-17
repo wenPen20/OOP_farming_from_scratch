@@ -4,8 +4,12 @@ import resourceGame.MainApp
 import resourceGame.model.{AnimalPlot, BuildingPlot, FarmPlot, Plot}
 import scalafx.scene.control.{Alert, ButtonType}
 
-class DialogBox():
+object DialogBoxControl:
 
+//  def handleExitClose(exitNum: Int, dialogType: Int): Boolean = {
+//    
+//  }
+  
   def registrationLoginDialog(dialogNum : Int, dialogType: Int): Unit = {
     var headText: String = ""
     var contText: String = ""
@@ -28,6 +32,10 @@ class DialogBox():
           case 2 => contText = "Username can only contain alphanumeric characters."
           case 3 => contText = "Username already exists."
           case 4 => contText = "Password must be at least 8 characters long, and contain at least one uppercase, lowercase, and special character."
+
+          case 5 => contText = "Player not registered."
+          case 6 => contText = "Incorrect username or password."
+          case 7 => contText = "Player not found."
         }
         val alert = new Alert(Alert.AlertType.Warning):
           initOwner(MainApp.stage)
@@ -159,4 +167,4 @@ class DialogBox():
     }
   }
 
-end DialogBox
+end DialogBoxControl

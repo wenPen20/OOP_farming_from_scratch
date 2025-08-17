@@ -56,12 +56,23 @@ class Player (_username: String, _password: String) extends Database:
       sql"""
         SELECT * FROM player WHERE
         username = ${username.value}
-        AND password = ${password.value}
       """.map(rs => rs.string("username")).single.apply()
     } match
       case Some(x) => true
       case None => false
   end isExist
+
+  def isMatch: Boolean =
+    DB readOnly { implicit session =>
+      sql"""
+        SELECT * FROM player WHERE
+        username = ${username.value}
+        AND password = ${password.value}
+      """.map(rs => rs.string("username")).single.apply()
+    } match
+      case Some(x) => true
+      case None => false
+  end isMatch
 
 end Player
 
@@ -95,5 +106,16 @@ object Player extends Database:
       )).list.apply()
     }
   end getAllPlayers
+
+  // New function to get a specific player by username, referenced from ChatGPT
+  def getPlayerByUsername(username: String): Option[Player] =
+    DB readOnly { implicit session =>
+      sql"SELECT * FROM player WHERE username = $username"
+        .map(rs => Player(
+          rs.string("username"),
+          rs.string("password"),
+          rs.int("highestScore")
+        )).single.apply()
+    }
 
 end Player

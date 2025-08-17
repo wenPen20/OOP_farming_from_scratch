@@ -2,7 +2,7 @@ package resourceGame.util
 
 import resourceGame.model.Player
 
-object ValidationCheck: //modified and referenced from ChatGPT
+object ValidationCheckControl: //modified and referenced from ChatGPT
 
   // checks for null text values
   def nullChecking(input: String): Boolean = input == null || input.trim.isEmpty // returns true if empty
@@ -18,6 +18,12 @@ object ValidationCheck: //modified and referenced from ChatGPT
     player.isExist
   }
 
+  // verifies player username in database
+  def detailsMatch(username: String, password: String): Boolean = {
+    val player = new Player(username, password)
+    player.isMatch
+  }
+
   // password validation of length 8, 1 uppercase, 1 lowercase, 1 special character
   def isValidPassword(password: String): Boolean = {
     password.length >= 8 &&
@@ -26,4 +32,4 @@ object ValidationCheck: //modified and referenced from ChatGPT
     password.exists(character => "!@#$%^&*()_+{}[]|:;,.<>?".contains(character))
   }
 
-end ValidationCheck
+end ValidationCheckControl

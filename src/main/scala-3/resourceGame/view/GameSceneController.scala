@@ -7,7 +7,7 @@ import javafx.scene.image.ImageView
 import resourceGame.MainApp
 import resourceGame.MainApp.rootPane
 import resourceGame.model.{Animal, AnimalPlot, Bean, BuildingPlot, Chicken, ComboBoxItem, ContainerPlot, Cow, Crop, CurrentGameData, EmptyItem, FarmPlot, Lettuce, NormalNewGameData, Plot, Score, Tomato, Turnip, Wheat}
-import resourceGame.util.DialogBox
+import resourceGame.util.DialogBoxControl
 import scalafx.Includes.*
 import scalafx.application.JFXApp3.PrimaryStage
 import scalafx.beans.property.ObjectProperty
@@ -159,7 +159,7 @@ class GameSceneController():
 
   // reusable resources
   val constructionImage = new Image("resourceGame/images/Construction_Site.png") // Initial construction site image
-  val dialogBoxControl: DialogBox = new DialogBox() // initialize dialog control
+  val dialogBoxControl = DialogBoxControl // initialize dialog control
 
   // Observable buffers with crops and animals for comboBox assignment
   val crops = ObservableBuffer(EmptyItem(), Wheat(), Lettuce(), Turnip(), Tomato(), Bean())
