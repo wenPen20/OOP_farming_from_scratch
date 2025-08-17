@@ -50,7 +50,7 @@ end Crop
 
 abstract class SeasonalCrop() extends Crop:
   val firstCost: Int = 70
-  val waterCost: Int = 20
+  val waterCost: Int = 10
   val normalReturn: Int = 100
   val bestSeasonBonus: Int = 50
   
@@ -86,7 +86,7 @@ end Produce
 class Wheat extends Crop():
   val name: String = "Wheat"
   val firstCost: Int = 50
-  val waterCost: Int = 10
+  val waterCost: Int = 5
   val normalReturn: Int = 90
   val bestSeason: String = "None"
   val bestSeasonBonus: Int = 0
