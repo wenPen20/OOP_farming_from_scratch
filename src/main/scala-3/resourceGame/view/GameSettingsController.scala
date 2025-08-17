@@ -5,8 +5,6 @@ import resourceGame.MainApp
 import scalafx.scene.control.{Alert, ButtonType}
 import scalafx.stage.Stage
 
-import java.net.URL
-
 @FXML
 class GameSettingsController():
 
@@ -16,29 +14,6 @@ class GameSettingsController():
   def handleReturn(): Unit = {
     // close the game settings modal
     gameSettingsStage.foreach(_.close())
-  }
-
-  @FXML
-  def handleMainMenu(): Unit = {
-
-    // Confirmation alert before returning to login page
-    val alert = new Alert(Alert.AlertType.Confirmation):
-      initOwner(MainApp.stage)
-      title = "Confirm Action"
-      headerText = "You are about to return to main menu."
-      contentText = "Are you sure?"
-    // Show alert and wait for response
-    val result = alert.showAndWait()
-
-    result match {
-      case Some(ButtonType.OK) =>
-        // return to Main Menu
-        gameSettingsStage.foreach(_.close())
-        MainApp.showMainMenu()
-        
-      case Some(ButtonType.Cancel) =>
-        alert.close() // close alert
-    }
   }
 
   @FXML

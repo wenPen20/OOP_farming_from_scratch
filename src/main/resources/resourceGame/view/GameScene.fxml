@@ -112,6 +112,7 @@
             <Label layoutX="610.0" layoutY="380.0" text="Animal Pen" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="TOP" />
             <Label fx:id="quotaLabel" text="Quota" GridPane.columnIndex="2" GridPane.halignment="CENTER" />
             <Label fx:id="quotaChangingLabel" layoutX="384.0" layoutY="72.0" text="Quota Label" GridPane.columnIndex="3" GridPane.halignment="LEFT" />
+            <Button layoutX="887.0" layoutY="68.0" onAction="#handleEndGame" text="_End Game" GridPane.columnIndex="5" GridPane.halignment="CENTER" GridPane.valignment="BOTTOM" />
          </children>
       </GridPane>
    </children>

@@ -119,6 +119,13 @@ class GameSceneController():
   }
 
   @FXML
+  def handleEndGame(): Unit = {
+    // end game
+    
+    MainApp.showResult(score,gameMode)
+  }
+
+  @FXML
   def handleNextSeason(): Unit = {
 
     // TODO: check for quota mode
@@ -145,10 +152,10 @@ class GameSceneController():
     } else {
       if gameMode == 1 then {
         if dialogBoxControl.confirmNextSeason(2) then { // end game free play
-          MainApp.showResult(score, 1)
+          MainApp.showResult(score, gameMode)
       } else if gameMode == 2 then {
           dialogBoxControl.confirmNextSeason(2)
-          MainApp.showResult(score, 2)
+          MainApp.showResult(score, gameMode)
         }
       }
     }
@@ -180,6 +187,11 @@ class GameSceneController():
     // store current game data
     currentGameData.copyData(newGameData)
     score.currentGameData = currentGameData
+
+    // startup scores in case player leaves early
+    score.obtainGameDataScores()
+    score.obtainSeasonalScore()
+    currentGameData.finalScore = ObjectProperty[Int](score.totalScore)
 
     // prepare game mode
     if gameMode == 1 then { // free play
