@@ -14,6 +14,6 @@ class GameSceneRootLayoutController():
   }
 
   @FXML
-  def handleHelp(): Unit =
+  def handleHowToPlay(): Unit =
     ???
 

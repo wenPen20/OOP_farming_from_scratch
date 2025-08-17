@@ -29,7 +29,7 @@
             <TableView fx:id="leaderboardTable" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="1" GridPane.rowSpan="2">
               <columns>
                 <TableColumn fx:id="playerColumn" prefWidth="142.39996641874313" text="Player" />
-                <TableColumn fx:id="scoreColumn" prefWidth="273.6000213623047" text="Score" />
+                <TableColumn fx:id="scoreColumn" prefWidth="271.19993591308594" text="Score" />
               </columns>
             </TableView>
             <Label text="Leaderboard" GridPane.columnSpan="3" GridPane.halignment="CENTER" />

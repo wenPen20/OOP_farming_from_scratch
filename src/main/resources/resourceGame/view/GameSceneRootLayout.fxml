@@ -8,7 +8,7 @@
    <top>
       <ButtonBar prefHeight="40.0" prefWidth="200.0" BorderPane.alignment="CENTER">
         <buttons>
-          <Button onAction="#handleHelp" text="_Help" />
+          <Button onAction="#handleHowToPlay" text="_How To Play" />
             <Button layoutX="496.0" layoutY="12.0" onAction="#handleSettings" text="_Settings" />
         </buttons>
       </ButtonBar>
