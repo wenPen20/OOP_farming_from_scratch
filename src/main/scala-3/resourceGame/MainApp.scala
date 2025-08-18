@@ -2,7 +2,7 @@ package resourceGame
 
 import javafx.fxml.FXMLLoader
 import resourceGame.model.{Crop, Player, Produce, Score}
-import resourceGame.util.Database
+import resourceGame.util.{Database, MusicControl}
 import resourceGame.view.{AboutController, ConvertController, GameModeSelectController, GameSceneController, GameSceneRootLayoutController, GameSettingsController, HowToPlayController, LeaderboardController, MainMenuController, MarketController, RegisterController, ResultController, SeasonSummaryController}
 
 import scala.collection.mutable.ArrayBuffer
@@ -23,6 +23,8 @@ object MainApp extends JFXApp3:
   // setup db
   Database.setupDB()
   var currentPlayer: Player = _
+
+  var musicControl = MusicControl
 
   val playerData = new ObservableBuffer[Player]()
 
@@ -48,7 +50,6 @@ object MainApp extends JFXApp3:
         stylesheets = Seq("/resourceGame/css/MenuUI.css")
         root = rootLayout
     )
-
     showWelcome() //first window
 
   }
@@ -102,6 +103,7 @@ object MainApp extends JFXApp3:
     val pane = menuLoader.load[javafx.scene.layout.AnchorPane]()
     rootPane.foreach(_.setCenter(pane))
     val mainMenuController = menuLoader.getController[MainMenuController]
+    // musicControl.loadMusic("")
     mainMenuController.initializeMainMenu()
 
   end showMainMenu
@@ -127,6 +129,7 @@ object MainApp extends JFXApp3:
     rootPane.foreach(_.setCenter(pane))
     gameSceneController = loader.getController[GameSceneController]
     gameSceneController.gameMode = gameModeNumber
+    // musicControl.loadMusic("")
     gameSceneController.initializeGameResources()
     
   end showGameScene
@@ -151,7 +154,7 @@ object MainApp extends JFXApp3:
 
   def showLeaderboard(): Unit = {
     playerData.clear()
-    playerData ++= Player.getAllPlayers
+    playerData ++= Player.getAllPlayers // refresh leaderboard each time it is called
     val leaderboardPage = getClass.getResource("/resourceGame/view/Leaderboard.fxml")
     val leaderboardLoader = new FXMLLoader(leaderboardPage)
     val pane = leaderboardLoader.load[javafx.scene.layout.AnchorPane]()

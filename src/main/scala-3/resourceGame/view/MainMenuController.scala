@@ -22,6 +22,12 @@ class MainMenuController():
   }
 
   @FXML
+  def handleSettings(): Unit = {
+    // show game settings when selected
+    MainApp.showGameSettings()
+  }
+  
+  @FXML
   def handleHowToPlay(action: ActionEvent): Unit = {
     // Show how to play page
     MainApp.showHowToPlay()
