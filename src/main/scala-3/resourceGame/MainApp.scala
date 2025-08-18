@@ -43,7 +43,7 @@ object MainApp extends JFXApp3:
     menuStage = Some( new PrimaryStage():
       title = "Farming From Scratch"
       icons += new Image(getClass.getResource(
-        "/resourceGame/images/Wheat.png").toExternalForm)
+        "/resourceGame/images/Wheat_Bundled.png").toExternalForm)
       scene = new Scene():
         stylesheets = Seq("/resourceGame/css/MenuUI.css")
         root = rootLayout
@@ -92,7 +92,7 @@ object MainApp extends JFXApp3:
     menuStage = Some( new PrimaryStage():
       title = "Farming From Scratch"
       icons += new Image(getClass.getResource(
-        "/resourceGame/images/Wheat.png").toExternalForm)
+        "/resourceGame/images/Wheat_Bundled.png").toExternalForm)
       scene = new Scene():
         root = rootLayout
       )
@@ -115,7 +115,7 @@ object MainApp extends JFXApp3:
     gameSceneStage = Some( new PrimaryStage():
       title = "Farming From Scratch"
       icons += new Image(getClass.getResource(
-        "/resourceGame/images/Wheat.png").toExternalForm)
+        "/resourceGame/images/Wheat_Bundled.png").toExternalForm)
       scene = new Scene():
         root = rootLayout
       )
