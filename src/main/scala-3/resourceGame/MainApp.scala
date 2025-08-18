@@ -166,6 +166,7 @@ object MainApp extends JFXApp3:
     val leaderboardPage = getClass.getResource("/resourceGame/view/Leaderboard.fxml")
     val leaderboardLoader = new FXMLLoader(leaderboardPage)
     val pane = leaderboardLoader.load[javafx.scene.layout.AnchorPane]()
+    pane.stylesheets = Seq("/resourceGame/css/MenuUI.css")
     rootPane.foreach(_.setCenter(pane))
     val leaderboardController = leaderboardLoader.getController[LeaderboardController]
     leaderboardController.initializeLeaderboard()
