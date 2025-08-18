@@ -32,7 +32,7 @@
             <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Username" GridPane.columnIndex="1" GridPane.rowIndex="2" />
             <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Password" GridPane.columnIndex="1" GridPane.rowIndex="3" />
             <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Register" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-            <Button fx:id="confirmButton" defaultButton="true" onAction="#handleConfirm" text="_Confirm" GridPane.columnIndex="3" GridPane.halignment="RIGHT" GridPane.rowIndex="4" />
+            <Button fx:id="confirmButton" onAction="#handleConfirm" text="_Confirm" GridPane.columnIndex="3" GridPane.halignment="RIGHT" GridPane.rowIndex="4" />
             <Button cancelButton="true" onAction="#handleCancel" text="_Cancel" GridPane.columnIndex="2" GridPane.rowIndex="4" />
          </children>
       </GridPane>
