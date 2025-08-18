@@ -3,7 +3,7 @@ package resourceGame
 import javafx.fxml.FXMLLoader
 import resourceGame.model.{Crop, Player, Produce, Score}
 import resourceGame.util.{Database, MusicControl}
-import resourceGame.view.{AboutController, ConvertController, GameModeSelectController, GameSceneController, GameSceneRootLayoutController, GameSettingsController, HowToPlayController, LeaderboardController, MainMenuController, MarketController, RegisterController, ResultController, SeasonSummaryController}
+import resourceGame.view.{AboutController, ConvertController, GameModeSelectController, GameSceneController, GameSceneRootLayoutController, GameSettingsController, HowToPlayController, LeaderboardController, MainMenuController, MarketController, RegisterController, ResultController, SeasonSummaryController, WelcomeController}
 
 import scala.collection.mutable.ArrayBuffer
 import scalafx.application.JFXApp3
@@ -61,8 +61,8 @@ object MainApp extends JFXApp3:
     val loader = new FXMLLoader(welcomePage)
     val pane = loader.load[javafx.scene.layout.AnchorPane]()
     rootPane.foreach(_.setCenter(pane))
-
-
+    val controller = loader.getController[WelcomeController]()
+      controller.initializeWelcome()
   end showWelcome
 
   def showRegister(): Unit =

@@ -2,7 +2,8 @@ package resourceGame.view
 
 import javafx.event.ActionEvent
 import javafx.fxml.FXML
-import javafx.scene.control.TextField
+import javafx.scene.control.{Button, Control, TextField}
+import javafx.scene.input.KeyEvent
 import resourceGame.model.Player
 import resourceGame.util.{DialogBoxControl, ValidationCheckControl}
 import resourceGame.{MainApp, util}
@@ -14,6 +15,7 @@ class WelcomeController():
   // MODEL PROPERTY
   @FXML private var usernameField: TextField = _
   @FXML private var passwordField: TextField = _
+  @FXML private var startButton: Button = _
 
   @FXML
   def handleStart(action: ActionEvent): Unit =
@@ -67,7 +69,19 @@ class WelcomeController():
     }
   }
 
+  // have cursor set to next control object when pressing enter, modified from ChatGPT
+  def setFocusOnEnter(currentObject: Control, nextObject: Control): Unit = {
+    currentObject.setOnKeyPressed((keyEvent: KeyEvent) => {
+      if (keyEvent.getCode.toString == "ENTER") {
+        nextObject.requestFocus() // Move focus to the next TextField
+      }
+    })
+  }
 
+  def initializeWelcome(): Unit = {
+    setFocusOnEnter(usernameField, passwordField)
+    setFocusOnEnter(passwordField, startButton)
+  }
 
 
 

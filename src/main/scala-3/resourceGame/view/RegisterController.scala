@@ -2,7 +2,8 @@ package resourceGame.view
 
 import javafx.event.ActionEvent
 import javafx.fxml.FXML
-import javafx.scene.control.TextField
+import javafx.scene.control.{Button, Control, TextField}
+import javafx.scene.input.KeyEvent
 import resourceGame.model.Player
 import resourceGame.util.{DialogBoxControl, ValidationCheckControl}
 import scalafx.stage.Stage
@@ -16,6 +17,7 @@ class RegisterController():
   // MODEL PROPERTY
   @FXML private var newUsernameField: TextField = _
   @FXML private var newPasswordField: TextField = _
+  @FXML private var confirmButton: Button = _
 
   @FXML
   def handleConfirm(action: ActionEvent): Unit = {
@@ -42,6 +44,11 @@ class RegisterController():
   var registerStage: Option[Stage] = None
 
   // RETURN PROPERTY
+
+  def initializeRegister(): Unit = {
+    setFocusOnEnter(newUsernameField, newPasswordField)
+    setFocusOnEnter(newPasswordField, confirmButton)
+  }
   
   // register fields checking
   def registerPlayer(username: String, password: String): Either[Int, Player] = {
@@ -59,4 +66,13 @@ class RegisterController():
       player.save()
       Right(player)
     }
+  }
+
+  // have cursor set to next control object when pressing enter, modified from ChatGPT
+  def setFocusOnEnter(currentObject: Control, nextObject: Control): Unit = {
+    currentObject.setOnKeyPressed((keyEvent: KeyEvent) => {
+      if (keyEvent.getCode.toString == "ENTER") {
+        nextObject.requestFocus() // Move focus to the next TextField
+      }
+    })
   }
