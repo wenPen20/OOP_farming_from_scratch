@@ -12,13 +12,107 @@
     -fx-opacity: 1;
 }
 
-.welcomeLabel {
-    -fx-font-size: 11pt;
+/*Title styles*/
+.welcomeTitle {
+    -fx-font-size: 36pt;
     -fx-font-family: "Segoe UI Semibold";
     -fx-text-fill: black;
     -fx-opacity: 0.6;
 }
 
+.aboutTitle {
+    -fx-font-size: 24pt;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: black;
+    -fx-opacity: 0.6;
+}
+
+.registerTitle {
+    -fx-font-size: 24pt;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: black;
+    -fx-opacity: 0.6;
+}
+
+.mainMenuTitle {
+    -fx-font-size: 32pt;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: black;
+    -fx-opacity: 0.6;
+}
+/* window/pane styles */
+/*.welcomePane {*/
+/*    -fx-border-color: black;*/
+/*    -fx-border-width: 2;*/
+/*    -fx-border-style: solid;*/
+/*    -fx-background-color: grey;*/
+/*    -fx-padding: 10;*/
+/*}*/
+
+/*.mainMenuPane {*/
+/*    -fx-border-color: black;*/
+/*    -fx-border-width: 2;*/
+/*    -fx-border-style: solid;*/
+/*    -fx-background-color: grey;*/
+/*    -fx-padding: 10;*/
+/*}*/
+
+.aboutPane {
+    -fx-border-color: black;
+    -fx-border-width: 2;
+    -fx-border-style: solid;
+    -fx-background-color: grey;
+    -fx-padding: 10;
+}
+
+.registerPane {
+    -fx-border-color: black;
+    -fx-border-width: 2;
+    -fx-border-style: solid;
+    -fx-background-color: grey;
+    -fx-padding: 10;
+}
+
+.gameSettingsPane{
+    -fx-border-color: black;
+    -fx-border-width: 2;
+    -fx-border-style: solid;
+    -fx-background-color: grey;
+    -fx-padding: 10;
+}
+
+.leaderboardPane{
+    -fx-border-color: black;
+    -fx-border-width: 2;
+    -fx-border-style: solid;
+    -fx-background-color: grey;
+    -fx-padding: 10;
+}
+
+.howToPlayPane{
+    -fx-border-color: black;
+    -fx-border-width: 2;
+    -fx-border-style: solid;
+    -fx-background-color: grey;
+    -fx-padding: 10;
+}
+
+.gameModeSelectPane {
+    -fx-border-color: black;
+    -fx-border-width: 2;
+    -fx-border-style: solid;
+    -fx-background-color: grey;
+    -fx-padding: 10;
+}
+
+.menuRootLayoutPane {
+    -fx-background-image: url("/resourceGame/images/Summer_Grass.png");
+    -fx-background-repeat: no-repeat;
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+}
+
+/*Button styles*/
 .button {
     /* Base wood color and texture */
     -fx-background-color:

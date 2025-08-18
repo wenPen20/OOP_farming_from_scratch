@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="200.0" prefWidth="300.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="resourceGame.view.AboutController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="200.0" prefWidth="300.0" styleClass="aboutPane" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="resourceGame.view.AboutController">
    <children>
       <GridPane layoutX="38.0" layoutY="35.0" prefHeight="130.0" prefWidth="223.0" AnchorPane.leftAnchor="40.0" AnchorPane.topAnchor="35.0">
         <columnConstraints>
@@ -22,16 +23,16 @@
           <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
-            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Product:" GridPane.rowIndex="1" />
-            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Version:" GridPane.rowIndex="2" />
-            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Author:" GridPane.rowIndex="3" />
             <Text strokeType="OUTSIDE" strokeWidth="0.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
             <Text strokeType="OUTSIDE" strokeWidth="0.0" text="V1" GridPane.columnIndex="1" GridPane.rowIndex="2" />
             <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Wen Pin" GridPane.columnIndex="1" GridPane.rowIndex="3" />
             <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Farming From Scratch" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Label text="Product" GridPane.rowIndex="1" />
+            <Label layoutX="10.0" layoutY="41.0" text="Version" GridPane.rowIndex="2" />
+            <Label layoutX="10.0" layoutY="68.0" text="Author" GridPane.rowIndex="3" />
          </children>
       </GridPane>
-      <Text layoutX="38.0" layoutY="27.0" strokeType="OUTSIDE" strokeWidth="0.0" text="About" />
-      <Button layoutX="237.0" layoutY="161.0" onAction="#handleBack" text="_Back" AnchorPane.bottomAnchor="15.0" AnchorPane.rightAnchor="15.0" />
+      <Button layoutX="243.0" layoutY="153.0" onAction="#handleBack" text="_Back" AnchorPane.bottomAnchor="21.400000000000006" AnchorPane.rightAnchor="16.19999999999999" />
+      <Label layoutX="40.0" layoutY="14.0" styleClass="aboutTitle" text="About" />
    </children>
 </AnchorPane>

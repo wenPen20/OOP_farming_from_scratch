@@ -8,7 +8,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane prefHeight="400.0" prefWidth="300.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="resourceGame.view.MainMenuController">
+<AnchorPane prefHeight="500.0" prefWidth="400.0" styleClass="mainMenuPane" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="resourceGame.view.MainMenuController">
    <children>
       <GridPane layoutX="-14.0" layoutY="89.0" prefHeight="400.0" prefWidth="300.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
         <columnConstraints>
@@ -28,7 +28,7 @@
             <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
-            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Farming From Scratch" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowSpan="2" />
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="mainMenuTitle" text="Farming From Scratch" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowSpan="2" />
             <Button defaultButton="true" onAction="#handleNewGame" text="_New Game" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
             <Button onAction="#handleHowToPlay" text="_How To Play" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="4" />
             <Button onAction="#handleLeaderboard" text="_Leaderboard" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="5" />
