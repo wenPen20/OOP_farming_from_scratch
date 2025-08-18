@@ -3,7 +3,7 @@ package resourceGame.util
 import javafx.scene.media.{Media, MediaPlayer}
 import scalafx.Includes.*
 
-object MusicControl: //modified from chatGPT
+object SoundControl: //modified from chatGPT
 
   var mediaPlayer: Option[MediaPlayer] = None
   var currentVolume: Double = 0.1
@@ -19,9 +19,18 @@ object MusicControl: //modified from chatGPT
     }
   }
 
-  def play(): Unit = { // play music
+  def playBg(): Unit = { // play music
     mediaPlayer.foreach(_.setCycleCount(MediaPlayer.INDEFINITE)) // loop soundtrack
     mediaPlayer.foreach(_.play())
+  }
+
+  def loadSoundEffect(musicPath: String): Unit = {
+    val media = new Media(getClass.getResource(musicPath).toExternalForm)
+    mediaPlayer = Some(new MediaPlayer(media))
+    mediaPlayer.foreach { mediaPlayer =>
+      mediaPlayer.setVolume(currentVolume)
+      mediaPlayer.play() //when load music is called, play music automatically
+    }
   }
 
   def pause(): Unit = {
@@ -40,4 +49,4 @@ object MusicControl: //modified from chatGPT
 
   def isPlaying: Boolean = mediaPlayer.exists(_.status() == MediaPlayer.Status.PLAYING)
   
-end MusicControl
+end SoundControl

@@ -2,7 +2,7 @@ package resourceGame
 
 import javafx.fxml.FXMLLoader
 import resourceGame.model.{Crop, Player, Produce, Score}
-import resourceGame.util.{Database, MusicControl}
+import resourceGame.util.{Database, SoundControl}
 import resourceGame.view.{AboutController, ConvertController, GameModeSelectController, GameSceneController, GameSceneRootLayoutController, GameSettingsController, HowToPlayController, LeaderboardController, MainMenuController, MarketController, RegisterController, ResultController, SeasonSummaryController, WelcomeController}
 
 import scala.collection.mutable.ArrayBuffer
@@ -24,7 +24,7 @@ object MainApp extends JFXApp3:
   Database.setupDB()
   var currentPlayer: Player = _
 
-  var musicControl = MusicControl
+  var musicControl = SoundControl
 
   val playerData = new ObservableBuffer[Player]()
 

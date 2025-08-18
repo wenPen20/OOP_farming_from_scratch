@@ -2,7 +2,7 @@ package resourceGame.view
 
 import javafx.fxml.FXML
 import javafx.scene.control.{Slider, ToggleButton}
-import resourceGame.util.{DialogBoxControl, MusicControl}
+import resourceGame.util.{DialogBoxControl, SoundControl}
 import scalafx.Includes.*
 import scalafx.stage.Stage
 
@@ -16,8 +16,8 @@ class GameSettingsController():
   @FXML var volumeSlider: Slider = _
 
   // music check
-  var isPlaying: Boolean = MusicControl.isPlaying
-  var musicControl = MusicControl
+  var isPlaying: Boolean = SoundControl.isPlaying
+  var musicControl = SoundControl
 
   // STAGE PROPERTY
   var gameSettingsStage: Option[Stage] = None
@@ -33,9 +33,11 @@ class GameSettingsController():
     if isPlaying then {
       musicControl.pause()
       toggleMusicButton.text = "Music Off"
+      volumeSlider.disable = true
     } else {
-      musicControl.play()
+      musicControl.playBg()
       toggleMusicButton.text = "Music On"
+      volumeSlider.disable = false
     }
     isPlaying = !isPlaying
   }
