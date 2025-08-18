@@ -136,6 +136,7 @@ object MainApp extends JFXApp3:
     rootPane.foreach(_.setCenter(pane))
     gameSceneController = loader.getController[GameSceneController]
     gameSceneController.gameMode = gameModeNumber
+    gameSceneController.rootBorderPane = rootPane
     musicControl.loadMusic("/resourceGame/audio/Country_of_Learning.mp3")
     gameSceneController.initializeGameResources()
     

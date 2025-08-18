@@ -4,6 +4,7 @@ import javafx.event.ActionEvent
 import javafx.fxml.FXML
 import javafx.scene.control.{ComboBox, Label}
 import javafx.scene.image.ImageView
+import javafx.scene.layout.{Background, BackgroundImage, BackgroundPosition, BackgroundRepeat, BackgroundSize, BorderPane}
 import resourceGame.MainApp
 import resourceGame.model.{Animal, AnimalPlot, Bean, BuildingPlot, Chicken, ComboBoxItem, ContainerPlot, Cow, Crop, CurrentGameData, EmptyItem, FarmPlot, Lettuce, NormalNewGameData, Plot, Score, Tomato, Turnip, Wheat}
 import resourceGame.util.DialogBoxControl
@@ -161,6 +162,8 @@ class GameSceneController():
 
   // Game Mode variable
   var gameMode: Int = _
+
+  var rootBorderPane: Option[BorderPane] = None
 
   // Return values from Market and Convert interactions
   var marketMoneyReturnVal: Int = 0
@@ -587,6 +590,8 @@ class GameSceneController():
     currentSeasonLabel.text <== currentGameData.season.delegate
     nextSeasonLabel.text <== currentGameData.getSeason(currentGameData.seasonCount + 1)
 
+    handleBackgroundSeasons() // update bg image based on season
+
     // tabulate seasonal scores, and add to total score
     score.obtainGameDataScores()
     score.obtainSeasonalScore()
@@ -646,6 +651,32 @@ class GameSceneController():
       }
     }
   }
+
+  // dynamic changing of seasons background
+  def handleBackgroundSeasons(): Unit = {
+    var bgImage: Image = null
+    currentGameData.season.value match {
+      case "Summer" =>
+        bgImage = new Image("/resourceGame/images/Scenery_Smaller_Summer.png")
+      case "Autumn" =>
+        bgImage = new Image("/resourceGame/images/Scenery_Smaller_Autumn.png")
+      case "Winter" =>
+        bgImage = new Image("/resourceGame/images/Scenery_Smaller_Winter.png")
+      case "Spring" =>
+        bgImage = new Image("/resourceGame/images/Scenery_Smaller_Spring.png")
+    }
+    val newBackground = new Background(
+      new BackgroundImage(
+        bgImage,
+        BackgroundRepeat.NO_REPEAT,
+        BackgroundRepeat.NO_REPEAT,
+        BackgroundPosition.CENTER,
+        new BackgroundSize(100, 100, true, true, true, false)
+      )
+    )
+    rootBorderPane.foreach(_.background = newBackground)
+  }
+
 
 
 

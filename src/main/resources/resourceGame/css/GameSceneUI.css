@@ -53,7 +53,7 @@
 }
 
 .gameSceneRootLayoutPane {
-    -fx-background-image: url("/resourceGame/images/Summer_Grass.png");
+    -fx-background-image: url("/resourceGame/images/Scenery_Smaller_Summer.png");
     -fx-background-repeat: no-repeat;
     -fx-background-position: center;
     -fx-background-size: cover; /* Or you can use 'contain' or 'auto' */
