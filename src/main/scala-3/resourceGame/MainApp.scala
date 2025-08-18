@@ -79,6 +79,7 @@ object MainApp extends JFXApp3:
         root = pane
     val controller = loader.getController[RegisterController]()
     controller.registerStage = Option(registerWindow)
+    controller.initializeRegister()
     registerWindow.showAndWait()
 
   end showRegister
