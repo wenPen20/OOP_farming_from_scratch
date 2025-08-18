@@ -16,7 +16,7 @@ class GameSettingsController():
   @FXML var volumeSlider: Slider = _
 
   // music check
-  var isPlaying: Boolean = false
+  var isPlaying: Boolean = MusicControl.isPlaying
   var musicControl = MusicControl
 
   // STAGE PROPERTY
@@ -32,10 +32,10 @@ class GameSettingsController():
   @FXML def handleToggleMusic(): Unit = {
     if isPlaying then {
       musicControl.pause()
-      toggleMusicButton.text = "Music On"
+      toggleMusicButton.text = "Music Off"
     } else {
       musicControl.play()
-      toggleMusicButton.text = "Music Off"
+      toggleMusicButton.text = "Music On"
     }
     isPlaying = !isPlaying
   }
@@ -48,6 +48,9 @@ class GameSettingsController():
     }
 
   def initialize(): Unit = {
+    volumeSlider.setMin(0)
+    volumeSlider.setMax(1)
+
     volumeSlider.value = musicControl.currentVolume
 
     volumeSlider.value.onChange { (_, _, newValue) =>
@@ -56,9 +59,9 @@ class GameSettingsController():
 
     toggleMusicButton.text = {
       if musicControl.isPlaying then {
-        "Music Off"
-      } else {
         "Music On"
+      } else {
+        "Music Off"
       }
     }
 

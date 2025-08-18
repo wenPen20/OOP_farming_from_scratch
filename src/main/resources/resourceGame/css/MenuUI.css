@@ -113,7 +113,7 @@
 }
 
 /*Button styles*/
-.button {
+.button, .toggle-button {
     /* Base wood color and texture */
     -fx-background-color:
             linear-gradient(to bottom, #8B4513, #A0522D);/* Darker to lighter brown for depth */
@@ -135,13 +135,13 @@
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 10, 0, 0, 2);
 }
 
-.button:hover {
+.button:hover, .toggle-button:hover {
     /* Lighter shade on hover for interaction feedback */
     -fx-background-color:
             linear-gradient(to bottom, #A0522D, #C08040)
 }
 
-.button:pressed {
+.button:pressed, .toggle-button:pressed {
     /* Darker shade and slight offset on press */
     -fx-background-color:
             linear-gradient(to bottom, #5C4033, #8B4513);

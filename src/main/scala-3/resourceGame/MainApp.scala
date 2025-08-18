@@ -108,7 +108,7 @@ object MainApp extends JFXApp3:
     pane.stylesheets = Seq("/resourceGame/css/MenuUI.css")
     rootPane.foreach(_.setCenter(pane))
     val mainMenuController = menuLoader.getController[MainMenuController]
-    // musicControl.loadMusic("")
+     musicControl.loadMusic("/resourceGame/audio/Hill_of_Wind.mp3")
     mainMenuController.initializeMainMenu()
 
   end showMainMenu
@@ -136,7 +136,7 @@ object MainApp extends JFXApp3:
     rootPane.foreach(_.setCenter(pane))
     gameSceneController = loader.getController[GameSceneController]
     gameSceneController.gameMode = gameModeNumber
-    // musicControl.loadMusic("")
+    musicControl.loadMusic("/resourceGame/audio/Country_of_Learning.mp3")
     gameSceneController.initializeGameResources()
     
   end showGameScene
