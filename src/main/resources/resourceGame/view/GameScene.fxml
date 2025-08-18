@@ -78,7 +78,7 @@
                </children>
             </GridPane>
             <Button layoutX="735.0" layoutY="436.0" onAction="#handleMarket" text="_Market" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
-            <Button layoutX="209.0" layoutY="376.0" onAction="#handleNextSeason" text="_Next Season" GridPane.columnIndex="5" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
+            <Button defaultButton="true" layoutX="209.0" layoutY="376.0" onAction="#handleNextSeason" text="_Next Season" GridPane.columnIndex="5" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
             <Button layoutX="897.0" layoutY="68.0" onAction="#handleConvert" text="_Convert" GridPane.columnIndex="4" GridPane.columnSpan="2" GridPane.halignment="CENTER" />
             <ImageView fx:id="farmHouseImageView" fitHeight="78.0" fitWidth="90.0" onMouseClicked="#handleClickFarm" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
             <Label text="Farm House" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="TOP" />
