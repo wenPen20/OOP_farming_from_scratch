@@ -12,7 +12,47 @@
     -fx-opacity: 0.6;
 }
 
-#borderPane {
+/*.gameScenePane{*/
+/*    -fx-border-color: black;*/
+/*    -fx-border-width: 2;*/
+/*    -fx-border-style: solid;*/
+/*    -fx-background-color: grey;*/
+/*    -fx-padding: 10;*/
+/*}*/
+
+.convertPane{
+        -fx-border-color: black;
+        -fx-border-width: 2;
+        -fx-border-style: solid;
+        -fx-background-color: grey;
+        -fx-padding: 10;
+}
+
+.marketPane{
+    -fx-border-color: black;
+    -fx-border-width: 2;
+    -fx-border-style: solid;
+    -fx-background-color: grey;
+    -fx-padding: 10;
+}
+
+.resultPane{
+    -fx-border-color: black;
+    -fx-border-width: 2;
+    -fx-border-style: solid;
+    -fx-background-color: grey;
+    -fx-padding: 10;
+}
+
+.seasonSummaryPane{
+    -fx-border-color: black;
+    -fx-border-width: 2;
+    -fx-border-style: solid;
+    -fx-background-color: grey;
+    -fx-padding: 10;
+}
+
+.gameSceneRootLayoutPane {
     -fx-background-image: url("/resourceGame/images/Summer_Grass.png");
     -fx-background-repeat: no-repeat;
     -fx-background-position: center;
