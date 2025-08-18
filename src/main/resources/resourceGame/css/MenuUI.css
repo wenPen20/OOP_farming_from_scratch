@@ -90,11 +90,10 @@
 }
 
 .howToPlayPane{
-    -fx-border-color: black;
-    -fx-border-width: 2;
-    -fx-border-style: solid;
-    -fx-background-color: grey;
-    -fx-padding: 10;
+    -fx-background-image: url("/resourceGame/images/Green_Grass_Chair_Full.png");
+    -fx-background-repeat: no-repeat;
+    -fx-background-size: cover;
+    -fx-background-position: center center;
 }
 
 .gameModeSelectPane {

@@ -2,7 +2,22 @@
     -fx-font-size: 11pt;
     -fx-font-family: "Segoe UI Semibold";
     -fx-text-fill: black;
-    -fx-opacity: 0.6;
+    -fx-opacity: 1;
+}
+
+.informationLabel {
+    -fx-font-size: 11pt;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: black;
+    -fx-opacity: 1;
+}
+
+.plotLabel {
+    -fx-font-size: 16pt;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: black;
+    -fx-font-style: bold;
+    -fx-opacity: 1;
 }
 
 .text {
@@ -10,6 +25,20 @@
     -fx-font-family: "Segoe UI Semibold";
     -fx-text-fill: black;
     -fx-opacity: 0.6;
+}
+
+.gridPaneResources {
+    -fx-background-image: url("/resourceGame/images/Wood_TransparentBg.png");
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center center;
+    -fx-background-size: cover;
+}
+
+.gridPaneButtons {
+    -fx-background-image: url("/resourceGame/images/Wood_TransparentBg.png");
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center center;
+    -fx-background-size: cover;
 }
 
 /*.gameScenePane{*/

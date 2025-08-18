@@ -144,13 +144,8 @@ class GameSceneController():
 //        print(currentGameData.money.getValue + "\n")
       }
     } else {
-      if gameMode == 1 then {
-        if dialogBoxControl.confirmNextSeason(2) then { // end game free play
-          MainApp.showResult(score, gameMode)
-      } else if gameMode == 2 then {
-          dialogBoxControl.confirmNextSeason(2)
-          MainApp.showResult(score, gameMode)
-        }
+      if dialogBoxControl.confirmNextSeason(2) then {
+        MainApp.showResult(score, gameMode)
       }
     }
   }
