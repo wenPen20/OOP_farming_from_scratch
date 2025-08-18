@@ -66,26 +66,26 @@ class ResultController():
     score.starRating match { // assign star images based on score rating
       case 1 =>
         val goldStars = starList.take(1)
-        goldStars.foreach(_.image = Image("resourceGame/images/Star_Gold.png"))
+        goldStars.foreach(_.image = Image("/resourceGame/images/Star_Gold.png"))
         val greyStars = starList.takeRight(4)
-        greyStars.foreach(_.image = Image("resourceGame/images/Star_Grey.png"))
+        greyStars.foreach(_.image = Image("/resourceGame/images/Star_Grey.png"))
       case 2 =>
         val goldStars = starList.take(2)
-        goldStars.foreach(_.image = Image("resourceGame/images/Star_Gold.png"))
+        goldStars.foreach(_.image = Image("/resourceGame/images/Star_Gold.png"))
         val greyStars = starList.takeRight(3)
-        greyStars.foreach(_.image = Image("resourceGame/images/Star_Grey.png"))
+        greyStars.foreach(_.image = Image("/resourceGame/images/Star_Grey.png"))
       case 3 =>
         val goldStars = starList.take(3)
-        goldStars.foreach(_.image = Image("resourceGame/images/Star_Gold.png"))
+        goldStars.foreach(_.image = Image("/resourceGame/images/Star_Gold.png"))
         val greyStars = starList.takeRight(2)
-        greyStars.foreach(_.image = Image("resourceGame/images/Star_Grey.png"))
+        greyStars.foreach(_.image = Image("/resourceGame/images/Star_Grey.png"))
       case 4 =>
         val goldStars = starList.take(4)
-        goldStars.foreach(_.image = Image("resourceGame/images/Star_Gold.png"))
+        goldStars.foreach(_.image = Image("/resourceGame/images/Star_Gold.png"))
         val greyStars = starList.takeRight(1)
-        greyStars.foreach(_.image = Image("resourceGame/images/Star_Grey.png"))
+        greyStars.foreach(_.image = Image("/resourceGame/images/Star_Grey.png"))
       case 5 =>
-        starList.foreach(_.image = Image("resourceGame/images/Star_Gold.png"))
+        starList.foreach(_.image = Image("/resourceGame/images/Star_Gold.png"))
     }
 
     val timeline = new Timeline() // initialize animation timeline

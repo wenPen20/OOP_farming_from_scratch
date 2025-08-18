@@ -11,6 +11,7 @@ import scalafx.application.JFXApp3.PrimaryStage
 import scalafx.scene.Scene
 import scalafx.Includes.*
 import scalafx.collections.ObservableBuffer
+import scalafx.scene.image.Image
 import scalafx.stage.Modality.{ApplicationModal, WindowModal}
 import scalafx.stage.StageStyle.Undecorated
 import scalafx.stage.{Stage, StageStyle}
@@ -41,7 +42,10 @@ object MainApp extends JFXApp3:
 
     menuStage = Some( new PrimaryStage():
       title = "Farming From Scratch"
+      icons += new Image(getClass.getResource(
+        "/resourceGame/images/Wheat.png").toExternalForm)
       scene = new Scene():
+        stylesheets = Seq("/resourceGame/css/MenuUI.css")
         root = rootLayout
     )
 
@@ -87,6 +91,8 @@ object MainApp extends JFXApp3:
     rootPane = Option(loader.getRoot[javafx.scene.layout.BorderPane]()) //initialize
     menuStage = Some( new PrimaryStage():
       title = "Farming From Scratch"
+      icons += new Image(getClass.getResource(
+        "/resourceGame/images/Wheat.png").toExternalForm)
       scene = new Scene():
         root = rootLayout
       )
@@ -108,6 +114,8 @@ object MainApp extends JFXApp3:
     rootPane = Option(rootLoader.getRoot[javafx.scene.layout.BorderPane]()) //initialize
     gameSceneStage = Some( new PrimaryStage():
       title = "Farming From Scratch"
+      icons += new Image(getClass.getResource(
+        "/resourceGame/images/Wheat.png").toExternalForm)
       scene = new Scene():
         root = rootLayout
       )
