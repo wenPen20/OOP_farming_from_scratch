@@ -52,6 +52,11 @@ class WelcomeController():
   var welcomeStage: Option[Stage] = None
 
   // RETURN PROPERTIES
+  def initializeWelcome(): Unit = {
+    setFocusOnEnter(usernameField, passwordField)
+    setFocusOnEnter(passwordField, startButton)
+  }
+
   def loginPlayer(username: String, password: String): Either[Int, Player] = {
     if (ValidationCheckControl.nullChecking(username) || ValidationCheckControl.nullChecking(password)) {
       Left(1)
@@ -77,12 +82,4 @@ class WelcomeController():
       }
     })
   }
-
-  def initializeWelcome(): Unit = {
-    setFocusOnEnter(usernameField, passwordField)
-    setFocusOnEnter(passwordField, startButton)
-  }
-
-
-
 

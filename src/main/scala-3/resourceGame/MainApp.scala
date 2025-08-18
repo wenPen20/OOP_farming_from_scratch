@@ -76,6 +76,7 @@ object MainApp extends JFXApp3:
       initStyle(Undecorated) // disables minimize, maximize and close button bars.
       title = "Registration"
       scene = new Scene():
+        stylesheets = Seq("/resourceGame/css/MenuUI.css")
         root = pane
     val controller = loader.getController[RegisterController]()
     controller.registerStage = Option(registerWindow)
@@ -96,12 +97,14 @@ object MainApp extends JFXApp3:
       icons += new Image(getClass.getResource(
         "/resourceGame/images/Wheat_Bundled.png").toExternalForm)
       scene = new Scene():
+        stylesheets = Seq("/resourceGame/css/MenuUI.css")
         root = rootLayout
       )
 
     val mainMenuPage = getClass.getResource("/resourceGame/view/MainMenu.fxml")
     val menuLoader = new FXMLLoader(mainMenuPage)
     val pane = menuLoader.load[javafx.scene.layout.AnchorPane]()
+    pane.stylesheets = Seq("/resourceGame/css/MenuUI.css")
     rootPane.foreach(_.setCenter(pane))
     val mainMenuController = menuLoader.getController[MainMenuController]
     // musicControl.loadMusic("")
@@ -120,6 +123,7 @@ object MainApp extends JFXApp3:
       icons += new Image(getClass.getResource(
         "/resourceGame/images/Wheat_Bundled.png").toExternalForm)
       scene = new Scene():
+        stylesheets = Seq("/resourceGame/css/GameSceneUI.css")
         root = rootLayout
       )
     val rootController = rootLoader.getController[GameSceneRootLayoutController]
@@ -127,6 +131,7 @@ object MainApp extends JFXApp3:
     val gameScenePage = getClass.getResource("/resourceGame/view/GameScene.fxml")
     val loader = new FXMLLoader(gameScenePage)
     val pane = loader.load[javafx.scene.layout.AnchorPane]()
+    pane.stylesheets = Seq("/resourceGame/css/GameSceneUI.css")
     rootPane.foreach(_.setCenter(pane))
     gameSceneController = loader.getController[GameSceneController]
     gameSceneController.gameMode = gameModeNumber
@@ -146,6 +151,7 @@ object MainApp extends JFXApp3:
       initStyle(Undecorated) // disables minimize, maximize and close button bars.
       title = "Game Settings"
       scene = new Scene():
+        stylesheets = Seq("/resourceGame/css/MenuUI.css")
         root = pane
     val controller = loader.getController[GameSettingsController]()
     controller.gameSettingsStage = Option(gameSettingsWindow)
@@ -176,6 +182,7 @@ object MainApp extends JFXApp3:
       initModality(WindowModal)
       title = "How To Play"
       scene = new Scene():
+        stylesheets = Seq("/resourceGame/css/MenuUI.css")
         root = pane
     val controller = loader.getController[HowToPlayController]()
     controller.howToPlayStage = Option(howToPlayWindow)
@@ -193,6 +200,7 @@ object MainApp extends JFXApp3:
       initStyle(Undecorated) // disables minimize, maximize and close button bars.
       title = "Main Menu"
       scene = new Scene():
+        stylesheets = Seq("/resourceGame/css/MenuUI.css")
         root = pane
     val controller = loader.getController[AboutController]()
     controller.aboutStage = Option(aboutWindow)
@@ -211,6 +219,7 @@ object MainApp extends JFXApp3:
       initStyle(Undecorated) // disables minimize, maximize and close button bars.
       title = "Select Game Mode"
       scene = new Scene():
+        stylesheets = Seq("/resourceGame/css/MenuUI.css")
         root = pane
     val controller = loader.getController[GameModeSelectController]()
     controller.gameModeSelectStage = Option(gameModeSelectWindow)
@@ -229,6 +238,7 @@ object MainApp extends JFXApp3:
       initStyle(Undecorated) // disables minimize, maximize and close button bars.
       title = "Market"
       scene = new Scene():
+        stylesheets = Seq("/resourceGame/css/GameSceneUI.css")
         root = pane
     val controller = loader.getController[MarketController]()
     controller.mainController = gameSceneController
@@ -250,6 +260,7 @@ object MainApp extends JFXApp3:
       initStyle(Undecorated) // disables minimize, maximize and close button bars.
       title = "Convert"
       scene = new Scene():
+        stylesheets = Seq("/resourceGame/css/GameSceneUI.css")
         root = pane
     val controller = loader.getController[ConvertController]()
     controller.mainController = gameSceneController
@@ -271,6 +282,7 @@ object MainApp extends JFXApp3:
       initStyle(Undecorated) // disables minimize, maximize and close button bars.
       title = "Season Summary"
       scene = new Scene():
+        stylesheets = Seq("/resourceGame/css/GameSceneUI.css")
         root = pane
     val controller = loader.getController[SeasonSummaryController]()
     controller.seasonSummaryStage = Option(seasonSummaryWindow)
@@ -291,6 +303,7 @@ object MainApp extends JFXApp3:
       initStyle(Undecorated) // disables minimize, maximize and close button bars.
       title = "Result Screen"
       scene = new Scene():
+        stylesheets = Seq("/resourceGame/css/GameSceneUI.css")
         root = pane
     val controller = loader.getController[ResultController]()
     controller.resultStage = Option(resultWindow)
