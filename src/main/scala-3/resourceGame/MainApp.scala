@@ -60,6 +60,7 @@ object MainApp extends JFXApp3:
     val welcomePage = getClass.getResource("/resourceGame/view/Welcome.fxml")
     val loader = new FXMLLoader(welcomePage)
     val pane = loader.load[javafx.scene.layout.AnchorPane]()
+    pane.stylesheets = Seq("/resourceGame/css/MenuUI.css")
     rootPane.foreach(_.setCenter(pane))
     val controller = loader.getController[WelcomeController]()
       controller.initializeWelcome()

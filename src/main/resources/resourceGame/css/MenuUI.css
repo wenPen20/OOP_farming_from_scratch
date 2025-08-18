@@ -1,0 +1,56 @@
+.label {
+    -fx-font-size: 11pt;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: black;
+    -fx-opacity: 0.6;
+}
+
+.text {
+    -fx-font-size: 11pt;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: black;
+    -fx-opacity: 1;
+}
+
+.welcomeLabel {
+    -fx-font-size: 11pt;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: black;
+    -fx-opacity: 0.6;
+}
+
+.button {
+    /* Base wood color and texture */
+    -fx-background-color:
+            linear-gradient(to bottom, #8B4513, #A0522D);/* Darker to lighter brown for depth */
+    -fx-background-size: cover; /* Ensure texture covers the button */
+    -fx-background-insets: 0;
+    -fx-background-radius: 5; /* Slightly rounded corners for a softer look */
+
+    /* Text styling */
+    -fx-text-fill: #FFFFFF; /* White or light text for contrast */
+    -fx-font-family: "sans-serif, Segoe UI Semibold"; /* A font that complements the rustic look */
+    -fx-font-size: 16px;
+
+    /* Border for definition */
+    -fx-border-color: #5C4033; /* Darker brown for the border */
+    -fx-border-width: 2px;
+    -fx-border-radius: 5;
+
+    /* Shadow for depth */
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 10, 0, 0, 2);
+}
+
+.button:hover {
+    /* Lighter shade on hover for interaction feedback */
+    -fx-background-color:
+            linear-gradient(to bottom, #A0522D, #C08040)
+}
+
+.button:pressed {
+    /* Darker shade and slight offset on press */
+    -fx-background-color:
+            linear-gradient(to bottom, #5C4033, #8B4513);
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 5, 0, 0, 0); /* Smaller shadow */
+    -fx-translate-y: 1px; /* Slight downward shift */
+}
