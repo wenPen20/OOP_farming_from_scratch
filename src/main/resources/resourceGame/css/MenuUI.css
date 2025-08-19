@@ -24,6 +24,7 @@
     -fx-background-color: linear-gradient(to bottom, #8B4513, #A0522D);
     -fx-text-fill: white;
     -fx-font-family: "Marker Felt";
+    -fx-font-weight: bold;
 
     -fx-border-color: #5C4033; /* Darker brown for the border */
     -fx-border-width: 2px;
@@ -94,7 +95,7 @@
 .registerTitle {
     -fx-font-size: 24pt;
     -fx-font-family: "Comic Sans MS";
-    -fx-text-fill: black;
+    -fx-font-weight: bold;
     -fx-fill: gold ;
     -fx-stroke: black;
     -fx-stroke-width: 2px;
@@ -122,7 +123,7 @@
 }
 
 .mainMenuPane {
-    -fx-background-image: url("/resourceGame/images/Main_Menu2.png");
+    -fx-background-image: url("/resourceGame/images/Main_Menu3.png");
     -fx-background-repeat: no-repeat;
     -fx-background-position: center center;
     -fx-background-size: contain;

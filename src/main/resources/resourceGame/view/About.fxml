@@ -61,7 +61,7 @@
                </children>
             </GridPane>
             <Button onAction="#handleBack" text="_Back" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
-            <Label text="Credits:  @funkyzomb" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+            <Label text="Credits:  @funkyzombi" GridPane.columnIndex="2" GridPane.rowIndex="2" />
             <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
                <image>
                   <Image url="@../images/instagram%20icon.png" />

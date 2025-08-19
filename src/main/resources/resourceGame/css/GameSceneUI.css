@@ -1,24 +1,9 @@
-.label {
-    -fx-font-size: 11pt;
-    -fx-font-family: "Segoe UI Semibold";
-    -fx-text-fill: black;
-    -fx-opacity: 1;
-}
-
-.informationLabel {
-    -fx-font-size: 11pt;
-    -fx-font-family: "Segoe UI Semibold";
-    -fx-text-fill: black;
-    -fx-opacity: 1;
-}
-
-.plotLabels {
-    -fx-font-size: 16pt;
-    -fx-font-weight: bold;
-    -fx-font-family: "Segoe UI Semibold";
-    -fx-text-fill: black;
-    -fx-opacity: 1;
-}
+/*.label {*/
+/*    -fx-font-size: 11pt;*/
+/*    -fx-font-family: "Segoe UI Semibold";*/
+/*    -fx-text-fill: black;*/
+/*    -fx-opacity: 1;*/
+/*}*/
 
 .text {
     -fx-font-size: 11pt;
@@ -27,15 +12,57 @@
     -fx-opacity: 1;
 }
 
+.gridPaneResources .sideInformationLabel {
+    -fx-font-size: 11pt;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-font-weight: bold;
+    -fx-fill: black;
+    -fx-opacity: 1;
+
+    -fx-effect: dropshadow(gaussian, white, 2, 0, 0, 0);
+}
+
+.gridPaneResources .informationLabel {
+    -fx-font-size: 11pt;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: gold;
+    -fx-font-weight: bold;
+
+    -fx-effect: dropshadow(gaussian, black, 2, 0, 0, 0);
+}
+
+.gridPaneButtons .quotaLabel {
+    -fx-font-size: 11pt;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: gold;
+    -fx-font-weight: bold;
+
+    -fx-effect: dropshadow(gaussian, black, 2, 0, 0, 0);
+}
+
+.plotLabels {
+    -fx-font-size: 16pt;
+    -fx-font-weight: bold;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: black;
+    -fx-opacity: 1;
+
+    -fx-effect: dropshadow(gaussian, white, 2, 0, 0, 0);
+}
+
+.gridPanePlot {
+    /*-fx-background-color: rgba(100,100,100,0.2);*/
+}
+
 .gridPaneResources {
-    -fx-background-image: url("/resourceGame/images/Wood_TransparentBg.png");
+    -fx-background-image: url("/resourceGame/images/Wood_TransparentBg_Shortest_Skinnier.png");
     -fx-background-repeat: no-repeat;
     -fx-background-position: center center;
     -fx-background-size: cover;
 }
 
 .gridPaneButtons {
-    -fx-background-image: url("/resourceGame/images/Wood_TransparentBg.png");
+    -fx-background-image: url("/resourceGame/images/Wood_TransparentBg_Shortest.png");
     -fx-background-repeat: no-repeat;
     -fx-background-position: center center;
     -fx-background-size: cover;
@@ -57,12 +84,78 @@
         -fx-padding: 10;
 }
 
+.gridPaneMarket{
+    -fx-background-color: rgba(125,125,125,0.8);
+}
+
+
+
 .marketPane{
-    -fx-border-color: black;
-    -fx-border-width: 2;
-    -fx-border-style: solid;
-    -fx-background-color: grey;
-    -fx-padding: 10;
+    -fx-background-image: url("/resourceGame/images/Market_Background_With_Su2.png");
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center center;
+    -fx-background-size: cover;
+
+    -fx-border-color: grey;
+    -fx-border-width: 5px;
+}
+
+.marketTitle {
+    -fx-font-size: 24pt;
+    -fx-font-family: "Comic Sans MS";
+    -fx-font-weight: bold;
+    -fx-fill: gold ;
+    -fx-stroke: black;
+    -fx-stroke-width: 2px;
+    -fx-opacity: 1;
+}
+
+.gridPaneMarket .seasonBonusText {
+    -fx-font-size: 11pt;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: gold;
+    -fx-font-weight: bold;
+
+    -fx-effect: dropshadow(gaussian, black, 2, 0, 0, 0);
+    -fx-opacity: 1;
+}
+
+.gridPaneMarket .stockAndQuantityLabel {
+    -fx-font-size: 12pt;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+
+    -fx-effect: dropshadow(gaussian, black, 3, 0, 0, 0);
+    -fx-opacity: 1;
+}
+
+.gridPaneMarket .marketHeaderLabel {
+    -fx-font-size: 12pt;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: black;
+    -fx-font-weight: bold;
+
+    -fx-effect: dropshadow(gaussian, white, 2, 0, 0, 0);
+}
+
+.gridPaneMarket .marketCategoryLabel {
+    -fx-font-size: 14pt;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: black;
+    -fx-font-weight: bold;
+
+    -fx-effect: dropshadow(gaussian, white, 2, 0, 0, 0);
+}
+
+.gridPaneMarket .marketDisplayLabel {
+    -fx-font-size: 12pt;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: gold;
+    -fx-font-weight: bold;
+
+    -fx-effect: dropshadow(gaussian, black, 2, 0, 0, 0);
+    -fx-opacity: 1;
 }
 
 .resultPane{
