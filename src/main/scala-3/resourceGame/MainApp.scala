@@ -24,15 +24,15 @@ object MainApp extends JFXApp3:
   Database.setupDB()
   var currentPlayer: Player = _
 
-  var musicControl = SoundControl
+  var musicControl: SoundControl.type = SoundControl
 
   val playerData = new ObservableBuffer[Player]()
 
   // setup stage variables
-  var rootPane: Option[javafx.scene.layout.BorderPane] = None
-  var menuStage: Option[Stage] = _
-  var gameSceneStage: Option[Stage] = _
-  var gameSceneController: GameSceneController = _
+  private var rootPane: Option[javafx.scene.layout.BorderPane] = None
+  private var menuStage: Option[Stage] = _
+  private var gameSceneStage: Option[Stage] = _
+  private var gameSceneController: GameSceneController = _
 
   override def start(): Unit = {
 
@@ -183,6 +183,8 @@ object MainApp extends JFXApp3:
     val howToPlayWindow = new Stage():
       initOwner(stage)
       initModality(WindowModal)
+      icons += new Image(getClass.getResource(
+        "/resourceGame/images/Wheat_Bundled.png").toExternalForm)
       title = "How To Play"
       scene = new Scene():
         stylesheets = Seq("/resourceGame/css/MenuUI.css")

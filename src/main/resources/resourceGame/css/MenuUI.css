@@ -141,6 +141,28 @@
 /*    -fx-background-size: contain;*/
 /*}*/
 
+.gameSettingsGridPane .slider .thumb {
+    -fx-border-color: #5C4033;
+    -fx-border-width: 2px;
+    -fx-border-radius: 10px;
+
+    -fx-background-color:
+            linear-gradient(to bottom, #8B4513, #A0522D);
+    -fx-background-radius: 50%;
+    -fx-pref-width: 14px;
+    -fx-pref-height: 14px;
+}
+
+.gameSettingsGridPane .slider .thumb:hover {
+    -fx-background-color:
+            linear-gradient(to bottom, #A0522D, #C08040)
+}
+
+.gameSettingsGridPane .slider .thumb:pressed {
+    -fx-background-color:
+            linear-gradient(to bottom, #5C4033, #8B4513);
+}
+
 .aboutPane {
     -fx-background-color: saddlebrown;
     -fx-padding: 10;
@@ -170,7 +192,7 @@
     -fx-padding: 10;
 }
 
-#gameSettingsGridPane{
+.gameSettingsGridPane{
     -fx-background-image: url("/resourceGame/images/Wood_TransparentBg.png");
     -fx-background-repeat: no-repeat;
     -fx-background-position: center center;
