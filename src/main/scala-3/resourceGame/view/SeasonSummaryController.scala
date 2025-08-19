@@ -34,7 +34,7 @@ class SeasonSummaryController():
     seasonalScoreLabel.text <== StringProperty("").delegate
 
     val timeline = new Timeline() // initialize animation timeline
-    val lines = score.toSeasonSummaryString().split("\n") // split the print lines
+    val lines = score.toSeasonSummaryString.split("\n") // split the print lines
     var displayText = ""
     var delay = 0.0 // delay time for each line
 

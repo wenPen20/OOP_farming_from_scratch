@@ -90,7 +90,7 @@ class ResultController():
     }
 
     val timeline = new Timeline() // initialize animation timeline
-    val lines = score.toResultString().split("\n") // split the print lines
+    val lines = score.toResultString.split("\n") // split the print lines
     var displayText = ""
     var delay = 0.0 // delay time for each line
 

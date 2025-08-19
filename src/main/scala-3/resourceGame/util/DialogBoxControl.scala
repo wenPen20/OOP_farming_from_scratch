@@ -5,10 +5,6 @@ import resourceGame.model.{AnimalPlot, BuildingPlot, FarmPlot, Plot}
 import scalafx.scene.control.{Alert, ButtonType}
 
 object DialogBoxControl:
-
-//  def handleExitClose(exitNum: Int, dialogType: Int): Boolean = {
-//    
-//  }
   
   def registrationLoginDialog(dialogNum : Int, dialogType: Int): Unit = {
     var headText: String = ""

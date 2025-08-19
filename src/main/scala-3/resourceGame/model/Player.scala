@@ -91,7 +91,7 @@ object Player extends Database:
 
   end apply
 
-  def initializeTable() =
+  def initializeTable(): Boolean =
     DB autoCommit { implicit session =>
       sql"""
           CREATE TABLE player (

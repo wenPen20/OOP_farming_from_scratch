@@ -1,21 +1,19 @@
 package resourceGame.model
 
-import scalafx.beans.property.StringProperty
-
 class Score():
   var totalScore: Int = 0
   var seasonalScore: Int = 0
 
-  var currentMoneyScore: Int = 0
-  var currentWaterScore: Int = 0
-  var currentFodderScore: Int = 0
-  var seasonCountScore: Int = 0
-  var cropsHarvestedScore: Int = 0
-  var animalsMaintainedScore: Int = 0
-  var animalProduceScore: Int = 0
-  var plotsDevelopedScore: Int = 0
-  var itemsSoldScore: Int = 0
-  var itemsConvertedScore: Int = 0
+  private var currentMoneyScore: Int = 0
+  private var currentWaterScore: Int = 0
+  private var currentFodderScore: Int = 0
+  private var seasonCountScore: Int = 0
+  private var cropsHarvestedScore: Int = 0
+  private var animalsMaintainedScore: Int = 0
+  private var animalProduceScore: Int = 0
+  private var plotsDevelopedScore: Int = 0
+  private var itemsSoldScore: Int = 0
+  private var itemsConvertedScore: Int = 0
 
   var currentGameData: GameData = _ // keep a reference of currentGameData in Score
   
@@ -79,7 +77,7 @@ class Score():
     s"Items Sold Score: $itemsSoldScore \n" +
     s"Items Converted Score: $itemsConvertedScore \n"
 
-  def toResultString(): String = // String needed in results screen
+  def toResultString: String = // String needed in results screen
     s"Money: $currentMoneyScore \n" +
     s"Water: $currentWaterScore \n" +
     s"Fodder: $currentFodderScore \n" +
@@ -91,7 +89,7 @@ class Score():
     s"Items Sold: $itemsSoldScore \n" +
     s"Items Converted: $itemsConvertedScore \n"
 
-  def toSeasonSummaryString(): String = {
+  def toSeasonSummaryString: String = {
     s"Current Season: ${currentGameData.seasonCount} \n\n" +
     s"Cumulative Crops Harvested: ${currentGameData.totalCropsHarvested} \n" +
     s"Cumulative Animal Products Made: ${currentGameData.totalAnimalProduceMade} \n" +

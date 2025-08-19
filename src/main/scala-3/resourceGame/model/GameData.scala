@@ -38,11 +38,11 @@ abstract class GameData():
     this.finalScore.set(template.finalScore.value)
     this.plotData = template.plotData
     this.currentCrops = template.currentCrops.clone() // .clone() prevent referencing same contents, suggested by chatGPT
-    this.trackCurrentCrops = template.trackCurrentCrops.clone() // .clone() prevent referencing same contents, suggested by chatGPT
+    this.trackCurrentCrops = template.trackCurrentCrops.clone() 
     this.totalCropsHarvested = template.totalCropsHarvested
-    this.currentAnimals = template.currentAnimals.clone() // .clone() prevent referencing same contents, suggested by chatGPT
-    this.currentAnimalProduce = template.currentAnimalProduce.clone() // .clone() prevent referencing same contents, suggested by chatGPT
-    this.trackCurrentAnimals = template.trackCurrentAnimals.clone() // .clone() prevent referencing same contents, suggested by chatGPT
+    this.currentAnimals = template.currentAnimals.clone() 
+    this.currentAnimalProduce = template.currentAnimalProduce.clone() 
+    this.trackCurrentAnimals = template.trackCurrentAnimals.clone() 
     this.totalAnimalsMaintainedPerSeason = template.totalAnimalsMaintainedPerSeason
     this.totalAnimalProduceMade = template.totalAnimalProduceMade
     this.totalPlotsDeveloped = template.totalPlotsDeveloped
