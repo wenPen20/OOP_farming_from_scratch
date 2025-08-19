@@ -2,7 +2,14 @@
     -fx-font-size: 11pt;
     -fx-font-family: "Segoe UI Semibold";
     -fx-text-fill: black;
-    -fx-opacity: 0.6;
+    -fx-opacity: 1;
+}
+
+.aboutPane .aboutLabel {
+    -fx-font-size: 11pt;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: white;
+    -fx-opacity: 1;
 }
 
 .text {
@@ -12,80 +19,168 @@
     -fx-opacity: 1;
 }
 
+.text-field {
+    -fx-font-size: 11pt;
+    -fx-background-color: linear-gradient(to bottom, #8B4513, #A0522D);
+    -fx-text-fill: white;
+    -fx-font-family: "Marker Felt";
+
+    -fx-border-color: #5C4033; /* Darker brown for the border */
+    -fx-border-width: 2px;
+    -fx-border-radius: 5;
+}
+
 /*Title styles*/
 .welcomeTitle {
     -fx-font-size: 36pt;
-    -fx-font-family: "Segoe UI Semibold";
-    -fx-text-fill: black;
-    -fx-opacity: 0.6;
+    -fx-font-family: "Comic Sans MS";
+    -fx-font-weight: bold;
+    -fx-fill: gold ;
+    -fx-stroke: black;
+    -fx-stroke-width: 2px;
+    -fx-opacity: 1;
 }
 
 .aboutTitle {
     -fx-font-size: 24pt;
-    -fx-font-family: "Segoe UI Semibold";
-    -fx-text-fill: black;
-    -fx-opacity: 0.6;
+    -fx-font-family: "Comic Sans MS";
+    -fx-font-weight: bold;
+    -fx-fill: gold ;
+    -fx-stroke: black;
+    -fx-stroke-width: 2px;
+    -fx-opacity: 1;
+}
+
+.settingsTitle {
+    -fx-font-size: 24pt;
+    -fx-font-family: "Comic Sans MS";
+    -fx-font-weight: bold;
+    -fx-fill: gold ;
+    -fx-stroke: black;
+    -fx-stroke-width: 2px;
+    -fx-opacity: 1;
+}
+
+.howToPlayTitle{
+    -fx-font-size: 24pt;
+    -fx-font-family: "Comic Sans MS";
+    -fx-font-weight: bold;
+    -fx-fill: gold ;
+    -fx-stroke: black;
+    -fx-stroke-width: 2px;
+    -fx-opacity: 1;
+}
+
+.gameModeSelectTitle {
+    -fx-font-size: 24pt;
+    -fx-font-family: "Comic Sans MS";
+    -fx-font-weight: bold;
+    -fx-fill: gold ;
+    -fx-stroke: black;
+    -fx-stroke-width: 2px;
+    -fx-opacity: 1;
+}
+
+.leaderboardTitle {
+    -fx-font-size: 24pt;
+    -fx-font-family: "Comic Sans MS";
+    -fx-font-weight: bold;
+    -fx-fill: gold ;
+    -fx-stroke: black;
+    -fx-stroke-width: 2px;
+    -fx-opacity: 1;
 }
 
 .registerTitle {
     -fx-font-size: 24pt;
-    -fx-font-family: "Segoe UI Semibold";
+    -fx-font-family: "Comic Sans MS";
     -fx-text-fill: black;
-    -fx-opacity: 0.6;
+    -fx-fill: gold ;
+    -fx-stroke: black;
+    -fx-stroke-width: 2px;
+    -fx-opacity: 1;
 }
 
 .mainMenuTitle {
     -fx-font-size: 32pt;
-    -fx-font-family: "Segoe UI Semibold";
+    -fx-font-family: "Comic Sans MS";
+    -fx-font-weight: bold;
     -fx-text-fill: black;
-    -fx-opacity: 0.6;
+    -fx-fill: gold ;
+    -fx-stroke: black;
+    -fx-stroke-width: 2px;
+    -fx-opacity: 1;
 }
 /* window/pane styles */
-/*.welcomePane {*/
-/*    -fx-border-color: black;*/
-/*    -fx-border-width: 2;*/
-/*    -fx-border-style: solid;*/
-/*    -fx-background-color: grey;*/
-/*    -fx-padding: 10;*/
-/*}*/
+.welcomePane {
+    -fx-background-image: url("/resourceGame/images/Wood_TransparentBg.png");
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center center;
+    -fx-background-size: contain;
 
-/*.mainMenuPane {*/
-/*    -fx-border-color: black;*/
-/*    -fx-border-width: 2;*/
-/*    -fx-border-style: solid;*/
-/*    -fx-background-color: grey;*/
-/*    -fx-padding: 10;*/
+    -fx-padding: 10;
+}
+
+.mainMenuPane {
+    -fx-background-image: url("/resourceGame/images/Main_Menu2.png");
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center center;
+    -fx-background-size: contain;
+    -fx-padding: 10;
+}
+
+/*#mainMenuGridPane{*/
+/*    -fx-background-image: url("/resourceGame/images/Wood_TransparentBg_Vertical.png");*/
+/*    -fx-background-repeat: no-repeat;*/
+/*    -fx-background-position: center center;*/
+/*    -fx-background-size: contain;*/
 /*}*/
 
 .aboutPane {
-    -fx-border-color: black;
-    -fx-border-width: 2;
-    -fx-border-style: solid;
-    -fx-background-color: grey;
+    -fx-background-color: saddlebrown;
     -fx-padding: 10;
+}
+
+#aboutGridPane {
+    -fx-background-image: url("/resourceGame/images/Wood_TransparentBg.png");
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center center;
+    -fx-background-size: auto;
 }
 
 .registerPane {
-    -fx-border-color: black;
-    -fx-border-width: 2;
-    -fx-border-style: solid;
-    -fx-background-color: grey;
+    -fx-background-color: saddlebrown;
     -fx-padding: 10;
+}
+
+#registerGridPane {
+    -fx-background-image: url("/resourceGame/images/Wood_TransparentBg.png");
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center center;
+    -fx-background-size: auto;
 }
 
 .gameSettingsPane{
-    -fx-border-color: black;
-    -fx-border-width: 2;
-    -fx-border-style: solid;
-    -fx-background-color: grey;
+    -fx-background-color: saddlebrown;
     -fx-padding: 10;
 }
 
+#gameSettingsGridPane{
+    -fx-background-image: url("/resourceGame/images/Wood_TransparentBg.png");
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center center;
+    -fx-background-size: auto;
+}
+
 .leaderboardPane{
-    -fx-border-color: black;
-    -fx-border-width: 2;
-    -fx-border-style: solid;
-    -fx-background-color: grey;
+    -fx-background-image: url("/resourceGame/images/Wood_TransparentBg.png");
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center center;
+    -fx-background-size: auto;
+
+    -fx-border-width: 10px;
+    -fx-border-color: saddlebrown;
+
     -fx-padding: 10;
 }
 
@@ -97,11 +192,15 @@
 }
 
 .gameModeSelectPane {
-    -fx-border-color: black;
-    -fx-border-width: 2;
-    -fx-border-style: solid;
-    -fx-background-color: grey;
+    -fx-background-color: saddlebrown;
     -fx-padding: 10;
+}
+
+#gameModeSelectGridPane {
+    -fx-background-image: url("/resourceGame/images/Wood_TransparentBg.png");
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center center;
+    -fx-background-size: auto;
 }
 
 .menuRootLayoutPane {

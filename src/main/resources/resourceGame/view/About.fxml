@@ -2,37 +2,73 @@
 
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="200.0" prefWidth="300.0" styleClass="aboutPane" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="resourceGame.view.AboutController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="650.0" styleClass="aboutPane" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="resourceGame.view.AboutController">
    <children>
-      <GridPane layoutX="38.0" layoutY="35.0" prefHeight="130.0" prefWidth="223.0" AnchorPane.leftAnchor="40.0" AnchorPane.topAnchor="35.0">
+      <GridPane id="aboutGridPane" prefHeight="400.0" prefWidth="500.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
         <columnConstraints>
-          <ColumnConstraints hgrow="SOMETIMES" maxWidth="59.9999755859375" minWidth="10.0" prefWidth="59.9999755859375" />
-          <ColumnConstraints hgrow="SOMETIMES" maxWidth="75.79998779296875" minWidth="10.0" prefWidth="70.4000244140625" />
+          <ColumnConstraints hgrow="SOMETIMES" maxWidth="93.5999755859375" minWidth="10.0" prefWidth="31.799985885620117" />
+          <ColumnConstraints hgrow="SOMETIMES" maxWidth="404.79998779296875" minWidth="10.0" prefWidth="404.79998779296875" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="243.19992675781248" minWidth="10.0" prefWidth="186.4000122070313" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="213.79998779296875" minWidth="10.0" prefWidth="19.2000732421875" />
         </columnConstraints>
         <rowConstraints>
-            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          <RowConstraints maxHeight="111.99999618530273" minHeight="10.0" prefHeight="71.20000839233398" vgrow="SOMETIMES" />
+          <RowConstraints maxHeight="355.7999969482422" minHeight="10.0" prefHeight="353.40003356933596" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="313.39996337890625" minHeight="10.0" prefHeight="39.799966430664085" vgrow="SOMETIMES" />
+          <RowConstraints maxHeight="172.79998168945315" minHeight="45.40003662109376" prefHeight="45.40003662109376" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
-            <Text strokeType="OUTSIDE" strokeWidth="0.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="V1" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Wen Pin" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Farming From Scratch" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-            <Label text="Product" GridPane.rowIndex="1" />
-            <Label layoutX="10.0" layoutY="41.0" text="Version" GridPane.rowIndex="2" />
-            <Label layoutX="10.0" layoutY="68.0" text="Author" GridPane.rowIndex="3" />
+            <ImageView id="suImageDefault" fitHeight="350.0" fitWidth="300.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.valignment="BOTTOM">
+               <image>
+                  <Image url="@../images/Su.png" />
+               </image>
+            </ImageView>
+            <GridPane GridPane.columnIndex="1" GridPane.rowIndex="1">
+              <columnConstraints>
+                <ColumnConstraints hgrow="SOMETIMES" maxWidth="87.99998512268067" minWidth="10.0" prefWidth="79.19999732971192" />
+                <ColumnConstraints hgrow="SOMETIMES" maxWidth="333.20001220703125" minWidth="10.0" prefWidth="269.2000026702881" />
+              </columnConstraints>
+              <rowConstraints>
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+              </rowConstraints>
+               <children>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" GridPane.columnIndex="1" />
+                  <Label text="Product" GridPane.valignment="TOP" />
+                  <Label layoutX="10.0" layoutY="41.0" text="App Version" GridPane.rowIndex="1" GridPane.valignment="TOP" />
+                  <Label layoutX="10.0" layoutY="68.0" text="Author" />
+                  <Label layoutX="10.0" layoutY="105.0" text="ScalaFX" GridPane.rowIndex="1" GridPane.valignment="BOTTOM" />
+                  <Label layoutX="10.0" layoutY="175.0" text="Scala" GridPane.rowIndex="1" />
+                  <Label layoutX="10.0" layoutY="80.0" text="Description" GridPane.rowIndex="2" GridPane.valignment="CENTER" />
+                  <Label layoutX="10.0" layoutY="188.0" styleClass="aboutLabel" text="You have been hired! Your role is to manage Aunty Su's (right) new farm in Di Yu Valley. " wrapText="true" GridPane.columnSpan="2" GridPane.rowIndex="2" GridPane.rowSpan="2" GridPane.valignment="CENTER" />
+                  <Label styleClass="aboutLabel" text="Farming from Scratch is a farming game, managing resources given to the player from the start to building up a proper farm area, by developing the land, selling resources, and surviving passing seasons. " wrapText="true" GridPane.columnSpan="2" GridPane.rowIndex="3" GridPane.rowSpan="2" GridPane.valignment="CENTER" />
+                  <Label layoutX="10.0" layoutY="204.0" styleClass="aboutLabel" text="Farming From Scratch" wrapText="true" GridPane.columnIndex="1" GridPane.valignment="TOP" />
+                  <Label layoutX="98.0" layoutY="10.0" styleClass="aboutLabel" text="Wen Pin @24014086" wrapText="true" GridPane.columnIndex="1" />
+                  <Label layoutX="98.0" layoutY="36.0" styleClass="aboutLabel" text="V1.00.00" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1" GridPane.valignment="TOP" />
+                  <Label layoutX="98.0" layoutY="80.0" styleClass="aboutLabel" text="V3.3.4" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <Label layoutX="98.0" layoutY="107.0" styleClass="aboutLabel" text="V21.0.0-R32" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1" GridPane.valignment="BOTTOM" />
+               </children>
+            </GridPane>
+            <Button onAction="#handleBack" text="_Back" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
+            <Label text="Credits:  @funkyzomb" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+            <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
+               <image>
+                  <Image url="@../images/instagram%20icon.png" />
+               </image>
+            </ImageView>
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="aboutTitle" text="About" GridPane.columnIndex="1" />
          </children>
       </GridPane>
-      <Button layoutX="243.0" layoutY="153.0" onAction="#handleBack" text="_Back" AnchorPane.bottomAnchor="21.400000000000006" AnchorPane.rightAnchor="16.19999999999999" />
-      <Label layoutX="40.0" layoutY="14.0" styleClass="aboutTitle" text="About" />
    </children>
 </AnchorPane>

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
 <?import javafx.scene.image.Image?>
@@ -10,6 +9,7 @@
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.text.Text?>
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" styleClass="howToPlayPane" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="resourceGame.view.HowToPlayController">
    <children>
@@ -19,12 +19,12 @@
             <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
         </columnConstraints>
         <rowConstraints>
-          <RowConstraints maxHeight="194.79999389648438" minHeight="10.0" prefHeight="38.4000129699707" vgrow="SOMETIMES" />
-          <RowConstraints maxHeight="561.5999870300293" minHeight="10.0" prefHeight="549.8000122070313" vgrow="SOMETIMES" />
-            <RowConstraints maxHeight="561.5999870300293" minHeight="10.0" prefHeight="39.39998779296877" vgrow="SOMETIMES" />
+          <RowConstraints maxHeight="194.79999389648438" minHeight="10.0" prefHeight="52.40001220703125" vgrow="SOMETIMES" />
+          <RowConstraints maxHeight="561.5999870300293" minHeight="10.0" prefHeight="504.39998779296883" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="561.5999870300293" minHeight="10.0" prefHeight="44.4000244140625" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
-            <TabPane prefHeight="200.0" prefWidth="200.0" tabClosingPolicy="UNAVAILABLE" GridPane.columnSpan="2" GridPane.rowIndex="1">
+            <TabPane prefHeight="200.0" prefWidth="200.0" tabClosingPolicy="UNAVAILABLE" GridPane.columnSpan="2" GridPane.rowIndex="1" GridPane.rowSpan="2">
               <tabs>
                 <Tab text="Game Basics">
                   <content>
@@ -45,7 +45,7 @@
                                  <children>
                                     <ImageView fitHeight="500.0" fitWidth="500.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER">
                                        <image>
-                                          <Image url="@../images/Unlock_Tree_TransparentBg.png" />
+                                          <Image url="@../images/Unlock_Tree.png" />
                                        </image>
                                     </ImageView>
                                  </children>
@@ -68,7 +68,7 @@
                                  <children>
                                     <ImageView fitHeight="500.0" fitWidth="500.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER">
                                        <image>
-                                          <Image url="@../images/Information_Tab_TransparentBg.png" />
+                                          <Image url="@../images/Information_Tab.png" />
                                        </image>
                                     </ImageView>
                                  </children>
@@ -79,7 +79,6 @@
                   </Tab>
               </tabs>
             </TabPane>
-            <Label text="Tutorials" GridPane.columnSpan="2" GridPane.halignment="CENTER" />
             <GridPane GridPane.columnIndex="1" GridPane.rowIndex="2">
               <columnConstraints>
                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -92,6 +91,7 @@
                   <RowConstraints />
                </rowConstraints>
             </GridPane>
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="howToPlayTitle" text="How to Play" GridPane.columnSpan="2" GridPane.halignment="CENTER" />
          </children>
       </GridPane>
    </children>

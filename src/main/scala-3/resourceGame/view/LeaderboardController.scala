@@ -23,7 +23,7 @@ class LeaderboardController():
 
   def initializeLeaderboard() = {
     // initialize table's cell values
-    leaderboardTable.items = MainApp.playerData
+    leaderboardTable.items = MainApp.playerData.sortBy(-_.highestScore.value)
     // initialize column's cell values
     playerColumn.cellValueFactory = {
       _.value.username
