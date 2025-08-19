@@ -215,6 +215,53 @@
     -fx-background-position: center center;
 }
 
+.gridPaneLeaderboard .bestFarmerText {
+    -fx-font-size: 11pt;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-fill: black;
+    -fx-opacity: 1;
+}
+
+.gridPaneLeaderboard .bestFarmerLabel {
+    -fx-font-size: 14pt;
+    -fx-font-family: "Comic Sans MS";
+    -fx-font-weight: bold;
+    -fx-text-fill: gold ;
+    -fx-opacity: 1;
+
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 10, 0, 0, 2);
+}
+
+.leaderboardTable {
+    -fx-border-color: #5C4033;
+    -fx-border-width: 2px;
+}
+
+.leaderboardTable .text {
+    -fx-font-size: 11pt;
+    -fx-font-family: "Comic Sans MS";
+    -fx-font-weight: bold;
+    -fx-fill: gold ;
+    -fx-opacity: 1;
+}
+
+.columnLeaderboardTable {
+    -fx-background-color: grey;
+    -fx-padding: 10;
+}
+
+.leaderboardTable .table-row-cell:hover {
+    -fx-background-color: #5C4033;
+}
+
+.leaderboardTable .table-cell:even {
+    -fx-background-color: #8B4513
+}
+
+.leaderboardTable .table-cell:odd {
+    -fx-background-color: #A0522D
+}
+
 /*Button styles modified from ChatGPT*/
 .button, .toggle-button {
     -fx-background-color:

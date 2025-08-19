@@ -51,13 +51,14 @@
                   <Label layoutX="10.0" layoutY="105.0" text="ScalaFX" GridPane.rowIndex="1" GridPane.valignment="BOTTOM" />
                   <Label layoutX="10.0" layoutY="175.0" text="Scala" GridPane.rowIndex="1" />
                   <Label layoutX="10.0" layoutY="80.0" text="Description" GridPane.rowIndex="2" GridPane.valignment="CENTER" />
-                  <Label layoutX="10.0" layoutY="188.0" styleClass="aboutLabel" text="You have been hired! Your role is to manage Aunty Su's (right) new farm in Di Yu Valley. " wrapText="true" GridPane.columnSpan="2" GridPane.rowIndex="2" GridPane.rowSpan="2" GridPane.valignment="CENTER" />
+                  <Label layoutX="10.0" layoutY="188.0" styleClass="aboutLabel" text="You have been hired! Your role is to manage Aunty Su's (right) new farm in Di Yu Valley while she handles the market. " wrapText="true" GridPane.columnSpan="2" GridPane.rowIndex="2" GridPane.rowSpan="2" GridPane.valignment="CENTER" />
                   <Label styleClass="aboutLabel" text="Farming from Scratch is a farming game, managing resources given to the player from the start to building up a proper farm area, by developing the land, selling resources, and surviving passing seasons. " wrapText="true" GridPane.columnSpan="2" GridPane.rowIndex="3" GridPane.rowSpan="2" GridPane.valignment="CENTER" />
                   <Label layoutX="10.0" layoutY="204.0" styleClass="aboutLabel" text="Farming From Scratch" wrapText="true" GridPane.columnIndex="1" GridPane.valignment="TOP" />
                   <Label layoutX="98.0" layoutY="10.0" styleClass="aboutLabel" text="Wen Pin @24014086" wrapText="true" GridPane.columnIndex="1" />
                   <Label layoutX="98.0" layoutY="36.0" styleClass="aboutLabel" text="V1.00.00" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1" GridPane.valignment="TOP" />
                   <Label layoutX="98.0" layoutY="80.0" styleClass="aboutLabel" text="V3.3.4" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                   <Label layoutX="98.0" layoutY="107.0" styleClass="aboutLabel" text="V21.0.0-R32" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1" GridPane.valignment="BOTTOM" />
+                  <Label layoutX="10.0" layoutY="266.0" styleClass="aboutLabel" text="Thanks 4 visiting and playing the game!" wrapText="true" GridPane.columnSpan="2" GridPane.rowIndex="4" GridPane.valignment="BOTTOM" />
                </children>
             </GridPane>
             <Button onAction="#handleBack" text="_Back" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="3" />

@@ -7,7 +7,7 @@
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.RowConstraints?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="350.0" prefWidth="500.0" styleClass="seasonSummaryPane" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="resourceGame.view.SeasonSummaryController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="375.0" prefWidth="500.0" styleClass="seasonSummaryPane" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="resourceGame.view.SeasonSummaryController">
    <children>
       <GridPane layoutX="229.0" layoutY="99.0" prefHeight="400.0" prefWidth="600.0" styleClass="gridPaneSeasonSummary" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
         <columnConstraints>
@@ -24,7 +24,7 @@
         </rowConstraints>
          <children>
             <Label styleClass="seasonSummaryTitle" text="Season Summary" GridPane.columnSpan="4" GridPane.halignment="CENTER" />
-            <Label fx:id="seasonSummaryDetailsLabel" layoutX="164.0" layoutY="39.0" styleClass="seasonSummaryDetailsLabel" text="Label" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.rowSpan="2" GridPane.valignment="TOP" />
+            <Label fx:id="seasonSummaryDetailsLabel" layoutX="164.0" layoutY="39.0" styleClass="seasonSummaryDetailsLabel" text="Label" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.rowSpan="3" GridPane.valignment="TOP" />
             <Label layoutX="74.0" layoutY="114.0" styleClass="seasonalScoreHeadingLabel" text="Seasonal Score:" GridPane.columnSpan="2" GridPane.halignment="RIGHT" GridPane.rowIndex="3" />
             <Label fx:id="seasonalScoreLabel" layoutX="67.0" layoutY="265.0" styleClass="seasonalScoreLabel" text="Seasonal Score Label" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
             <Button fx:id="nextSeasonButton" defaultButton="true" disable="true" onAction="#handleNextSeason" text="Next Season" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="3" />

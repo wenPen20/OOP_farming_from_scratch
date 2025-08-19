@@ -111,7 +111,7 @@
     -fx-text-fill: black;
     -fx-font-weight: bold;
 
-    -fx-effect: dropshadow(gaussian, white, 2, 0, 0, 0);
+    -fx-effect: dropshadow(gaussian, white, 3, 0, 0, 0);
 }
 
 .gridPaneConvert .convertDisplayLabel {
@@ -120,7 +120,7 @@
     -fx-text-fill: gold;
     -fx-font-weight: bold;
 
-    -fx-effect: dropshadow(gaussian, black, 2, 0, 0, 0);
+    -fx-effect: dropshadow(gaussian, black, 4, 0, 0, 0);
     -fx-opacity: 1;
 }
 
@@ -149,12 +149,12 @@
 }
 
 .gridPaneMarket .seasonBonusText {
-    -fx-font-size: 11pt;
+    -fx-font-size: 12pt;
     -fx-font-family: "Segoe UI Semibold";
     -fx-text-fill: gold;
     -fx-font-weight: bold;
 
-    -fx-effect: dropshadow(gaussian, black, 3, 0, 0, 0);
+    -fx-effect: dropshadow(gaussian, black, 4, 0, 0, 0);
     -fx-opacity: 1;
 }
 
@@ -174,7 +174,7 @@
     -fx-text-fill: black;
     -fx-font-weight: bold;
 
-    -fx-effect: dropshadow(gaussian, white, 2, 0, 0, 0);
+    -fx-effect: dropshadow(gaussian, white, 3, 0, 0, 0);
 }
 
 .gridPaneMarket .marketCategoryLabel {
@@ -183,7 +183,7 @@
     -fx-text-fill: black;
     -fx-font-weight: bold;
 
-    -fx-effect: dropshadow(gaussian, white, 2, 0, 0, 0);
+    -fx-effect: dropshadow(gaussian, white, 3, 0, 0, 0);
 }
 
 .gridPaneMarket .marketDisplayLabel {
@@ -192,7 +192,7 @@
     -fx-text-fill: gold;
     -fx-font-weight: bold;
 
-    -fx-effect: dropshadow(gaussian, black, 2, 0, 0, 0);
+    -fx-effect: dropshadow(gaussian, black, 4, 0, 0, 0);
     -fx-opacity: 1;
 }
 
@@ -323,6 +323,40 @@
     -fx-opacity: 1;
 }
 
+.gridPanePlot .comboBoxPlots {
+    -fx-border-color: #5C4033;
+    -fx-border-width: 2px;
+    -fx-border-radius: 5;
+
+    -fx-background-color:
+            linear-gradient(to bottom, #8B4513, #A0522D);
+    -fx-font-size: 14pt;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: gold;
+    -fx-font-weight: bold;
+}
+
+.gridPanePlot .comboBoxPlots .list-cell {
+    -fx-background-color:
+            linear-gradient(to bottom, #8B4513, #A0522D);
+    -fx-padding: 2px;
+    -fx-font-size: 14px;
+    -fx-text-fill: gold;
+    -fx-font-weight: bold;
+}
+
+.gridPanePlot .comboBoxPlots .list-cell:hover {
+    -fx-background-color:
+            linear-gradient(to bottom, #A0522D, #C08040)
+}
+
+.gridPanePlot .comboBoxPlots .list-cell:pressed {
+    -fx-background-color:
+            linear-gradient(to bottom, #5C4033, #8B4513);
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 5, 0, 0, 0);
+    -fx-translate-y: 1px;
+}
+
 /*Button styles modified from ChatGPT*/
 .button {
     -fx-background-color:
@@ -334,6 +368,7 @@
     -fx-text-fill: #FFFFFF;
     -fx-font-family: "sans-serif, Segoe UI Semibold";
     -fx-font-size: 16px;
+    -fx-font-weight: bold;
 
     -fx-border-color: #5C4033;
     -fx-border-width: 2px;

@@ -117,28 +117,28 @@
                   <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
-                  <ComboBox fx:id="animalPen2ComboBox" prefWidth="150.0" visible="false" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="7" GridPane.valignment="BOTTOM" />
+                  <ComboBox fx:id="animalPen2ComboBox" prefWidth="150.0" styleClass="comboBoxPlots" visible="false" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="7" GridPane.valignment="BOTTOM" />
                   <ImageView fx:id="animalPen2ImageView" fitHeight="110.0" fitWidth="110.0" onMouseClicked="#handleClickAnimalPen2" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="6" />
                   <Label styleClass="plotLabels" text="Animal Pen" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="5" GridPane.valignment="TOP" />
-                  <ComboBox fx:id="animalPen1ComboBox" prefWidth="150.0" visible="false" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.valignment="BOTTOM" />
+                  <ComboBox fx:id="animalPen1ComboBox" prefWidth="150.0" styleClass="comboBoxPlots" visible="false" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.valignment="BOTTOM" />
                   <ImageView fx:id="animalPen1ImageView" fitHeight="110.0" fitWidth="110.0" onMouseClicked="#handleClickAnimalPen1" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
                   <Label styleClass="plotLabels" text="Animal Pen" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="BOTTOM" />
-                  <ComboBox fx:id="farmPlot6ComboBox" prefWidth="150.0" visible="false" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="7" GridPane.valignment="BOTTOM" />
+                  <ComboBox fx:id="farmPlot6ComboBox" prefWidth="150.0" styleClass="comboBoxPlots" visible="false" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="7" GridPane.valignment="BOTTOM" />
                   <ImageView fx:id="farmPlot6ImageView" fitHeight="110.0" fitWidth="110.0" onMouseClicked="#handleClickFarmPlot6" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="6" />
                   <Label styleClass="plotLabels" text="Farm Plot" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="5" GridPane.valignment="TOP" />
-                  <ComboBox fx:id="farmPlot5ComboBox" prefWidth="150.0" visible="false" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="7" GridPane.valignment="BOTTOM" />
+                  <ComboBox fx:id="farmPlot5ComboBox" prefWidth="150.0" styleClass="comboBoxPlots" visible="false" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="7" GridPane.valignment="BOTTOM" />
                   <ImageView fx:id="farmPlot5ImageView" fitHeight="110.0" fitWidth="110.0" onMouseClicked="#handleClickFarmPlot5" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="6" />
                   <Label styleClass="plotLabels" text="Farm Plot" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="5" GridPane.valignment="TOP" />
-                  <ComboBox fx:id="farmPlot4ComboBox" prefWidth="150.0" visible="false" GridPane.halignment="CENTER" GridPane.rowIndex="7" GridPane.valignment="BOTTOM" />
+                  <ComboBox fx:id="farmPlot4ComboBox" prefWidth="150.0" styleClass="comboBoxPlots" visible="false" GridPane.halignment="CENTER" GridPane.rowIndex="7" GridPane.valignment="BOTTOM" />
                   <ImageView fx:id="farmPlot4ImageView" fitHeight="110.0" fitWidth="110.0" onMouseClicked="#handleClickFarmPlot4" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="6" />
                   <Label styleClass="plotLabels" text="Farm Plot" GridPane.halignment="CENTER" GridPane.rowIndex="5" GridPane.valignment="TOP" />
-                  <ComboBox fx:id="farmPlot3ComboBox" prefWidth="150.0" visible="false" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.valignment="BOTTOM" />
+                  <ComboBox fx:id="farmPlot3ComboBox" prefWidth="150.0" styleClass="comboBoxPlots" visible="false" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.valignment="BOTTOM" />
                   <ImageView fx:id="farmPlot3ImageView" fitHeight="110.0" fitWidth="110.0" onMouseClicked="#handleClickFarmPlot3" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER" />
                   <Label styleClass="plotLabels" text="Farm Plot" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="BOTTOM" />
-                  <ComboBox fx:id="farmPlot2ComboBox" prefWidth="150.0" visible="false" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.valignment="BOTTOM" />
+                  <ComboBox fx:id="farmPlot2ComboBox" prefWidth="150.0" styleClass="comboBoxPlots" visible="false" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.valignment="BOTTOM" />
                   <ImageView fx:id="farmPlot2ImageView" fitHeight="110.0" fitWidth="110.0" onMouseClicked="#handleClickFarmPlot2" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER" />
                   <Label styleClass="plotLabels" text="Farm Plot" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="BOTTOM" />
-                  <ComboBox fx:id="farmPlot1ComboBox" prefWidth="150.0" visible="false" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.valignment="BOTTOM" />
+                  <ComboBox fx:id="farmPlot1ComboBox" prefWidth="150.0" styleClass="comboBoxPlots" visible="false" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.valignment="BOTTOM" />
                   <ImageView fx:id="farmPlot1ImageView" fitHeight="110.0" fitWidth="110.0" onMouseClicked="#handleClickFarmPlot1" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER" />
                   <Label styleClass="plotLabels" text="Farm Plot" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="BOTTOM" />
                   <ImageView fx:id="farmHouseImageView" fitHeight="110.0" fitWidth="110.0" onMouseClicked="#handleClickFarm" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
