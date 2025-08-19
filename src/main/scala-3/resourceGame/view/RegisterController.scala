@@ -9,7 +9,6 @@ import resourceGame.util.{DialogBoxControl, ValidationCheckControl}
 import scalafx.stage.Stage
 import scalafx.Includes.*
 import scalafx.beans.property.ObjectProperty
-import scalafx.scene.control.Alert
 
 @FXML
 class RegisterController():

@@ -7,15 +7,19 @@ object SoundControl: //modified from chatGPT
 
   var mediaPlayer: Option[MediaPlayer] = None
   var currentVolume: Double = 0.1
+  var currentStageNum: Int = 0
 
-  def loadMusic(musicPath: String): Unit = {
-    mediaPlayer.foreach(_.dispose()) // removes old soundtrack
-    val media = new Media(getClass.getResource(musicPath).toExternalForm)
-    mediaPlayer = Some(new MediaPlayer(media))
-    mediaPlayer.foreach { mediaPlayer =>
-      mediaPlayer.setVolume(currentVolume)
-      mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE) // loop soundtrack
-      mediaPlayer.play() //when load music is called, play music automatically
+  def loadMusic(musicPath: String, stageNum: Int): Unit = {
+    if !(currentStageNum == stageNum) then {
+      currentStageNum = stageNum
+      mediaPlayer.foreach(_.dispose()) // removes old soundtrack
+      val media = new Media(getClass.getResource(musicPath).toExternalForm)
+      mediaPlayer = Some(new MediaPlayer(media))
+      mediaPlayer.foreach { mediaPlayer =>
+        mediaPlayer.setVolume(currentVolume)
+        mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE) // loop soundtrack
+        mediaPlayer.play() //when load music is called, play music automatically
+      }
     }
   }
 
