@@ -189,6 +189,7 @@ object MainApp extends JFXApp3:
         root = pane
     val controller = loader.getController[HowToPlayController]()
     controller.howToPlayStage = Option(howToPlayWindow)
+    controller.tabPane.getSelectionModel.select(-1) // do not select a tab on startup
     howToPlayWindow.showAndWait()
   }
 

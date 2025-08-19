@@ -40,6 +40,8 @@
     -fx-stroke: black;
     -fx-stroke-width: 2px;
     -fx-opacity: 1;
+
+    -fx-effect: dropshadow( three-pass-box , rgba(0, 0, 0, 0.5), 10, 0.5, 5, 5 );
 }
 
 .aboutTitle {
@@ -111,6 +113,8 @@
     -fx-stroke: black;
     -fx-stroke-width: 2px;
     -fx-opacity: 1;
+
+    -fx-effect: dropshadow( three-pass-box , rgba(0, 0, 0, 0.5), 10, 0.5, 5, 5 );
 }
 /* window/pane styles */
 .welcomePane {
@@ -211,39 +215,33 @@
     -fx-background-position: center center;
 }
 
-/*Button styles*/
+/*Button styles modified from ChatGPT*/
 .button, .toggle-button {
-    /* Base wood color and texture */
     -fx-background-color:
-            linear-gradient(to bottom, #8B4513, #A0522D);/* Darker to lighter brown for depth */
-    -fx-background-size: cover; /* Ensure texture covers the button */
+            linear-gradient(to bottom, #8B4513, #A0522D);
+    -fx-background-size: cover;
     -fx-background-insets: 0;
-    -fx-background-radius: 5; /* Slightly rounded corners for a softer look */
+    -fx-background-radius: 5;
 
-    /* Text styling */
-    -fx-text-fill: #FFFFFF; /* White or light text for contrast */
-    -fx-font-family: "sans-serif, Segoe UI Semibold"; /* A font that complements the rustic look */
+    -fx-text-fill: #FFFFFF;
+    -fx-font-family: "sans-serif, Segoe UI Semibold";
     -fx-font-size: 16px;
 
-    /* Border for definition */
-    -fx-border-color: #5C4033; /* Darker brown for the border */
+    -fx-border-color: #5C4033;
     -fx-border-width: 2px;
     -fx-border-radius: 5;
 
-    /* Shadow for depth */
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 10, 0, 0, 2);
 }
 
 .button:hover, .toggle-button:hover {
-    /* Lighter shade on hover for interaction feedback */
     -fx-background-color:
             linear-gradient(to bottom, #A0522D, #C08040)
 }
 
 .button:pressed, .toggle-button:pressed {
-    /* Darker shade and slight offset on press */
     -fx-background-color:
             linear-gradient(to bottom, #5C4033, #8B4513);
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 5, 0, 0, 0); /* Smaller shadow */
-    -fx-translate-y: 1px; /* Slight downward shift */
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 5, 0, 0, 0);
+    -fx-translate-y: 1px;
 }

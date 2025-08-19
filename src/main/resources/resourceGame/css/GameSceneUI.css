@@ -5,18 +5,13 @@
 /*    -fx-opacity: 1;*/
 /*}*/
 
-.text {
-    -fx-font-size: 11pt;
-    -fx-font-family: "serif, Times New Roman, Baskerville Old Face";
-    -fx-text-fill: black;
-    -fx-opacity: 1;
-}
+
 
 .gridPaneResources .sideInformationLabel {
     -fx-font-size: 11pt;
     -fx-font-family: "Segoe UI Semibold";
     -fx-font-weight: bold;
-    -fx-fill: black;
+    -fx-text-fill: black;
     -fx-opacity: 1;
 
     -fx-effect: dropshadow(gaussian, white, 2, 0, 0, 0);
@@ -28,7 +23,7 @@
     -fx-text-fill: gold;
     -fx-font-weight: bold;
 
-    -fx-effect: dropshadow(gaussian, black, 2, 0, 0, 0);
+    -fx-effect: dropshadow(gaussian, black, 3, 0, 0, 0);
 }
 
 .gridPaneButtons .quotaLabel {
@@ -43,16 +38,16 @@
 .plotLabels {
     -fx-font-size: 16pt;
     -fx-font-weight: bold;
-    -fx-font-family: "Segoe UI Semibold";
+    -fx-font-family: "Comic Sans MS";
     -fx-text-fill: black;
     -fx-opacity: 1;
 
-    -fx-effect: dropshadow(gaussian, white, 2, 0, 0, 0);
+    -fx-effect: dropshadow(gaussian, grey, 2, 0, 0, 0);
 }
 
-.gridPanePlot {
-    /*-fx-background-color: rgba(100,100,100,0.2);*/
-}
+/*.gridPanePlot {*/
+/*    -fx-background-color: rgba(100,100,100,0.2);*/
+/*}*/
 
 .gridPaneResources {
     -fx-background-image: url("/resourceGame/images/Wood_TransparentBg_Shortest_Skinnier.png");
@@ -76,19 +71,62 @@
 /*    -fx-padding: 10;*/
 /*}*/
 
-.convertPane{
-        -fx-border-color: black;
-        -fx-border-width: 2;
-        -fx-border-style: solid;
-        -fx-background-color: grey;
-        -fx-padding: 10;
-}
-
-.gridPaneMarket{
+.gridPaneConvert {
     -fx-background-color: rgba(125,125,125,0.8);
 }
 
+.convertPane{
+    -fx-background-image: url("/resourceGame/images/Convert.png");
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center center;
+    -fx-background-size: cover;
 
+    -fx-border-color: grey;
+    -fx-border-width: 5px;
+}
+
+.convertTitle {
+    -fx-font-size: 24pt;
+    -fx-font-family: "Comic Sans MS";
+    -fx-font-weight: bold;
+    -fx-fill: gold ;
+    -fx-stroke: black;
+    -fx-stroke-width: 2px;
+    -fx-opacity: 1;
+}
+
+.gridPaneConvert .stockAndQuantityLabelConvert {
+    -fx-font-size: 12pt;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+
+    -fx-effect: dropshadow(gaussian, black, 3, 0, 0, 0);
+    -fx-opacity: 1;
+}
+
+.gridPaneConvert .convertHeaderLabel {
+    -fx-font-size: 12pt;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: black;
+    -fx-font-weight: bold;
+
+    -fx-effect: dropshadow(gaussian, white, 2, 0, 0, 0);
+}
+
+.gridPaneConvert .convertDisplayLabel {
+    -fx-font-size: 14pt;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: gold;
+    -fx-font-weight: bold;
+
+    -fx-effect: dropshadow(gaussian, black, 2, 0, 0, 0);
+    -fx-opacity: 1;
+}
+
+.gridPaneMarket {
+    -fx-background-color: rgba(125,125,125,0.8);
+}
 
 .marketPane{
     -fx-background-image: url("/resourceGame/images/Market_Background_With_Su2.png");
@@ -116,7 +154,7 @@
     -fx-text-fill: gold;
     -fx-font-weight: bold;
 
-    -fx-effect: dropshadow(gaussian, black, 2, 0, 0, 0);
+    -fx-effect: dropshadow(gaussian, black, 3, 0, 0, 0);
     -fx-opacity: 1;
 }
 
@@ -149,7 +187,7 @@
 }
 
 .gridPaneMarket .marketDisplayLabel {
-    -fx-font-size: 12pt;
+    -fx-font-size: 14pt;
     -fx-font-family: "Segoe UI Semibold";
     -fx-text-fill: gold;
     -fx-font-weight: bold;
@@ -159,61 +197,159 @@
 }
 
 .resultPane{
-    -fx-border-color: black;
-    -fx-border-width: 2;
-    -fx-border-style: solid;
-    -fx-background-color: grey;
-    -fx-padding: 10;
+    -fx-background-image: url("/resourceGame/images/Results.png");
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center center;
+    -fx-background-size: cover;
+
+    -fx-border-color: grey;
+    -fx-border-width: 5px;
+}
+
+.gridPaneResults {
+    -fx-background-color: rgba(125,125,125,0.8);
+}
+
+.resultsTitle {
+    -fx-font-size: 24pt;
+    -fx-font-family: "Comic Sans MS";
+    -fx-font-weight: bold;
+    -fx-text-fill: gold;
+
+    -fx-effect: dropshadow(gaussian, black, 2, 0, 0, 0);
+    -fx-opacity: 1;
+}
+
+.gridPaneResults .resultsDetailsLabel {
+    -fx-font-size: 13pt;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+
+    -fx-effect: dropshadow(gaussian, black, 3, 0, 0, 0);
+    -fx-opacity: 1;
+}
+
+.gridPaneResults .totalScoreLabelHeading {
+    -fx-font-size: 12pt;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: black;
+    -fx-font-weight: bold;
+
+    -fx-effect: dropshadow(gaussian, white, 2, 0, 0, 0);
+}
+
+.gridPaneResults .freePlayLabel {
+    -fx-font-size: 12pt;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.gridPaneResults .totalScoreLabel {
+    -fx-font-size: 14pt;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: gold;
+    -fx-font-weight: bold;
+
+    -fx-effect: dropshadow(gaussian, black, 2, 0, 0, 0);
+    -fx-opacity: 1;
 }
 
 .seasonSummaryPane{
-    -fx-border-color: black;
-    -fx-border-width: 2;
-    -fx-border-style: solid;
-    -fx-background-color: grey;
-    -fx-padding: 10;
+    -fx-background-image: url("/resourceGame/images/Handing_Money.png");
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center center;
+    -fx-background-size: cover;
+
+    -fx-border-color: grey;
+    -fx-border-width: 5px;
+}
+
+.gridPaneSeasonSummary{
+    -fx-background-color: rgba(125,125,125,0.8);
+}
+
+.seasonSummaryTitle{
+    -fx-font-size: 24pt;
+    -fx-font-family: "Comic Sans MS";
+    -fx-font-weight: bold;
+    -fx-text-fill: gold;
+
+    -fx-effect: dropshadow(gaussian, black, 3, 0, 0, 0);
+    -fx-opacity: 1;
+}
+
+.gridPaneSeasonSummary .seasonalScoreHeadingLabel {
+    -fx-font-size: 12pt;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: black;
+    -fx-font-weight: bold;
+
+    -fx-effect: dropshadow(gaussian, white, 2, 0, 0, 0);
+}
+
+.gridPaneSeasonSummary .seasonSummaryDetailsLabel {
+    -fx-font-size: 13pt;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+
+    -fx-effect: dropshadow(gaussian, black, 3, 0, 0, 0);
+    -fx-opacity: 1;
+}
+
+.gridPaneSeasonSummary .seasonalScoreLabel {
+    -fx-font-size: 12pt;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: gold;
+    -fx-font-weight: bold;
+
+    -fx-effect: dropshadow(gaussian, black, 2, 0, 0, 0);
+    -fx-opacity: 1;
 }
 
 .gameSceneRootLayoutPane {
     -fx-background-image: url("/resourceGame/images/Scenery_Smaller_Summer.png");
     -fx-background-repeat: no-repeat;
     -fx-background-position: center;
-    -fx-background-size: cover; /* Or you can use 'contain' or 'auto' */
+    -fx-background-size: cover;
 }
 
-/*Button styles*/
-.button {
-    /* Base wood color and texture */
-    -fx-background-color:
-            linear-gradient(to bottom, #8B4513, #A0522D);/* Darker to lighter brown for depth */
-    -fx-background-size: cover; /* Ensure texture covers the button */
-    -fx-background-insets: 0;
-    -fx-background-radius: 5; /* Slightly rounded corners for a softer look */
+.menuBarGridPane .text {
+    -fx-font-size: 11pt;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: black;
+    -fx-opacity: 1;
+}
 
-    /* Text styling */
-    -fx-text-fill: #FFFFFF; /* White or light text for contrast */
-    -fx-font-family: "sans-serif, Segoe UI Semibold"; /* A font that complements the rustic look */
+/*Button styles modified from ChatGPT*/
+.button {
+    -fx-background-color:
+            linear-gradient(to bottom, #8B4513, #A0522D);
+    -fx-background-size: cover;
+    -fx-background-insets: 0;
+    -fx-background-radius: 5;
+
+    -fx-text-fill: #FFFFFF;
+    -fx-font-family: "sans-serif, Segoe UI Semibold";
     -fx-font-size: 16px;
 
-    /* Border for definition */
-    -fx-border-color: #5C4033; /* Darker brown for the border */
+    -fx-border-color: #5C4033;
     -fx-border-width: 2px;
     -fx-border-radius: 5;
 
-    /* Shadow for depth */
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 10, 0, 0, 2);
 }
 
 .button:hover {
-    /* Lighter shade on hover for interaction feedback */
     -fx-background-color:
             linear-gradient(to bottom, #A0522D, #C08040)
 }
 
 .button:pressed {
-    /* Darker shade and slight offset on press */
     -fx-background-color:
             linear-gradient(to bottom, #5C4033, #8B4513);
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 5, 0, 0, 0); /* Smaller shadow */
-    -fx-translate-y: 1px; /* Slight downward shift */
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 5, 0, 0, 0);
+    -fx-translate-y: 1px;
 }

@@ -666,7 +666,7 @@ class GameSceneController():
         BackgroundRepeat.NO_REPEAT,
         BackgroundRepeat.NO_REPEAT,
         BackgroundPosition.CENTER,
-        new BackgroundSize(100, 100, true, true, true, false)
+        new BackgroundSize(100, 100, true, true, true, true)
       )
     )
     rootBorderPane.foreach(_.background = newBackground)

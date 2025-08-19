@@ -45,9 +45,9 @@
                <children>
                   <Button defaultButton="true" onAction="#handleNextSeason" text="_Next Season" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowSpan="2" GridPane.valignment="CENTER" />
                   <Button onAction="#handleMarket" text="_Market" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowSpan="2" GridPane.valignment="CENTER" />
-                  <Button onAction="#handleEndGame" text="_End Game" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.rowSpan="2" GridPane.valignment="CENTER" />
-                  <Label fx:id="quotaLabel" styleClass="quotaLabel" text="Quota" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.rowSpan="2" GridPane.valignment="CENTER" />
-                  <Label fx:id="quotaChangingLabel" styleClass="quotaLabel" text="Quota Label" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.rowSpan="2" GridPane.valignment="CENTER" />
+                  <Button onAction="#handleEndGame" text="_End Game" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER" />
+                  <Label fx:id="quotaLabel" styleClass="quotaLabel" text="Quota" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER" />
+                  <Label fx:id="quotaChangingLabel" styleClass="quotaLabel" text="Quota Label" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER" />
                   <Button onAction="#handleConvert" text="_Convert" GridPane.halignment="CENTER" GridPane.rowSpan="2" GridPane.valignment="CENTER" />
                </children>
             </GridPane>
@@ -122,7 +122,7 @@
                   <Label styleClass="plotLabels" text="Animal Pen" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="5" GridPane.valignment="TOP" />
                   <ComboBox fx:id="animalPen1ComboBox" prefWidth="150.0" visible="false" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.valignment="BOTTOM" />
                   <ImageView fx:id="animalPen1ImageView" fitHeight="110.0" fitWidth="110.0" onMouseClicked="#handleClickAnimalPen1" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
-                  <Label styleClass="plotLabels" text="Animal Pen" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="TOP" />
+                  <Label styleClass="plotLabels" text="Animal Pen" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="BOTTOM" />
                   <ComboBox fx:id="farmPlot6ComboBox" prefWidth="150.0" visible="false" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="7" GridPane.valignment="BOTTOM" />
                   <ImageView fx:id="farmPlot6ImageView" fitHeight="110.0" fitWidth="110.0" onMouseClicked="#handleClickFarmPlot6" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="6" />
                   <Label styleClass="plotLabels" text="Farm Plot" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="5" GridPane.valignment="TOP" />
