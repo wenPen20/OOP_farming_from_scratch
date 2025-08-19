@@ -158,6 +158,7 @@ class GameSceneController():
   // Game Mode variable
   var gameMode: Int = _
 
+  // Game root scene layout reference for dynamic BG changing
   var rootBorderPane: Option[BorderPane] = None
 
   // Return values from Market and Convert interactions

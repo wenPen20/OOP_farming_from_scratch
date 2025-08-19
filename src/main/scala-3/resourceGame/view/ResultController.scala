@@ -58,7 +58,8 @@ class ResultController():
     score.calculateTotalScore()
     score.handleRating()
     totalScoreLabel.text <== StringProperty("").delegate
-
+    playerTotalScore = score.totalScore
+    
     if gameModeValue == 1 then {
       disclaimerLabel.visible = true
     }
