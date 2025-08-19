@@ -4,7 +4,7 @@ import javafx.fxml.FXML
 import javafx.scene.control.Label
 import resourceGame.model.{Bean, Crop, Egg, Lettuce, Milk, Produce, Sellable, Tomato, Turnip, Wheat}
 import scalafx.Includes.*
-import scalafx.beans.property.{ObjectProperty, StringProperty}
+import scalafx.beans.property.ObjectProperty
 import scalafx.stage.Stage
 
 import scala.collection.mutable
@@ -20,8 +20,8 @@ class MarketController():
   @FXML var turnipCount: Label = _
   @FXML var tomatoCount: Label = _
   @FXML var beanCount: Label = _
-  @FXML var eggCount: Label = _
-  @FXML var milkCount: Label = _
+  @FXML private var eggCount: Label = _
+  @FXML private var milkCount: Label = _
 
   // item stock number when entering market
   @FXML var wheatStockCount: Label = _
@@ -29,23 +29,23 @@ class MarketController():
   @FXML var turnipStockCount: Label = _
   @FXML var tomatoStockCount: Label = _
   @FXML var beanStockCount: Label = _
-  @FXML var eggStockCount: Label = _
-  @FXML var milkStockCount: Label = _
+  @FXML private var eggStockCount: Label = _
+  @FXML private var milkStockCount: Label = _
 
   // bonus labels that appear when at crop's best season
-  @FXML var lettuceSeasonBonusLabel: Label = _
-  @FXML var turnipSeasonBonusLabel: Label = _
-  @FXML var tomatoSeasonBonusLabel: Label = _
-  @FXML var beanSeasonBonusLabel: Label = _
+  @FXML private var lettuceSeasonBonusLabel: Label = _
+  @FXML private var turnipSeasonBonusLabel: Label = _
+  @FXML private var tomatoSeasonBonusLabel: Label = _
+  @FXML private var beanSeasonBonusLabel: Label = _
 
   // information labels
-  @FXML var seasonLabel: Label = _
-  @FXML var sellValueLabel: Label = _
+  @FXML private var seasonLabel: Label = _
+  @FXML private var sellValueLabel: Label = _
 
   // initialize lists for easy group access
-  lazy val currentDisplayCounts = List[Label](wheatCount, lettuceCount, turnipCount, tomatoCount, beanCount, eggCount, milkCount)
-  lazy val currentStockCounts = List[Label](wheatStockCount, lettuceStockCount, turnipStockCount, tomatoStockCount, beanStockCount, eggStockCount, milkStockCount)
-  lazy val seasonBonusLabels = List[Label](lettuceSeasonBonusLabel, turnipSeasonBonusLabel, tomatoSeasonBonusLabel, beanSeasonBonusLabel)
+  lazy val currentDisplayCounts: List[Label] = List[Label](wheatCount, lettuceCount, turnipCount, tomatoCount, beanCount, eggCount, milkCount)
+  lazy val currentStockCounts: List[Label] = List[Label](wheatStockCount, lettuceStockCount, turnipStockCount, tomatoStockCount, beanStockCount, eggStockCount, milkStockCount)
+  private lazy val seasonBonusLabels: List[Label] = List[Label](lettuceSeasonBonusLabel, turnipSeasonBonusLabel, tomatoSeasonBonusLabel, beanSeasonBonusLabel)
 
   // initialize variables
   var trackChanges: mutable.Map[Sellable, Int] = mutable.Map[Sellable, Int]()
@@ -55,7 +55,7 @@ class MarketController():
   // initialize return variables and current game data information
   var returnMoney, displayMoney, totalSoldCount, cropsStockCount, produceStockCount: Int = 0
   var cropBuffer: ArrayBuffer[Crop] = _
-  var animalProduceBuffer: ArrayBuffer[Produce] = _
+  private var animalProduceBuffer: ArrayBuffer[Produce] = _
 
   // STAGE PROPERTY
   var marketStage: Option[Stage] = None
@@ -169,7 +169,7 @@ class MarketController():
   }
 
   // modified from ChatGPT
-  def produceCountForClass(produceClass: Class[_ <: Produce], produceCounts: Map[Produce, Int]): Int = {
+  private def produceCountForClass(produceClass: Class[_ <: Produce], produceCounts: Map[Produce, Int]): Int = {
     produceCounts.collectFirst {
       case (produce, count) if produce.getClass == produceClass => count
     }.getOrElse(0)
@@ -193,7 +193,7 @@ class MarketController():
     }
   }
 
-  def obtainSoldAmount(): Unit = {
+  private def obtainSoldAmount(): Unit = {
     trackChanges.foreach {
       case (key, count) =>
         key match {
@@ -218,7 +218,7 @@ class MarketController():
     }
   }
 
-  def setSeasonLabel(): Unit = {
+  private def setSeasonLabel(): Unit = {
     season match
       case "Summer" =>
         turnipSeasonBonusLabel.text <== ObjectProperty[String]("Season Bonus!").delegate
@@ -230,7 +230,7 @@ class MarketController():
         lettuceSeasonBonusLabel.text <== ObjectProperty[String]("Season Bonus!").delegate
   }
 
-  def calculateSellValue(sellable: Sellable, isAdd: Boolean): Unit = {
+  private def calculateSellValue(sellable: Sellable, isAdd: Boolean): Unit = {
     sellable match
       case crop: Crop =>
         if isAdd then {

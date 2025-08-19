@@ -29,11 +29,11 @@ class ConvertController():
   @FXML var beanStockCount: Label = _
 
   // information label
-  @FXML var fodderValueLabel: Label = _
+  @FXML private var fodderValueLabel: Label = _
 
   // initialize lists for easy group access
-  lazy val currentDisplayCounts = List[Label](wheatCount, lettuceCount, turnipCount, tomatoCount, beanCount)
-  lazy val currentStockCounts = List[Label](wheatStockCount, lettuceStockCount, turnipStockCount, tomatoStockCount, beanStockCount)
+  lazy val currentDisplayCounts: List[Label] = List[Label](wheatCount, lettuceCount, turnipCount, tomatoCount, beanCount)
+  lazy val currentStockCounts: List[Label] = List[Label](wheatStockCount, lettuceStockCount, turnipStockCount, tomatoStockCount, beanStockCount)
 
   // initialize variables
   var trackChanges: mutable.Map[Sellable, Int] = mutable.Map[Sellable, Int]()
@@ -147,7 +147,7 @@ class ConvertController():
     }
   }
 
-  def obtainFodderAmount(): Unit = {
+  private def obtainFodderAmount(): Unit = {
     trackChanges.foreach {
       case (key, count) =>
         key match {
@@ -163,7 +163,7 @@ class ConvertController():
     }
   }
 
-  def calculateFodderValue(sellable: Sellable, isAdd: Boolean): Unit = {
+  private def calculateFodderValue(sellable: Sellable, isAdd: Boolean): Unit = {
     sellable match
       case crop: Crop =>
         if isAdd then {

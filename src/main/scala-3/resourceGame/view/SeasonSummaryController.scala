@@ -13,10 +13,10 @@ import scalafx.stage.Stage
 class SeasonSummaryController():
 
   // MODEL PROPERTY
-  @FXML var seasonSummaryDetailsLabel: Label = _
-  @FXML var seasonalScoreLabel: Label = _
+  @FXML private var seasonSummaryDetailsLabel: Label = _
+  @FXML private var seasonalScoreLabel: Label = _
 
-  @FXML var nextSeasonButton: Button = _
+  @FXML private var nextSeasonButton: Button = _
 
   @FXML def handleNextSeason(): Unit = {
     seasonSummaryStage.foreach(_.close())

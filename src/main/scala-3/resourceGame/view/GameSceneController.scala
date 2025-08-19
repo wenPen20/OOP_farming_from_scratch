@@ -20,42 +20,42 @@ class GameSceneController():
   // fx:id labels
   // current resource labels variables
   @FXML var currentMoneyLabel: Label = _ //label number 1
-  @FXML var currentWaterLabel: Label = _ //label number 2
+  @FXML private var currentWaterLabel: Label = _ //label number 2
   @FXML var currentFodderLabel: Label = _ //label number 3
-  @FXML var currentSeasonLabel: Label = _ //label number 4
-  @FXML var nextSeasonLabel: Label = _ //label number 5
+  @FXML private var currentSeasonLabel: Label = _ //label number 4
+  @FXML private var nextSeasonLabel: Label = _ //label number 5
 
   // change resource labels variables
-  @FXML var changeMoneyLabel: Label = _ //change label number 1
-  @FXML var changeWaterLabel: Label = _ //change label number 2
-  @FXML var changeFodderLabel: Label = _ //change label number 3
+  @FXML private var changeMoneyLabel: Label = _ //change label number 1
+  @FXML private var changeWaterLabel: Label = _ //change label number 2
+  @FXML private var changeFodderLabel: Label = _ //change label number 3
 
   // quota labels
-  @FXML var quotaChangingLabel: Label = _
-  @FXML var quotaLabel: Label = _
+  @FXML private var quotaChangingLabel: Label = _
+  @FXML private var quotaLabel: Label = _
 
   // imageView variables
-  @FXML var farmHouseImageView : ImageView = _ //plot id 1
-  @FXML var waterTankImageView : ImageView = _ //plot id 2
-  @FXML var barnHouseImageView : ImageView = _ //plot id 3
-  @FXML var farmPlot1ImageView : ImageView = _ //plot id 4
-  @FXML var farmPlot2ImageView : ImageView = _ //plot id 5
-  @FXML var farmPlot3ImageView : ImageView = _ //plot id 6
-  @FXML var farmPlot4ImageView : ImageView = _ //plot id 7
-  @FXML var farmPlot5ImageView : ImageView = _ //plot id 8
-  @FXML var farmPlot6ImageView : ImageView = _ //plot id 9
-  @FXML var animalPen1ImageView : ImageView = _ //plot id 10
-  @FXML var animalPen2ImageView : ImageView = _ //plot id 11
+  @FXML private var farmHouseImageView : ImageView = _ //plot id 1
+  @FXML private var waterTankImageView : ImageView = _ //plot id 2
+  @FXML private var barnHouseImageView : ImageView = _ //plot id 3
+  @FXML private var farmPlot1ImageView : ImageView = _ //plot id 4
+  @FXML private var farmPlot2ImageView : ImageView = _ //plot id 5
+  @FXML private var farmPlot3ImageView : ImageView = _ //plot id 6
+  @FXML private var farmPlot4ImageView : ImageView = _ //plot id 7
+  @FXML private var farmPlot5ImageView : ImageView = _ //plot id 8
+  @FXML private var farmPlot6ImageView : ImageView = _ //plot id 9
+  @FXML private var animalPen1ImageView : ImageView = _ //plot id 10
+  @FXML private var animalPen2ImageView : ImageView = _ //plot id 11
 
   // comboBox variables
-  @FXML var farmPlot1ComboBox: ComboBox[ComboBoxItem] = _ //plot id 4
-  @FXML var farmPlot2ComboBox: ComboBox[ComboBoxItem] = _ //plot id 5
-  @FXML var farmPlot3ComboBox: ComboBox[ComboBoxItem] = _ //plot id 6
-  @FXML var farmPlot4ComboBox: ComboBox[ComboBoxItem] = _ //plot id 7
-  @FXML var farmPlot5ComboBox: ComboBox[ComboBoxItem] = _ //plot id 8
-  @FXML var farmPlot6ComboBox: ComboBox[ComboBoxItem] = _ //plot id 9
-  @FXML var animalPen1ComboBox: ComboBox[ComboBoxItem] = _ //plot id 10
-  @FXML var animalPen2ComboBox: ComboBox[ComboBoxItem] = _ //plot id 11
+  @FXML private var farmPlot1ComboBox: ComboBox[ComboBoxItem] = _ //plot id 4
+  @FXML private var farmPlot2ComboBox: ComboBox[ComboBoxItem] = _ //plot id 5
+  @FXML private var farmPlot3ComboBox: ComboBox[ComboBoxItem] = _ //plot id 6
+  @FXML private var farmPlot4ComboBox: ComboBox[ComboBoxItem] = _ //plot id 7
+  @FXML private var farmPlot5ComboBox: ComboBox[ComboBoxItem] = _ //plot id 8
+  @FXML private var farmPlot6ComboBox: ComboBox[ComboBoxItem] = _ //plot id 9
+  @FXML private var animalPen1ComboBox: ComboBox[ComboBoxItem] = _ //plot id 10
+  @FXML private var animalPen2ComboBox: ComboBox[ComboBoxItem] = _ //plot id 11
 
   @FXML
   def handleClickFarm(): Unit = {
@@ -151,8 +151,8 @@ class GameSceneController():
   }
 
   // Initial resources
-  val newGameData = NormalNewGameData
-  val currentGameData = CurrentGameData
+  val newGameData: NormalNewGameData.type = NormalNewGameData
+  val currentGameData: CurrentGameData.type = CurrentGameData
   var score = new Score 
 
   // Game Mode variable
@@ -168,12 +168,12 @@ class GameSceneController():
   var convertItemsConvertedReturnVal: Int = 0
 
   // Reusable resources
-  val constructionImage = new Image("/resourceGame/images/Construction_Site.png") // Initial construction site image
-  val dialogBoxControl = DialogBoxControl // initialize dialog control
+  private val constructionImage = new Image("/resourceGame/images/Construction_Site.png") // Initial construction site image
+  val dialogBoxControl: DialogBoxControl.type = DialogBoxControl // initialize dialog control
 
   // Observable buffers with crops and animals for comboBox assignment
-  val crops = ObservableBuffer(EmptyItem(), Wheat(), Lettuce(), Turnip(), Tomato(), Bean())
-  val animals = ObservableBuffer(EmptyItem(), Chicken(), Cow())
+  private val crops = ObservableBuffer(EmptyItem(), Wheat(), Lettuce(), Turnip(), Tomato(), Bean())
+  private val animals = ObservableBuffer(EmptyItem(), Chicken(), Cow())
 
   def initializeGameResources(): Unit = {
     // store current game data
@@ -226,7 +226,7 @@ class GameSceneController():
   }
 
   // checks if resource goes below zero
-  def checkValueAboveZero(amount: Int): Boolean = {
+  private def checkValueAboveZero(amount: Int): Boolean = {
     var isValid = false
     if amount >= 0 then
       isValid = true
@@ -234,7 +234,7 @@ class GameSceneController():
   }
 
   // update change display values
-  def updateChangeLabel(labelNumber: Int, changeValue: Int): Unit = {
+  private def updateChangeLabel(labelNumber: Int, changeValue: Int): Unit = {
     labelNumber match {
       case 1 =>
         val currentMoneyChange: Int = changeMoneyLabel.getText.toInt
@@ -255,7 +255,7 @@ class GameSceneController():
   }
 
   // specialized function to check if enough resource to finish season
-  def isEnoughResourceSeason(currentValue: Int, changeValue: Int): Boolean = {
+  private def isEnoughResourceSeason(currentValue: Int, changeValue: Int): Boolean = {
     val totalChangeValue: Int = currentValue + changeValue
     if checkValueAboveZero(totalChangeValue) then
       true
@@ -265,7 +265,7 @@ class GameSceneController():
   }
 
   // check if enough resource satisfies the action
-  def isEnoughResource(currentValue: Int, changeValue: Int, label: Label): Boolean = {
+  private def isEnoughResource(currentValue: Int, changeValue: Int, label: Label): Boolean = {
     val totalChangeValue: Int = label.getText.toInt + changeValue
     val updatedValue: Int = currentValue + totalChangeValue
     if checkValueAboveZero(updatedValue) then
@@ -289,7 +289,7 @@ class GameSceneController():
   }
 
   // define what happens when imageView of plots are clicked
-  def handleClickPlot(plotId: Int): Unit = {
+  private def handleClickPlot(plotId: Int): Unit = {
     for (plot <- currentGameData.plotData) {
       if (plot.id == plotId) then {
         if checkDevelop(plotId) then {
@@ -337,7 +337,7 @@ class GameSceneController():
     }
   }
 
-  def seasonalWaterIncome(): Int = {
+  private def seasonalWaterIncome(): Int = {
     val waterTankPlot = currentGameData.plotData(1) // water tank plot ID
      if waterTankPlot.isDeveloped then {
        currentGameData.seasonalWater
@@ -347,7 +347,7 @@ class GameSceneController():
   }
 
   // update development status, and check for prerequisite buildings
-  def checkDevelop(plotId: Int): Boolean = {
+  private def checkDevelop(plotId: Int): Boolean = {
     // plotId: 1: Farm House, 2: Water Tank, 3: Barn House, 4-9: Farm Plot, 10-11: Animal Pen
     // in list, decrement by 1
     var isUnlockable = false
@@ -390,7 +390,7 @@ class GameSceneController():
   }
 
   // handle selection of comboBox items with dynamic update to labels
-  def handleComboSelect(comboBox: ComboBox[ComboBoxItem], currentPlot: ContainerPlot): Unit = {
+  private def handleComboSelect(comboBox: ComboBox[ComboBoxItem], currentPlot: ContainerPlot): Unit = {
 
     val currentItem = comboBox.value.value
     val previousItem = currentPlot.currentContain
@@ -405,7 +405,7 @@ class GameSceneController():
   }
 
   // match the abstract class to concrete class
-  def itemCostHandler(currentItem: ComboBoxItem, previousItem: ComboBoxItem, currentPlot: ContainerPlot): Unit = {
+  private def itemCostHandler(currentItem: ComboBoxItem, previousItem: ComboBoxItem, currentPlot: ContainerPlot): Unit = {
     // match type 1: Crops, match type 2: Animals
     var moneyCostDifference = previousItem.firstCost - currentItem.firstCost
     var waterCostDifference, fodderCostDifference = 0
@@ -508,7 +508,7 @@ class GameSceneController():
   }
 
   // reset comboBox selection due to insufficient resource
-  def resetAction(currentPlot: ContainerPlot, previousItem: ComboBoxItem): Unit = {
+  private def resetAction(currentPlot: ContainerPlot, previousItem: ComboBoxItem): Unit = {
     currentPlot.comboBox.onAction = null
     currentPlot.currentContain = previousItem
     currentPlot.comboBox.value.setValue(previousItem)
@@ -518,7 +518,7 @@ class GameSceneController():
   }
 
   // update plot image based on current plot item
-  def setPlotImage(plot: Plot, comboBoxItem: ComboBoxItem): Unit = {
+  private def setPlotImage(plot: Plot, comboBoxItem: ComboBoxItem): Unit = {
     comboBoxItem match {
       case wheat: Wheat => plot.imageView.image = Image("/resourceGame/images/Farm_Plot_Wheat.png")
       case lettuce: Lettuce => plot.imageView.image = Image("/resourceGame/images/Farm_Plot_Lettuce.png")
@@ -538,7 +538,7 @@ class GameSceneController():
   }
 
   // save resources from each season
-  def updateGameDataResources(): Unit = {
+  private def updateGameDataResources(): Unit = {
 
     // reset farm plots for the new season, and save them to "inventory" in currentGameData.currentCrops
     handleComboBoxDataPerSeason()
@@ -596,7 +596,7 @@ class GameSceneController():
 
   // reset farm plots to empty, store crops in currentGameData.currentCrops
   // store animal data and animal produce data from combo boxes to currentGameData.currentAnimals & currentGameData.currentProduce
-  def handleComboBoxDataPerSeason(): Unit = {
+  private def handleComboBoxDataPerSeason(): Unit = {
 
     currentGameData.currentAnimals.clear() // clear the previous season's animals
     currentGameData.trackCurrentAnimals.clear() // clear the previous season's animal maps
@@ -649,7 +649,7 @@ class GameSceneController():
   }
 
   // dynamic changing of seasons background
-  def handleBackgroundSeasons(): Unit = {
+  private def handleBackgroundSeasons(): Unit = {
     var bgImage: Image = null
     currentGameData.season.value match {
       case "Summer" =>

@@ -16,19 +16,19 @@ import scalafx.stage.Stage
 class ResultController():
   // MODEL PROPERTY
 
-  @FXML var star1: ImageView = _
-  @FXML var star2: ImageView = _
-  @FXML var star3: ImageView = _
-  @FXML var star4: ImageView = _
-  @FXML var star5: ImageView = _
+  @FXML private var star1: ImageView = _
+  @FXML private var star2: ImageView = _
+  @FXML private var star3: ImageView = _
+  @FXML private var star4: ImageView = _
+  @FXML private var star5: ImageView = _
 
   @FXML var suImage: ImageView = _
 
-  @FXML var returnToMainMenuButton: Button = _
+  @FXML private var returnToMainMenuButton: Button = _
 
-  @FXML var scoreDetailsLabel: Label = _
-  @FXML var totalScoreLabel: Label = _
-  @FXML var disclaimerLabel: Label = _
+  @FXML private var scoreDetailsLabel: Label = _
+  @FXML private var totalScoreLabel: Label = _
+  @FXML private var disclaimerLabel: Label = _
 
   @FXML
   def handleReturnToMainMenu(): Unit = {
@@ -41,10 +41,10 @@ class ResultController():
   }
 
   // initiate list for easier group access
-  lazy val starList: List[ImageView] = List(star1, star2, star3, star4, star5)
+  private lazy val starList: List[ImageView] = List(star1, star2, star3, star4, star5)
 
   // store variables for return
-  var playerTotalScore: Int = _
+  private var playerTotalScore: Int = _
   var gameModeValue: Int = _
 
   // STAGE PROPERTY
@@ -59,7 +59,7 @@ class ResultController():
     score.handleRating()
     totalScoreLabel.text <== StringProperty("").delegate
     playerTotalScore = score.totalScore
-    
+
     if gameModeValue == 1 then {
       disclaimerLabel.visible = true
     }

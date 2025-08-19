@@ -12,7 +12,7 @@ import scalafx.beans.property.StringProperty
 class MainMenuController():
 
   // MODEL PROPERTY
-  @FXML var usernameLabel: Label = _
+  @FXML private var usernameLabel: Label = _
 
   // RETURN PROPERTIES
   @FXML

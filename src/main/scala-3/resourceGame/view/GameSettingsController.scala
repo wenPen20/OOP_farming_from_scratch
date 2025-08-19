@@ -11,13 +11,13 @@ class GameSettingsController():
 
   // MODEL PROPERTY
   // music button
-  @FXML var toggleMusicButton: ToggleButton = _
+  @FXML private var toggleMusicButton: ToggleButton = _
   // volume slider
-  @FXML var volumeSlider: Slider = _
+  @FXML private var volumeSlider: Slider = _
 
   // music check
-  var isPlaying: Boolean = SoundControl.isPlaying
-  var musicControl = SoundControl
+  private var isPlaying: Boolean = SoundControl.isPlaying
+  var musicControl: SoundControl.type = SoundControl
 
   // STAGE PROPERTY
   var gameSettingsStage: Option[Stage] = None

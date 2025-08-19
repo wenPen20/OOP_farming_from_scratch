@@ -49,7 +49,7 @@ class WelcomeController():
   }
 
   // STAGE PROPERTY
-  var welcomeStage: Option[Stage] = None
+  private var welcomeStage: Option[Stage] = None
 
   // RETURN PROPERTIES
   def initializeWelcome(): Unit = {
