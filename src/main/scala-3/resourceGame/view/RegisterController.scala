@@ -37,7 +37,8 @@ class RegisterController():
     registerStage.foreach(_.close())
   }
 
-  val dialogBoxControl = DialogBoxControl
+  val dialogBoxControl: DialogBoxControl.type = DialogBoxControl
+  private val validationCheckControl: ValidationCheckControl.type = ValidationCheckControl
 
   // STAGE PROPERTY
   var registerStage: Option[Stage] = None
@@ -51,13 +52,13 @@ class RegisterController():
   
   // register fields checking, modified from ChatGPT
   def registerPlayer(username: String, password: String): Either[Int, Player] = {
-    if (ValidationCheckControl.nullChecking(username) || ValidationCheckControl.nullChecking(password)) {
+    if (validationCheckControl.nullChecking(username) || validationCheckControl.nullChecking(password)) {
       Left(1)
-    } else if (!ValidationCheckControl.validCharacterUsername(username)) {
+    } else if (!validationCheckControl.validCharacterUsername(username)) {
       Left(2)
-    } else if (ValidationCheckControl.usernameExist(username)) {
+    } else if (validationCheckControl.usernameExist(username)) {
       Left(3)
-    } else if (!ValidationCheckControl.isValidPassword(password)) {
+    } else if (!validationCheckControl.isValidPassword(password)) {
       Left(4)
     } else {
       val player = new Player(username, password)

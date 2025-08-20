@@ -17,8 +17,10 @@ class GameSettingsController():
 
   // music check
   private var isPlaying: Boolean = SoundControl.isPlaying
-  var musicControl: SoundControl.type = SoundControl
+  val soundControl: SoundControl.type = SoundControl
 
+  val dialogBoxControl: DialogBoxControl.type = DialogBoxControl
+  
   // STAGE PROPERTY
   var gameSettingsStage: Option[Stage] = None
 
@@ -31,11 +33,11 @@ class GameSettingsController():
 
   @FXML def handleToggleMusic(): Unit = {
     if isPlaying then {
-      musicControl.pause()
+      soundControl.pause()
       toggleMusicButton.text = "_Music Off" // underscore for mnemonic parsing
       volumeSlider.disable = true
     } else {
-      musicControl.playBg()
+      soundControl.playBg()
       toggleMusicButton.text = "_Music On" // underscore for mnemonic parsing
       volumeSlider.disable = false
     }
@@ -44,7 +46,7 @@ class GameSettingsController():
 
   @FXML
   def handleExitGame(): Unit =
-    if DialogBoxControl.confirmExitQuitGame(3) then {
+    if dialogBoxControl.confirmExitQuitGame(3) then {
       // exit game application
       System.exit(0)
     }
@@ -53,14 +55,14 @@ class GameSettingsController():
     volumeSlider.setMin(0)
     volumeSlider.setMax(1)
 
-    volumeSlider.value = musicControl.currentVolume
+    volumeSlider.value = soundControl.currentVolume
 
     volumeSlider.value.onChange { (_, _, newValue) =>
-      musicControl.setVolume(newValue.doubleValue())
+      soundControl.setVolume(newValue.doubleValue())
     }
 
     toggleMusicButton.text = {
-      if musicControl.isPlaying then {
+      if soundControl.isPlaying then {
         "_Music On" // underscore for mnemonic parsing
       } else {
         "_Music Off" // underscore for mnemonic parsing

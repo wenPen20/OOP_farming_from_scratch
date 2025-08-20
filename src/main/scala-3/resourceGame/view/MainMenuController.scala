@@ -11,6 +11,8 @@ import scalafx.beans.property.StringProperty
 @FXML
 class MainMenuController():
 
+  val dialogBoxControl: DialogBoxControl.type = DialogBoxControl
+
   // MODEL PROPERTY
   @FXML private var usernameLabel: Label = _
 
@@ -48,7 +50,7 @@ class MainMenuController():
   @FXML
   def handleLogout(action: ActionEvent): Unit = {
 
-    if DialogBoxControl.confirmExitQuitGame(2) then {
+    if dialogBoxControl.confirmExitQuitGame(2) then {
       MainApp.currentPlayer = null
       MainApp.showWelcome() // return to Welcome window
     }
