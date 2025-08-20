@@ -49,13 +49,13 @@ class Score():
     if totalScore > 1000000 then {
       starRating = 5
     }
-    if totalScore > 500000 then {
+    else if totalScore > 500000 then {
       starRating = 4
     }
-    if totalScore > 300000 then {
+    else if totalScore > 300000 then {
       starRating = 3
     }
-    if totalScore > 100000 then {
+    else if totalScore > 100000 then {
       starRating = 2
     }
     else {

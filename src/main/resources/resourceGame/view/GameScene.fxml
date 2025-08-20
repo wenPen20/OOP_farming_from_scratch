@@ -43,12 +43,12 @@
                   <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
-                  <Button defaultButton="true" onAction="#handleNextSeason" text="_Next Season" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowSpan="2" GridPane.valignment="CENTER" />
+                  <Button defaultButton="true" onAction="#handleNextSeason" text="_Next Season" GridPane.columnIndex="2" GridPane.halignment="LEFT" GridPane.rowSpan="2" GridPane.valignment="CENTER" />
                   <Button onAction="#handleMarket" text="_Market" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowSpan="2" GridPane.valignment="CENTER" />
-                  <Button onAction="#handleEndGame" text="_End Game" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER" />
-                  <Label fx:id="quotaLabel" styleClass="quotaLabel" text="Quota" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER" />
+                  <Button onAction="#handleEndGame" text="_End Game" GridPane.columnIndex="2" GridPane.halignment="LEFT" GridPane.rowIndex="2" GridPane.valignment="CENTER" />
+                  <Label fx:id="quotaLabel" styleClass="quotaLabel" text="Quota" GridPane.halignment="RIGHT" GridPane.rowIndex="2" GridPane.valignment="CENTER" />
                   <Label fx:id="quotaChangingLabel" styleClass="quotaLabel" text="Quota Label" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER" />
-                  <Button onAction="#handleConvert" text="_Convert" GridPane.halignment="CENTER" GridPane.rowSpan="2" GridPane.valignment="CENTER" />
+                  <Button onAction="#handleConvert" text="_Convert" GridPane.halignment="RIGHT" GridPane.rowSpan="2" GridPane.valignment="CENTER" />
                </children>
             </GridPane>
             <GridPane styleClass="gridPaneResources" GridPane.columnSpan="3">

@@ -8,17 +8,17 @@
 
 
 .gridPaneResources .sideInformationLabel {
-    -fx-font-size: 11pt;
+    -fx-font-size: 14pt;
     -fx-font-family: "Segoe UI Semibold";
     -fx-font-weight: bold;
     -fx-text-fill: black;
     -fx-opacity: 1;
 
-    -fx-effect: dropshadow(gaussian, white, 2, 0, 0, 0);
+    -fx-effect: dropshadow(gaussian, white, 3, 0, 0, 0);
 }
 
 .gridPaneResources .informationLabel {
-    -fx-font-size: 11pt;
+    -fx-font-size: 14pt;
     -fx-font-family: "Segoe UI Semibold";
     -fx-text-fill: gold;
     -fx-font-weight: bold;
@@ -27,12 +27,12 @@
 }
 
 .gridPaneButtons .quotaLabel {
-    -fx-font-size: 11pt;
+    -fx-font-size: 14pt;
     -fx-font-family: "Segoe UI Semibold";
     -fx-text-fill: gold;
     -fx-font-weight: bold;
 
-    -fx-effect: dropshadow(gaussian, black, 2, 0, 0, 0);
+    -fx-effect: dropshadow(gaussian, black, 3, 0, 0, 0);
 }
 
 .plotLabels {
@@ -42,7 +42,7 @@
     -fx-text-fill: black;
     -fx-opacity: 1;
 
-    -fx-effect: dropshadow(gaussian, grey, 2, 0, 0, 0);
+    -fx-effect: dropshadow(gaussian, grey, 3, 0, 0, 0);
 }
 
 /*.gridPanePlot {*/
@@ -120,7 +120,7 @@
     -fx-text-fill: gold;
     -fx-font-weight: bold;
 
-    -fx-effect: dropshadow(gaussian, black, 4, 0, 0, 0);
+    -fx-effect: dropshadow(gaussian, black, 5, 0, 0, 0);
     -fx-opacity: 1;
 }
 
@@ -192,7 +192,7 @@
     -fx-text-fill: gold;
     -fx-font-weight: bold;
 
-    -fx-effect: dropshadow(gaussian, black, 4, 0, 0, 0);
+    -fx-effect: dropshadow(gaussian, black, 5, 0, 0, 0);
     -fx-opacity: 1;
 }
 
@@ -216,7 +216,7 @@
     -fx-font-weight: bold;
     -fx-text-fill: gold;
 
-    -fx-effect: dropshadow(gaussian, black, 2, 0, 0, 0);
+    -fx-effect: dropshadow(gaussian, black, 5, 0, 0, 0);
     -fx-opacity: 1;
 }
 
@@ -247,12 +247,12 @@
 }
 
 .gridPaneResults .totalScoreLabel {
-    -fx-font-size: 14pt;
+    -fx-font-size: 16pt;
     -fx-font-family: "Segoe UI Semibold";
     -fx-text-fill: gold;
     -fx-font-weight: bold;
 
-    -fx-effect: dropshadow(gaussian, black, 2, 0, 0, 0);
+    -fx-effect: dropshadow(gaussian, black, 5, 0, 0, 0);
     -fx-opacity: 1;
 }
 
@@ -276,7 +276,7 @@
     -fx-font-weight: bold;
     -fx-text-fill: gold;
 
-    -fx-effect: dropshadow(gaussian, black, 3, 0, 0, 0);
+    -fx-effect: dropshadow(gaussian, black, 5, 0, 0, 0);
     -fx-opacity: 1;
 }
 
@@ -300,12 +300,12 @@
 }
 
 .gridPaneSeasonSummary .seasonalScoreLabel {
-    -fx-font-size: 12pt;
+    -fx-font-size: 14pt;
     -fx-font-family: "Segoe UI Semibold";
     -fx-text-fill: gold;
     -fx-font-weight: bold;
 
-    -fx-effect: dropshadow(gaussian, black, 2, 0, 0, 0);
+    -fx-effect: dropshadow(gaussian, black, 5, 0, 0, 0);
     -fx-opacity: 1;
 }
 

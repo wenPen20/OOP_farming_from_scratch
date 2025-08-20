@@ -320,13 +320,13 @@ class GameSceneController():
                     buildingPlot.imageView.image = new Image("/resourceGame/images/Farm_House.png")
                     buildingPlot.imageView.onMouseClicked = null
                   }
-                  if buildingPlot.id == 2 then {
+                  else if buildingPlot.id == 2 then {
                     updateChangeLabel(2, seasonalWaterIncome())
 
                     buildingPlot.imageView.image = new Image("/resourceGame/images/Water_Tank.png")
                     buildingPlot.imageView.onMouseClicked = null
                   }
-                  if buildingPlot.id == 3 then {
+                  else if buildingPlot.id == 3 then {
                     buildingPlot.imageView.image = new Image("/resourceGame/images/Barn_House.png")
                     buildingPlot.imageView.onMouseClicked = null
                   }
@@ -354,21 +354,21 @@ class GameSceneController():
     if plotId == 1 then {
       isUnlockable = true
     }
-    if plotId == 2 then {
+    else if plotId == 2 then {
       if currentGameData.plotData(0).isDeveloped then {
         isUnlockable = true
       } else {
         dialogBoxControl.prerequisite(1)
       }
     }
-    if plotId == 3 then {
+    else if plotId == 3 then {
       if currentGameData.plotData(1).isDeveloped then {
         isUnlockable = true
       } else {
         dialogBoxControl.prerequisite(2)
       }
     }
-    if (3 < plotId && plotId < 10) then {
+    else if (3 < plotId && plotId < 10) then {
       if currentGameData.plotData(0).isDeveloped then {
         if currentGameData.plotData(1).isDeveloped then {
           isUnlockable = true
@@ -379,7 +379,7 @@ class GameSceneController():
         dialogBoxControl.prerequisite(1)
       }
     }
-    if plotId > 9 then {
+    else if plotId > 9 then {
       if currentGameData.plotData(2).isDeveloped then {
         isUnlockable = true
       } else {
@@ -477,7 +477,7 @@ class GameSceneController():
                       waterCostDifference = seasonStoredAnimal.waterCost - currentAnimalItem.waterCost
                       fodderCostDifference = seasonStoredAnimal.fodderCost - currentAnimalItem.fodderCost
                     }
-                    if seasonStoredAnimal == currentAnimalItem then {
+                    else if seasonStoredAnimal == currentAnimalItem then {
                       moneyCostDifference = fromAnimalItem.firstCost - seasonStoredAnimal.sellValue
                       waterCostDifference = fromAnimalItem.waterCost - seasonStoredAnimal.waterCost
                       fodderCostDifference = fromAnimalItem.fodderCost - seasonStoredAnimal.fodderCost
