@@ -49,7 +49,7 @@ class RegisterController():
     setFocusOnEnter(newPasswordField, registerButton)
   }
   
-  // register fields checking
+  // register fields checking, modified from ChatGPT
   def registerPlayer(username: String, password: String): Either[Int, Player] = {
     if (ValidationCheckControl.nullChecking(username) || ValidationCheckControl.nullChecking(password)) {
       Left(1)

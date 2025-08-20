@@ -5,9 +5,9 @@ import scalafx.Includes.*
 
 object SoundControl: //modified from chatGPT
 
-  var mediaPlayer: Option[MediaPlayer] = None
+  private var mediaPlayer: Option[MediaPlayer] = None
   var currentVolume: Double = 0.1
-  var currentStageNum: Int = 0
+  private var currentStageNum: Int = 0
 
   def loadMusic(musicPath: String, stageNum: Int): Unit = {
     if !(currentStageNum == stageNum) then {
@@ -28,7 +28,7 @@ object SoundControl: //modified from chatGPT
     mediaPlayer.foreach(_.play())
   }
 
-  def loadSoundEffect(musicPath: String): Unit = {
+  def loadSoundEffect(musicPath: String): Unit = {  // unused method, for future use when sound effects are implemented
     val media = new Media(getClass.getResource(musicPath).toExternalForm)
     mediaPlayer = Some(new MediaPlayer(media))
     mediaPlayer.foreach { mediaPlayer =>

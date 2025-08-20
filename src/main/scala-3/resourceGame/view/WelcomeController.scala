@@ -57,7 +57,8 @@ class WelcomeController():
     setFocusOnEnter(passwordField, startButton)
   }
 
-  def loginPlayer(username: String, password: String): Either[Int, Player] = {
+  // modified from ChatGPT
+  private def loginPlayer(username: String, password: String): Either[Int, Player] = {
     if (ValidationCheckControl.nullChecking(username) || ValidationCheckControl.nullChecking(password)) {
       Left(1)
     } else if (!ValidationCheckControl.usernameExist(username)) {

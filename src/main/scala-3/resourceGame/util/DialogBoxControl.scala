@@ -176,7 +176,7 @@ object DialogBoxControl:
     }
   }
 
-  // generic confirmation prompt
+  // generic confirmation prompt, unused
   def confirmAction(): Boolean = {
     // Confirmation alert
     val alert = new Alert(Alert.AlertType.Confirmation):
