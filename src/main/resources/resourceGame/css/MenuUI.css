@@ -237,6 +237,16 @@
     -fx-background-position: center center;
 }
 
+.howToPlayTabPane .endTutorial .text {
+    -fx-font-size: 36pt;
+    -fx-font-family: "Comic Sans MS";
+    -fx-font-weight: bold;
+    -fx-fill: gold;
+
+    -fx-effect: dropshadow(gaussian, black, 5, 0, 0, 0);
+    -fx-opacity: 1;
+}
+
 .gridPaneLeaderboard .bestFarmerText {
     -fx-font-size: 11pt;
     -fx-font-family: "Segoe UI Semibold";

@@ -107,12 +107,12 @@
                   <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
               </columnConstraints>
               <rowConstraints>
-                <RowConstraints maxHeight="55.0" minHeight="0.0" prefHeight="19.600006103515625" vgrow="SOMETIMES" />
-                  <RowConstraints maxHeight="120.8" minHeight="10.0" prefHeight="111.19999389648439" vgrow="SOMETIMES" />
-                <RowConstraints maxHeight="54.600012207031256" minHeight="0.0" prefHeight="22.59998168945313" vgrow="SOMETIMES" />
-                  <RowConstraints maxHeight="136.8000061035156" minHeight="10.0" prefHeight="130.40001831054687" vgrow="SOMETIMES" />
-                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                  <RowConstraints maxHeight="50.60001220703123" minHeight="4.199987792968727" prefHeight="20.59998779296876" vgrow="SOMETIMES" />
+                <RowConstraints maxHeight="55.0" minHeight="0.0" prefHeight="24.800003051757812" vgrow="SOMETIMES" />
+                  <RowConstraints maxHeight="120.8" minHeight="10.0" prefHeight="106.39999694824218" vgrow="SOMETIMES" />
+                <RowConstraints maxHeight="63.19999999999999" minHeight="0.0" prefHeight="50.399993896484375" vgrow="SOMETIMES" />
+                  <RowConstraints maxHeight="136.8000061035156" minHeight="10.0" prefHeight="111.20000610351559" vgrow="SOMETIMES" />
+                  <RowConstraints maxHeight="40.20001831054685" minHeight="10.0" prefHeight="33.59998779296876" vgrow="SOMETIMES" />
+                  <RowConstraints maxHeight="50.60001220703123" minHeight="4.199987792968727" prefHeight="28.800012207031273" vgrow="SOMETIMES" />
                   <RowConstraints maxHeight="106.60001220703123" minHeight="10.0" prefHeight="103.80001220703127" vgrow="SOMETIMES" />
                   <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
               </rowConstraints>
