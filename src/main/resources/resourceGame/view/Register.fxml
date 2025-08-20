@@ -32,7 +32,7 @@
          <children>
             <TextField fx:id="newUsernameField" promptText="New Username" GridPane.columnIndex="2" GridPane.columnSpan="2" GridPane.rowIndex="2" />
             <TextField fx:id="newPasswordField" layoutX="170.0" layoutY="106.0" promptText="New Password" GridPane.columnIndex="2" GridPane.columnSpan="2" GridPane.rowIndex="3" />
-            <Button fx:id="confirmButton" onAction="#handleConfirm" text="_Confirm" GridPane.columnIndex="2" GridPane.columnSpan="2" GridPane.halignment="RIGHT" GridPane.rowIndex="4" />
+            <Button fx:id="registerButton" onAction="#handleRegister" text="_Register" GridPane.columnIndex="2" GridPane.columnSpan="2" GridPane.halignment="RIGHT" GridPane.rowIndex="4" />
             <Button cancelButton="true" onAction="#handleCancel" text="_Cancel" GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.halignment="LEFT" GridPane.rowIndex="4" />
             <Label layoutX="90.0" layoutY="65.0" text="Username" GridPane.columnIndex="1" GridPane.rowIndex="2" />
             <Label layoutX="90.0" layoutY="107.0" text="Password" GridPane.columnIndex="1" GridPane.rowIndex="3" />

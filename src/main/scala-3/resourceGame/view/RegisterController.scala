@@ -16,10 +16,10 @@ class RegisterController():
   // MODEL PROPERTY
   @FXML private var newUsernameField: TextField = _
   @FXML private var newPasswordField: TextField = _
-  @FXML private var confirmButton: Button = _
+  @FXML private var registerButton: Button = _
 
   @FXML
-  def handleConfirm(action: ActionEvent): Unit = {
+  def handleRegister(action: ActionEvent): Unit = {
     val username = newUsernameField.getText
     val password = newPasswordField.getText
 
@@ -46,7 +46,7 @@ class RegisterController():
 
   def initializeRegister(): Unit = {
     setFocusOnEnter(newUsernameField, newPasswordField)
-    setFocusOnEnter(newPasswordField, confirmButton)
+    setFocusOnEnter(newPasswordField, registerButton)
   }
   
   // register fields checking

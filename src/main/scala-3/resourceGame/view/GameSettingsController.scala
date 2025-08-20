@@ -32,11 +32,11 @@ class GameSettingsController():
   @FXML def handleToggleMusic(): Unit = {
     if isPlaying then {
       musicControl.pause()
-      toggleMusicButton.text = "Music Off"
+      toggleMusicButton.text = "_Music Off" // underscore for mnemonic parsing
       volumeSlider.disable = true
     } else {
       musicControl.playBg()
-      toggleMusicButton.text = "Music On"
+      toggleMusicButton.text = "_Music On" // underscore for mnemonic parsing
       volumeSlider.disable = false
     }
     isPlaying = !isPlaying
@@ -61,9 +61,9 @@ class GameSettingsController():
 
     toggleMusicButton.text = {
       if musicControl.isPlaying then {
-        "Music On"
+        "_Music On" // underscore for mnemonic parsing
       } else {
-        "Music Off"
+        "_Music Off" // underscore for mnemonic parsing
       }
     }
 

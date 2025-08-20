@@ -31,7 +31,7 @@
             <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="mainMenuTitle" text="Farming From Scratch" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowSpan="2" />
             <Button defaultButton="true" onAction="#handleNewGame" text="_New Game" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
             <Button onAction="#handleHowToPlay" text="_How To Play" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="4" />
-            <Button onAction="#handleLeaderboard" text="_Leaderboard" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="5" />
+            <Button onAction="#handleLeaderboard" text="L_eaderboard" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="5" />
             <Button onAction="#handleAbout" text="_About" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="6" />
             <Button cancelButton="true" onAction="#handleLogout" text="_Logout" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="7" />
             <Label fx:id="usernameLabel" text="Label" GridPane.halignment="LEFT" GridPane.valignment="TOP" />
