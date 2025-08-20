@@ -21,7 +21,8 @@ import java.net.URL
 object MainApp extends JFXApp3:
 
   // setup db
-  Database.setupDB()
+  val database: Database.type = Database
+  database.setupDB()
   var currentPlayer: Player = _
 
   private val soundControl: SoundControl.type = SoundControl
