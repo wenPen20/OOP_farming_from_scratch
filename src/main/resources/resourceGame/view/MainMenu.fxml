@@ -2,6 +2,8 @@
 
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
@@ -12,8 +14,10 @@
    <children>
       <GridPane id="mainMenuGridPane" layoutX="-14.0" layoutY="89.0" prefHeight="400.0" prefWidth="300.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
         <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
           <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
           <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
             <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
         </columnConstraints>
         <rowConstraints>
@@ -28,14 +32,19 @@
             <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
-            <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="mainMenuTitle" text="Farming From Scratch" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowSpan="2" />
-            <Button defaultButton="true" onAction="#handleNewGame" text="_New Game" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
-            <Button onAction="#handleHowToPlay" text="_How To Play" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="4" />
-            <Button onAction="#handleLeaderboard" text="L_eaderboard" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="5" />
-            <Button onAction="#handleAbout" text="_About" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="6" />
-            <Button cancelButton="true" onAction="#handleLogout" text="_Logout" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="7" />
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="mainMenuTitle" text="Farming From Scratch" GridPane.columnSpan="5" GridPane.halignment="CENTER" GridPane.rowSpan="2" />
+            <Button defaultButton="true" onAction="#handleNewGame" text="_New Game" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
+            <Button onAction="#handleHowToPlay" text="_How To Play" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="4" />
+            <Button onAction="#handleLeaderboard" text="L_eaderboard" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="5" />
+            <Button onAction="#handleAbout" text="_About" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="6" />
+            <Button cancelButton="true" onAction="#handleLogout" text="_Logout" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="7" />
             <Label fx:id="usernameLabel" text="Label" GridPane.halignment="LEFT" GridPane.valignment="TOP" />
-            <Button layoutX="119.0" layoutY="197.0" onAction="#handleSettings" text="_Settings" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
+            <Button layoutX="119.0" layoutY="197.0" onAction="#handleSettings" text="_Settings" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
+            <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="4" GridPane.halignment="LEFT" GridPane.valignment="TOP">
+               <image>
+                  <Image url="@../images/Su_Miniature_Idle.png" />
+               </image>
+            </ImageView>
          </children>
       </GridPane>
    </children>

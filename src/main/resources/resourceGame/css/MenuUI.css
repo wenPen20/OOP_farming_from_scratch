@@ -31,6 +31,14 @@
     -fx-border-radius: 5;
 }
 
+.welcomePane .welcomeLabel {
+    -fx-effect: dropshadow(gaussian, white, 2, 0, 0, 0);
+}
+
+.registerPane .registerLabel {
+    -fx-effect: dropshadow(gaussian, white, 2, 0, 0, 0);
+}
+
 /*Title styles*/
 .welcomeTitle {
     -fx-font-size: 36pt;
@@ -200,7 +208,7 @@
 }
 
 .leaderboardPane{
-    -fx-background-image: url("/resourceGame/images/Wood_TransparentBg.png");
+    -fx-background-image: url("/resourceGame/images/Wood_TransparentBg_Taller.png");
     -fx-background-repeat: no-repeat;
     -fx-background-position: center center;
     -fx-background-size: auto;
@@ -249,19 +257,21 @@
 
 .gridPaneLeaderboard .bestFarmerText {
     -fx-font-size: 11pt;
-    -fx-font-family: "Segoe UI Semibold";
+    -fx-font-family: "Comic Sans MS";
     -fx-fill: black;
     -fx-opacity: 1;
 }
 
-.gridPaneLeaderboard .bestFarmerLabel {
+.gridPaneLeaderboard .bestFarmerLabel .text {
     -fx-font-size: 14pt;
     -fx-font-family: "Comic Sans MS";
     -fx-font-weight: bold;
-    -fx-text-fill: gold ;
+    -fx-fill: gold ;
     -fx-opacity: 1;
+}
 
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 10, 0, 0, 2);
+.gridPaneLeaderboard .bestFarmerLabel {
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 10, 0, 0, 2);
 }
 
 .leaderboardTable {

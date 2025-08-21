@@ -107,6 +107,7 @@ class ResultController():
     val finalKeyFrame = new KeyFrame( Duration.seconds(delay), _ => {
       totalScoreLabel.text <== StringProperty(score.totalScore.toString).delegate
       starList.foreach(_.visible = true)
+      suImage.visible = true
       returnToMainMenuButton.disable = false
     })
     timeline.getKeyFrames.add(finalKeyFrame)

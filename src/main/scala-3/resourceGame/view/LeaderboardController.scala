@@ -5,6 +5,7 @@ import javafx.scene.control.{Label, TableColumn, TableView}
 import scalafx.Includes.*
 import resourceGame.MainApp
 import resourceGame.model.Player
+import scalafx.collections.ObservableBuffer
 
 @FXML
 class LeaderboardController():
@@ -15,6 +16,8 @@ class LeaderboardController():
 
   @FXML private var bestFarmerLabel: Label = _
 
+  private var sortedPlayerBuffer: ObservableBuffer[Player] = _
+
   @FXML def handleReturnToMainMenu(): Unit = {
     // return to main menu
     MainApp.showMainMenu()
@@ -22,8 +25,9 @@ class LeaderboardController():
 
   def initializeLeaderboard(): Unit = {
     // initialize table's cell values
-    leaderboardTable.items = MainApp.playerData.sortBy(-_.highestScore.value)
-    bestFarmerLabel.text <== MainApp.playerData.head.username.delegate
+    sortedPlayerBuffer = MainApp.playerData.sortBy(-_.highestScore.value)
+    leaderboardTable.items = sortedPlayerBuffer
+    bestFarmerLabel.text <== sortedPlayerBuffer.head.username.delegate
     // initialize column's cell values
     playerColumn.cellValueFactory = {
       _.value.username
