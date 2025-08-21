@@ -166,7 +166,7 @@ class GameSceneController():
   var convertItemsConvertedReturnVal: Int = 0
 
   // Reusable resources
-  private val constructionImage = new Image("/resourceGame/images/Construction_Site.png") // Initial construction site image
+  private val constructionImage = new Image("/resourceGame/images/Construction_Plot.png") // Initial construction site image
 
   // Observable buffers with crops and animals for comboBox assignment
   private val crops = ObservableBuffer(EmptyItem(), Wheat(), Lettuce(), Turnip(), Tomato(), Bean())

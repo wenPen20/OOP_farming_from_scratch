@@ -142,6 +142,10 @@
     -fx-padding: 10;
 }
 
+.mainMenuPane .usernameLabel {
+    -fx-effect: dropshadow(gaussian, white, 2, 0, 0, 0);
+}
+
 /*#mainMenuGridPane{*/
 /*    -fx-background-image: url("/resourceGame/images/Wood_TransparentBg_Vertical.png");*/
 /*    -fx-background-repeat: no-repeat;*/

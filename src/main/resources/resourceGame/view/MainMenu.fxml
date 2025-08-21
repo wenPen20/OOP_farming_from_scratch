@@ -38,7 +38,7 @@
             <Button onAction="#handleLeaderboard" text="L_eaderboard" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="5" />
             <Button onAction="#handleAbout" text="_About" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="6" />
             <Button cancelButton="true" onAction="#handleLogout" text="_Logout" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="7" />
-            <Label fx:id="usernameLabel" text="Label" GridPane.halignment="LEFT" GridPane.valignment="TOP" />
+            <Label fx:id="usernameLabel" styleClass="usernameLabel" text="Label" GridPane.halignment="LEFT" GridPane.valignment="TOP" />
             <Button layoutX="119.0" layoutY="197.0" onAction="#handleSettings" text="_Settings" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
             <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="4" GridPane.halignment="LEFT" GridPane.valignment="TOP">
                <image>
