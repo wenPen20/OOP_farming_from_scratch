@@ -41,7 +41,7 @@
                                  <children>
                                     <ImageView fitHeight="500.0" fitWidth="500.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER">
                                        <image>
-                                          <Image url="@../images/Unlock_Tree.png" />
+                                          <Image url="@../images/Unlock_Tree3.png" />
                                        </image>
                                     </ImageView>
                                  </children>
