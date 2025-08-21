@@ -59,10 +59,18 @@ class GameSettingsController():
     }
 
     toggleMusicButton.text = {
-      if SoundControl.isPlaying then {
+      if isPlaying then {
         "_Music On" // underscore for mnemonic parsing
       } else {
         "_Music Off" // underscore for mnemonic parsing
+      }
+    }
+
+    volumeSlider.disable = {
+      if isPlaying then {
+        false
+      } else {
+        true
       }
     }
 
