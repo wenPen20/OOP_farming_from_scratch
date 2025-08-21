@@ -105,13 +105,13 @@ class GameSceneController():
   @FXML
   def handleMarket(): Unit = {
     // show market window
-    MainApp.showMarket(currentGameData.currentCrops, currentGameData.currentAnimalProduce, currentGameData.season.get())
+    MainApp.showMarket(CurrentGameData.currentCrops, CurrentGameData.currentAnimalProduce, CurrentGameData.season.get())
   }
 
   @FXML
   def handleConvert(): Unit = {
     // show market window
-    MainApp.showConvert(currentGameData.currentCrops)
+    MainApp.showConvert(CurrentGameData.currentCrops)
   }
 
   @FXML
@@ -125,7 +125,7 @@ class GameSceneController():
   @FXML
   def handleNextSeason(): Unit = {
 
-    if (isEnoughResourceSeason(currentMoneyLabel.getText.toInt, changeMoneyLabel.getText.toInt + -currentGameData.currentQuota)
+    if (isEnoughResourceSeason(currentMoneyLabel.getText.toInt, changeMoneyLabel.getText.toInt + -CurrentGameData.currentQuota)
       && isEnoughResourceSeason(currentWaterLabel.getText.toInt, changeWaterLabel.getText.toInt)
       && isEnoughResourceSeason(currentFodderLabel.getText.toInt, changeFodderLabel.getText.toInt))
     then {
@@ -151,7 +151,6 @@ class GameSceneController():
   }
 
   // Initial resources
-  val currentGameData: CurrentGameData.type = CurrentGameData
   var score = new Score 
 
   // Game Mode variable
@@ -174,14 +173,13 @@ class GameSceneController():
   private val animals = ObservableBuffer(EmptyItem(), Chicken(), Cow())
 
   def initializeGameResources(): Unit = {
-    // store current game data
-    currentGameData.copyData(NormalNewGameData)
-    score.currentGameData = currentGameData
+    // reset current game data
+    CurrentGameData.copyData(NormalNewGameData)
 
     // startup scores in case player leaves early
     score.obtainGameDataScores()
     score.obtainSeasonalScore()
-    currentGameData.finalScore = ObjectProperty[Int](score.totalScore)
+    CurrentGameData.finalScore = ObjectProperty[Int](score.totalScore)
 
     // prepare game mode
     if gameMode == 1 then { // free play
@@ -189,15 +187,15 @@ class GameSceneController():
       quotaChangingLabel.visible = false
     } else if gameMode == 2 then { // quota
       // initialize quota label
-      quotaChangingLabel.text <== ObjectProperty[Int](currentGameData.currentQuota).delegate.asString
+      quotaChangingLabel.text <== ObjectProperty[Int](CurrentGameData.currentQuota).delegate.asString
     }
 
     // initialize current resource labels
-    currentMoneyLabel.text <== currentGameData.money.delegate.asString
-    currentWaterLabel.text <== currentGameData.water.delegate.asString
-    currentFodderLabel.text <== currentGameData.fodder.delegate.asString
-    currentSeasonLabel.text <== currentGameData.season.delegate
-    nextSeasonLabel.text <== currentGameData.getSeason(currentGameData.seasonCount + 1)
+    currentMoneyLabel.text <== CurrentGameData.money.delegate.asString
+    currentWaterLabel.text <== CurrentGameData.water.delegate.asString
+    currentFodderLabel.text <== CurrentGameData.fodder.delegate.asString
+    currentSeasonLabel.text <== CurrentGameData.season.delegate
+    nextSeasonLabel.text <== CurrentGameData.getSeason(CurrentGameData.seasonCount + 1)
 
     // initialize change resource labels
     changeMoneyLabel.text <== 0.asString
@@ -205,7 +203,7 @@ class GameSceneController():
     changeFodderLabel.text <== 0.asString
 
     // initialize plots
-    currentGameData.plotData = List(
+    CurrentGameData.plotData = List(
       new BuildingPlot(1, farmHouseImageView, false, 100),
       new BuildingPlot(2, waterTankImageView, false, 100),
       new BuildingPlot(3, barnHouseImageView, false, 100),
@@ -220,7 +218,7 @@ class GameSceneController():
     )
 
     // initialize images to construction plots
-    currentGameData.plotData.foreach(_.imageView.image = constructionImage)
+    CurrentGameData.plotData.foreach(_.imageView.image = constructionImage)
   }
 
   // checks if resource goes below zero
@@ -288,7 +286,7 @@ class GameSceneController():
 
   // define what happens when imageView of plots are clicked
   private def handleClickPlot(plotId: Int): Unit = {
-    for (plot <- currentGameData.plotData) {
+    for (plot <- CurrentGameData.plotData) {
       if (plot.id == plotId) then {
         if checkDevelop(plotId) then {
           if DialogBoxControl.confirmPlotAction(plot, plot.unlockCost) then
@@ -336,9 +334,9 @@ class GameSceneController():
   }
 
   private def seasonalWaterIncome(): Int = {
-    val waterTankPlot = currentGameData.plotData(1) // water tank plot ID
+    val waterTankPlot = CurrentGameData.plotData(1) // water tank plot ID
      if waterTankPlot.isDeveloped then {
-       currentGameData.seasonalWater
+       CurrentGameData.seasonalWater
      } else {
        0
      }
@@ -353,22 +351,22 @@ class GameSceneController():
       isUnlockable = true
     }
     else if plotId == 2 then {
-      if currentGameData.plotData(0).isDeveloped then {
+      if CurrentGameData.plotData(0).isDeveloped then {
         isUnlockable = true
       } else {
         DialogBoxControl.prerequisite(1)
       }
     }
     else if plotId == 3 then {
-      if currentGameData.plotData(1).isDeveloped then {
+      if CurrentGameData.plotData(1).isDeveloped then {
         isUnlockable = true
       } else {
         DialogBoxControl.prerequisite(2)
       }
     }
     else if (3 < plotId && plotId < 10) then {
-      if currentGameData.plotData(0).isDeveloped then {
-        if currentGameData.plotData(1).isDeveloped then {
+      if CurrentGameData.plotData(0).isDeveloped then {
+        if CurrentGameData.plotData(1).isDeveloped then {
           isUnlockable = true
         } else{
           DialogBoxControl.prerequisite(2)
@@ -378,7 +376,7 @@ class GameSceneController():
       }
     }
     else if plotId > 9 then {
-      if currentGameData.plotData(2).isDeveloped then {
+      if CurrentGameData.plotData(2).isDeveloped then {
         isUnlockable = true
       } else {
         DialogBoxControl.prerequisite(3)
@@ -436,7 +434,7 @@ class GameSceneController():
       case animalPlot: AnimalPlot => // animal costs
         previousItem match {
           case fromEmptyItem: EmptyItem =>
-            currentGameData.trackCurrentAnimals.get(currentPlot.id) match {
+            CurrentGameData.trackCurrentAnimals.get(currentPlot.id) match {
               case Some(seasonStoredAnimal) =>
                 if seasonStoredAnimal == currentItem.asInstanceOf[Animal] then {
                   moneyCostDifference = -seasonStoredAnimal.sellValue
@@ -453,7 +451,7 @@ class GameSceneController():
           case fromAnimalItem: Animal =>
             currentItem match {
               case currentEmptyItem: EmptyItem =>
-                currentGameData.trackCurrentAnimals.get(currentPlot.id) match {
+                CurrentGameData.trackCurrentAnimals.get(currentPlot.id) match {
                   case Some(seasonStoredAnimal) =>
                     if seasonStoredAnimal == fromAnimalItem then {
                       moneyCostDifference = seasonStoredAnimal.sellValue
@@ -468,7 +466,7 @@ class GameSceneController():
                     fodderCostDifference = fromAnimalItem.fodderCost - currentEmptyItem.firstCost
                 }
               case currentAnimalItem: Animal =>
-                currentGameData.trackCurrentAnimals.get(currentPlot.id) match {
+                CurrentGameData.trackCurrentAnimals.get(currentPlot.id) match {
                   case Some(seasonStoredAnimal) =>
                     if seasonStoredAnimal == fromAnimalItem then {
                       moneyCostDifference = seasonStoredAnimal.sellValue - currentAnimalItem.firstCost
@@ -543,64 +541,64 @@ class GameSceneController():
 
     // calculate number of plots developed this season
     var numberPlotsDeveloped = 0
-    currentGameData.plotData.foreach( plot =>
+    CurrentGameData.plotData.foreach(plot =>
       if (plot.isDeveloped) then {
         numberPlotsDeveloped += 1
       }
     )
-    currentGameData.totalPlotsDeveloped = numberPlotsDeveloped
+    CurrentGameData.totalPlotsDeveloped = numberPlotsDeveloped
 
     // tracks number of item sold and converted in market and convert
-    currentGameData.itemsSold += marketItemsSoldReturnVal
-    currentGameData.itemsConverted += convertItemsConvertedReturnVal
+    CurrentGameData.itemsSold += marketItemsSoldReturnVal
+    CurrentGameData.itemsConverted += convertItemsConvertedReturnVal
 
     // update current resource labels with change label values
     if gameMode == 1 then {
       updateResourceLabel(currentMoneyLabel, changeMoneyLabel.getText.toInt)
     } else if gameMode == 2 then {
-      updateResourceLabel(currentMoneyLabel, changeMoneyLabel.getText.toInt + -currentGameData.currentQuota)
+      updateResourceLabel(currentMoneyLabel, changeMoneyLabel.getText.toInt + -CurrentGameData.currentQuota)
     }
     updateResourceLabel(currentWaterLabel, changeWaterLabel.getText.toInt)
     updateResourceLabel(currentFodderLabel, changeFodderLabel.getText.toInt)
 
     // then update the labels to defaults, while storing the current values
-    currentGameData.money = ObjectProperty[Int](currentMoneyLabel.getText.toInt)
-    currentGameData.water = ObjectProperty[Int](currentWaterLabel.getText.toInt)
-    currentGameData.fodder = ObjectProperty[Int](currentFodderLabel.getText.toInt)
+    CurrentGameData.money = ObjectProperty[Int](currentMoneyLabel.getText.toInt)
+    CurrentGameData.water = ObjectProperty[Int](currentWaterLabel.getText.toInt)
+    CurrentGameData.fodder = ObjectProperty[Int](currentFodderLabel.getText.toInt)
 
     // update quota label in normal game mode
     if gameMode == 2 then{
-      currentGameData.currentQuota += currentGameData.quotaIncrement
-      quotaChangingLabel.text <== ObjectProperty[Int](currentGameData.currentQuota).delegate.asString()
+      CurrentGameData.currentQuota += CurrentGameData.quotaIncrement
+      quotaChangingLabel.text <== ObjectProperty[Int](CurrentGameData.currentQuota).delegate.asString()
     }
 
     changeMoneyLabel.text <== 0.asString
-    val cropWaterChange: Int = currentGameData.trackCurrentCrops.values.map(_.waterCost).sum
+    val cropWaterChange: Int = CurrentGameData.trackCurrentCrops.values.map(_.waterCost).sum
     changeWaterLabel.text <== (changeWaterLabel.getText.toInt + cropWaterChange).asString()
 //    changeFodderLabel.text <== 0.asString
 
     // handle season information labels
-    currentGameData.nextSeason()
-    currentSeasonLabel.text <== currentGameData.season.delegate
-    nextSeasonLabel.text <== currentGameData.getSeason(currentGameData.seasonCount + 1)
+    CurrentGameData.nextSeason()
+    currentSeasonLabel.text <== CurrentGameData.season.delegate
+    nextSeasonLabel.text <== CurrentGameData.getSeason(CurrentGameData.seasonCount + 1)
 
     handleBackgroundSeasons() // update bg image based on season
 
     // tabulate seasonal scores, and add to total score
     score.obtainGameDataScores()
     score.obtainSeasonalScore()
-    currentGameData.finalScore = ObjectProperty[Int](score.totalScore)
+    CurrentGameData.finalScore = ObjectProperty[Int](score.totalScore)
   }
 
   // reset farm plots to empty, store crops in currentGameData.currentCrops
   // store animal data and animal produce data from combo boxes to currentGameData.currentAnimals & currentGameData.currentProduce
   private def handleComboBoxDataPerSeason(): Unit = {
 
-    currentGameData.currentAnimals.clear() // clear the previous season's animals
-    currentGameData.trackCurrentAnimals.clear() // clear the previous season's animal maps
-    currentGameData.trackCurrentCrops.clear() // clear the previous season's crop maps
+    CurrentGameData.currentAnimals.clear() // clear the previous season's animals
+    CurrentGameData.trackCurrentAnimals.clear() // clear the previous season's animal maps
+    CurrentGameData.trackCurrentCrops.clear() // clear the previous season's crop maps
 
-    for (plot <- currentGameData.plotData) {
+    for (plot <- CurrentGameData.plotData) {
       plot match {
 
         case containerPlot: ContainerPlot =>
@@ -610,9 +608,9 @@ class GameSceneController():
               val comboBoxItem = farmPlot.comboBox.value.value
               comboBoxItem match {
                 case crop: Crop =>
-                  currentGameData.currentCrops += crop
-                  currentGameData.totalCropsHarvested += 1
-                  currentGameData.trackCurrentCrops += farmPlot.id -> crop
+                  CurrentGameData.currentCrops += crop
+                  CurrentGameData.totalCropsHarvested += 1
+                  CurrentGameData.trackCurrentCrops += farmPlot.id -> crop
                 case _ =>
                   None
               }
@@ -628,11 +626,11 @@ class GameSceneController():
               val comboBoxItem = animalPlot.comboBox.value.value
               comboBoxItem match {
                 case animal: Animal =>
-                  currentGameData.currentAnimals += animal
-                  currentGameData.totalAnimalsMaintainedPerSeason += 1
-                  currentGameData.trackCurrentAnimals += animalPlot.id -> animal
-                  currentGameData.currentAnimalProduce += animal.produce
-                  currentGameData.totalAnimalProduceMade += 1
+                  CurrentGameData.currentAnimals += animal
+                  CurrentGameData.totalAnimalsMaintainedPerSeason += 1
+                  CurrentGameData.trackCurrentAnimals += animalPlot.id -> animal
+                  CurrentGameData.currentAnimalProduce += animal.produce
+                  CurrentGameData.totalAnimalProduceMade += 1
                 case _ =>
                   None
               }
@@ -649,7 +647,7 @@ class GameSceneController():
   // dynamic changing of seasons background
   private def handleBackgroundSeasons(): Unit = {
     var bgImage: Image = null
-    currentGameData.season.value match {
+    CurrentGameData.season.value match {
       case "Summer" =>
         bgImage = new Image("/resourceGame/images/Scenery_Smaller_Summer.png")
       case "Autumn" =>

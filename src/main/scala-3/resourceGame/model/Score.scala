@@ -14,8 +14,6 @@ class Score():
   private var plotsDevelopedScore: Int = 0
   private var itemsSoldScore: Int = 0
   private var itemsConvertedScore: Int = 0
-
-  var currentGameData: GameData = _ // keep a reference of currentGameData in Score
   
   var starRating: Int = -1
 
@@ -25,23 +23,23 @@ class Score():
   }
 
   def obtainGameDataScores(): Unit = {
-    currentMoneyScore += currentGameData.money.value * 10
-    currentWaterScore += currentGameData.water.value * 10
-    currentFodderScore += currentGameData.fodder.value * 10
-    seasonCountScore += currentGameData.seasonCount * 1000
-    cropsHarvestedScore += currentGameData.totalCropsHarvested * 500
-    animalsMaintainedScore += currentGameData.totalAnimalsMaintainedPerSeason * 200
-    animalProduceScore += currentGameData.totalAnimalProduceMade * 500
-    plotsDevelopedScore += currentGameData.totalPlotsDeveloped * 1200
-    itemsSoldScore += currentGameData.itemsSold * 200
-    itemsConvertedScore += currentGameData.itemsConverted * 200
+    currentMoneyScore += CurrentGameData.money.value * 10
+    currentWaterScore += CurrentGameData.water.value * 10
+    currentFodderScore += CurrentGameData.fodder.value * 10
+    seasonCountScore += CurrentGameData.seasonCount * 1000
+    cropsHarvestedScore += CurrentGameData.totalCropsHarvested * 500
+    animalsMaintainedScore += CurrentGameData.totalAnimalsMaintainedPerSeason * 200
+    animalProduceScore += CurrentGameData.totalAnimalProduceMade * 500
+    plotsDevelopedScore += CurrentGameData.totalPlotsDeveloped * 1200
+    itemsSoldScore += CurrentGameData.itemsSold * 200
+    itemsConvertedScore += CurrentGameData.itemsConverted * 200
   }
 
   def obtainSeasonalScore(): Unit = {
-    seasonalScore = (currentGameData.money.value * 10) + (currentGameData.water.value * 10) + (currentGameData.fodder.value * 10)
-      + (currentGameData.seasonCount * 1000) + (currentGameData.totalCropsHarvested * 500) + (currentGameData.totalAnimalsMaintainedPerSeason * 200)
-      + (currentGameData.totalAnimalProduceMade * 500) + (currentGameData.totalPlotsDeveloped * 1200) + (currentGameData.itemsSold * 200)
-      + (currentGameData.itemsConverted * 200)
+    seasonalScore = (CurrentGameData.money.value * 10) + (CurrentGameData.water.value * 10) + (CurrentGameData.fodder.value * 10)
+      + (CurrentGameData.seasonCount * 1000) + (CurrentGameData.totalCropsHarvested * 500) + (CurrentGameData.totalAnimalsMaintainedPerSeason * 200)
+      + (CurrentGameData.totalAnimalProduceMade * 500) + (CurrentGameData.totalPlotsDeveloped * 1200) + (CurrentGameData.itemsSold * 200)
+      + (CurrentGameData.itemsConverted * 200)
 
   }
 
@@ -90,13 +88,13 @@ class Score():
     s"Items Converted: $itemsConvertedScore \n"
 
   def toSeasonSummaryString: String = {
-    s"Current Season: ${currentGameData.seasonCount} \n\n" +
-    s"Cumulative Crops Harvested: ${currentGameData.totalCropsHarvested} \n" +
-    s"Cumulative Animal Products Made: ${currentGameData.totalAnimalProduceMade} \n" +
-    s"Plots Developed: ${currentGameData.totalPlotsDeveloped} \n" +
-    s"Total Items Sold: ${currentGameData.itemsSold} \n" +
-    s"Total Items Converted: ${currentGameData.itemsConverted} \n\n" +
-    s"Next Season: ${currentGameData.season.value}"
+    s"Current Season: ${CurrentGameData.seasonCount} \n\n" +
+    s"Cumulative Crops Harvested: ${CurrentGameData.totalCropsHarvested} \n" +
+    s"Cumulative Animal Products Made: ${CurrentGameData.totalAnimalProduceMade} \n" +
+    s"Plots Developed: ${CurrentGameData.totalPlotsDeveloped} \n" +
+    s"Total Items Sold: ${CurrentGameData.itemsSold} \n" +
+    s"Total Items Converted: ${CurrentGameData.itemsConverted} \n\n" +
+    s"Next Season: ${CurrentGameData.season.value}"
   }
 
 end Score
