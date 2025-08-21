@@ -24,7 +24,7 @@ class WelcomeController():
 
     loginPlayer(username, password) match {
       case Left(errorNum) =>
-        dialogBoxControl.registrationLoginDialog(errorNum, 2)
+        DialogBoxControl.registrationLoginDialog(errorNum, 2)
       case Right(player) =>
         welcomeStage.foreach(_.close())
         MainApp.currentPlayer = player
@@ -36,7 +36,7 @@ class WelcomeController():
   @FXML
   def handleExit(action: ActionEvent): Unit = {
 
-    if dialogBoxControl.confirmExitQuitGame(3) then {
+    if DialogBoxControl.confirmExitQuitGame(3) then {
       // exit game application
       System.exit(0)
     }
@@ -47,9 +47,6 @@ class WelcomeController():
     //  Show register window
     MainApp.showRegister()
   }
-
-  val dialogBoxControl: DialogBoxControl.type = DialogBoxControl
-  private val validationCheckControl: ValidationCheckControl.type = ValidationCheckControl
 
   // STAGE PROPERTY
   private var welcomeStage: Option[Stage] = None
@@ -62,11 +59,11 @@ class WelcomeController():
 
   // modified from ChatGPT
   private def loginPlayer(username: String, password: String): Either[Int, Player] = {
-    if (validationCheckControl.nullChecking(username) || validationCheckControl.nullChecking(password)) {
+    if (ValidationCheckControl.nullChecking(username) || ValidationCheckControl.nullChecking(password)) {
       Left(1)
-    } else if (!validationCheckControl.usernameExist(username)) {
+    } else if (!ValidationCheckControl.usernameExist(username)) {
       Left(5)
-    } else if (!validationCheckControl.detailsMatch(username, password)){
+    } else if (!ValidationCheckControl.detailsMatch(username, password)){
       Left(6)
     } else {
       val playerValue: Option[Player] = Player.getPlayerByUsername(username)

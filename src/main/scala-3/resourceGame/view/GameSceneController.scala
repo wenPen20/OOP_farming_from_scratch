@@ -129,7 +129,7 @@ class GameSceneController():
       && isEnoughResourceSeason(currentWaterLabel.getText.toInt, changeWaterLabel.getText.toInt)
       && isEnoughResourceSeason(currentFodderLabel.getText.toInt, changeFodderLabel.getText.toInt))
     then {
-      if dialogBoxControl.confirmNextSeason(1) then { // Proceed to next season
+      if DialogBoxControl.confirmNextSeason(1) then { // Proceed to next season
 
         updateGameDataResources() // update all relevant data for next season
         MainApp.showSeasonSummary(score)
@@ -144,14 +144,13 @@ class GameSceneController():
 //        print(currentGameData.money.getValue + "\n")
       }
     } else {
-      if dialogBoxControl.confirmNextSeason(2) then {
+      if DialogBoxControl.confirmNextSeason(2) then {
         MainApp.showResult(score, gameMode)
       }
     }
   }
 
   // Initial resources
-  val newGameData: NormalNewGameData.type = NormalNewGameData
   val currentGameData: CurrentGameData.type = CurrentGameData
   var score = new Score 
 
@@ -169,7 +168,6 @@ class GameSceneController():
 
   // Reusable resources
   private val constructionImage = new Image("/resourceGame/images/Construction_Site.png") // Initial construction site image
-  val dialogBoxControl: DialogBoxControl.type = DialogBoxControl // initialize dialog control
 
   // Observable buffers with crops and animals for comboBox assignment
   private val crops = ObservableBuffer(EmptyItem(), Wheat(), Lettuce(), Turnip(), Tomato(), Bean())
@@ -177,7 +175,7 @@ class GameSceneController():
 
   def initializeGameResources(): Unit = {
     // store current game data
-    currentGameData.copyData(newGameData)
+    currentGameData.copyData(NormalNewGameData)
     score.currentGameData = currentGameData
 
     // startup scores in case player leaves early
@@ -293,7 +291,7 @@ class GameSceneController():
     for (plot <- currentGameData.plotData) {
       if (plot.id == plotId) then {
         if checkDevelop(plotId) then {
-          if dialogBoxControl.confirmPlotAction(plot, plot.unlockCost) then
+          if DialogBoxControl.confirmPlotAction(plot, plot.unlockCost) then
             val isSuccessful = isEnoughResource(currentMoneyLabel.getText.toInt, -plot.unlockCost, changeMoneyLabel)
             if isSuccessful then {
               updateChangeLabel(1, -plot.unlockCost)
@@ -358,14 +356,14 @@ class GameSceneController():
       if currentGameData.plotData(0).isDeveloped then {
         isUnlockable = true
       } else {
-        dialogBoxControl.prerequisite(1)
+        DialogBoxControl.prerequisite(1)
       }
     }
     else if plotId == 3 then {
       if currentGameData.plotData(1).isDeveloped then {
         isUnlockable = true
       } else {
-        dialogBoxControl.prerequisite(2)
+        DialogBoxControl.prerequisite(2)
       }
     }
     else if (3 < plotId && plotId < 10) then {
@@ -373,17 +371,17 @@ class GameSceneController():
         if currentGameData.plotData(1).isDeveloped then {
           isUnlockable = true
         } else{
-          dialogBoxControl.prerequisite(2)
+          DialogBoxControl.prerequisite(2)
         }
       }else {
-        dialogBoxControl.prerequisite(1)
+        DialogBoxControl.prerequisite(1)
       }
     }
     else if plotId > 9 then {
       if currentGameData.plotData(2).isDeveloped then {
         isUnlockable = true
       } else {
-        dialogBoxControl.prerequisite(3)
+        DialogBoxControl.prerequisite(3)
       }
     }
     isUnlockable

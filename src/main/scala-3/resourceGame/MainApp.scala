@@ -21,11 +21,8 @@ import java.net.URL
 object MainApp extends JFXApp3:
 
   // setup db
-  val database: Database.type = Database
-  database.setupDB()
+  Database.setupDB()
   var currentPlayer: Player = _
-
-  private val soundControl: SoundControl.type = SoundControl
 
   val playerData = new ObservableBuffer[Player]()
 
@@ -109,7 +106,7 @@ object MainApp extends JFXApp3:
     pane.stylesheets = Seq("/resourceGame/css/MenuUI.css")
     rootPane.foreach(_.setCenter(pane))
     val mainMenuController = menuLoader.getController[MainMenuController]
-    soundControl.loadMusic("/resourceGame/audio/Hill_of_Wind.mp3", 1)
+    SoundControl.loadMusic("/resourceGame/audio/Hill_of_Wind.mp3", 1)
     mainMenuController.initializeMainMenu()
 
   end showMainMenu
@@ -138,7 +135,7 @@ object MainApp extends JFXApp3:
     gameSceneController = loader.getController[GameSceneController]
     gameSceneController.gameMode = gameModeNumber
     gameSceneController.rootBorderPane = rootPane
-    soundControl.loadMusic("/resourceGame/audio/Country_of_Learning.mp3", 2)
+    SoundControl.loadMusic("/resourceGame/audio/Country_of_Learning.mp3", 2)
     gameSceneController.initializeGameResources()
     
   end showGameScene
