@@ -391,13 +391,8 @@ class GameSceneController():
     val currentItem = comboBox.value.value
     val previousItem = currentPlot.currentContain
 
-    currentPlot match {
-      case farmPlot: FarmPlot =>
-        itemCostHandler(currentItem, previousItem, farmPlot)
+    itemCostHandler(currentItem, previousItem, currentPlot)
 
-      case animalPlot: AnimalPlot =>
-        itemCostHandler(currentItem, previousItem, animalPlot)
-    }
   }
 
   // match the abstract class to concrete class
