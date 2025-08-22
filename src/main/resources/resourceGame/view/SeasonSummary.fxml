@@ -27,7 +27,7 @@
             <Label fx:id="seasonSummaryDetailsLabel" layoutX="164.0" layoutY="39.0" styleClass="seasonSummaryDetailsLabel" text="Label" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.rowSpan="3" GridPane.valignment="TOP" />
             <Label layoutX="74.0" layoutY="114.0" styleClass="seasonalScoreHeadingLabel" text="Seasonal Score:" GridPane.columnSpan="2" GridPane.halignment="RIGHT" GridPane.rowIndex="3" />
             <Label fx:id="seasonalScoreLabel" layoutX="67.0" layoutY="265.0" styleClass="seasonalScoreLabel" text="Seasonal Score Label" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
-            <Button fx:id="nextSeasonButton" defaultButton="true" disable="true" onAction="#handleNextSeason" text="Next Season" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
+            <Button fx:id="nextSeasonButton" defaultButton="true" disable="true" onAction="#handleNextSeason" text="_Next Season" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
          </children>
       </GridPane>
    </children>
