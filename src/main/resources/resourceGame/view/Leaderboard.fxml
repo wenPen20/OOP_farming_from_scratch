@@ -35,7 +35,7 @@
                 <TableColumn fx:id="scoreColumn" prefWidth="241.59996032714844" styleClass="columnLeaderboardTable" text="Score" />
               </columns>
             </TableView>
-            <ImageView fitHeight="320.0" fitWidth="220.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="RIGHT" GridPane.rowIndex="1" GridPane.rowSpan="4" GridPane.valignment="CENTER">
+            <ImageView fitHeight="300.0" fitWidth="220.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="RIGHT" GridPane.rowIndex="1" GridPane.rowSpan="4" GridPane.valignment="CENTER">
                <image>
                   <Image url="@../images/Su2.png" />
                </image></ImageView>
