@@ -6,6 +6,10 @@ ThisBuild / scalaVersion := "3.3.4"
 lazy val root = (project in file("."))
   .settings(
     name := "introtosclafx",
+
+    // Set the main class
+    Compile / mainClass := Some("resourceGame/MainApp"),
+
     libraryDependencies ++= {
       // Determine OS version of JavaFX binaries
       val osName = System.getProperty("os.name") match {
@@ -24,10 +28,17 @@ lazy val root = (project in file("."))
       "org.apache.derby" % "derby" % "10.17.1.0",
       "org.apache.derby" % "derbytools" % "10.17.1.0")
   )
+
+
 //enable for sbt-assembly
-//assembly / assemblyMergeStrategy := {
-//  case PathList("META-INF", xs @ _*) => MergeStrategy.discard // Discard all META-INF files
-//  case PathList("reference.conf")    => MergeStrategy.concat  // Concatenate config files
-//  case PathList(ps @ _*) if ps.last.endsWith(".class") => MergeStrategy.first // Take the first class file
-//  case _ => MergeStrategy.first // Apply first strategy to any other file
-//}
+// Assembly: include all dependencies in one fat jar
+import sbtassembly.AssemblyPlugin.autoImport._
+
+assembly / mainClass := Some("resourceGame/MainApp")
+
+assembly / assemblyMergeStrategy := {
+  case PathList("META-INF", xs @ _*) => MergeStrategy.discard // Discard all META-INF files
+  case PathList("reference.conf")    => MergeStrategy.concat  // Concatenate config files
+  case PathList(ps @ _*) if ps.last.endsWith(".class") => MergeStrategy.first // Take the first class file
+  case _ => MergeStrategy.first // Apply first strategy to any other file
+}
